@@ -1,0 +1,193 @@
+/* Animaciones empresariales elegantes y sobrias */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes gentleScale {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes subtleGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(34, 211, 238, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(34, 211, 238, 0.25);
+  }
+}
+
+@keyframes softFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes discreteShimmer {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes glassShine {
+  0% {
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateX(200%) translateY(200%) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+@keyframes glassReflection {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+}
+
+/* Clases de animación empresariales sobrias */
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out both;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.7s ease-out both;
+}
+
+.animate-slide-right {
+  animation: slideRight 0.8s ease-out both;
+}
+
+.animate-slide-left {
+  animation: slideLeft 0.7s ease-out both;
+}
+
+.animate-gentle-scale {
+  animation: gentleScale 0.8s ease-out both;
+}
+
+.animate-subtle-glow {
+  animation: subtleGlow 4s ease-in-out infinite;
+}
+
+.animate-soft-float {
+  animation: softFloat 6s ease-in-out infinite;
+}
+
+.animate-discrete-shimmer {
+  animation: discreteShimmer 6s ease-in-out infinite;
+}
+
+.animate-glass-shine {
+  animation: glassShine 8s ease-in-out infinite;
+}
+
+.animate-glass-reflection {
+  animation: glassReflection 4s ease-in-out infinite;
+}
+
+/* Transiciones empresariales suaves */
+.business-transition {
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.smooth-transition {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.elegant-transition {
+  transition: all 0.2s ease;
+}
+
+/* Efectos hover empresariales discretos */
+.professional-hover {
+  transition: all 0.3s ease;
+}
+
+.professional-hover:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.business-hover {
+  transition: all 0.25s ease;
+}
+
+.business-hover:hover {
+  transform: translateX(2px);
+  color: rgba(34, 211, 238, 0.9);
+}
+
+.subtle-hover {
+  transition: all 0.2s ease;
+}
+
+.subtle-hover:hover {
+  transform: scale(1.01);
+  box-shadow: 0 2px 8px rgba(34, 211, 238, 0.15);
+}
