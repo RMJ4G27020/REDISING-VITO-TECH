@@ -10,46 +10,143 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
   const [isSearchOpen, setIsSearchOpen] = useState(false)
 
   console.log('Header component rendering, menu state:', isMenuOpen)
-  
   const menuItems = [
     { name: 'Home', href: '#home' },
-    { name: 'Nosotros', href: '#nosotros' },
+    { 
+      name: 'Nosotros', 
+      href: '#nosotros',
+      submenu: [
+        'Historia de Vito Technologies',
+        'Misión, visión y valores',
+        'Alianzas estratégicas',
+        'Casos de éxito'
+      ]
+    },
     { 
       name: 'Productos', 
       href: '#soluciones',
       submenu: [
-        'Impresoras',
-        'Escáneres', 
-        'Consumibles',
-        'Terminales',
-        'Cómputo',
-        'Seguridad',
-        'Redes y comunicación',
-        'Protección y energía'
+        {
+          category: 'Impresoras',
+          items: ['De escritorio', 'De oficina', 'De puntos de venta', 'Industriales', 'Portátiles']
+        },
+        {
+          category: 'Escáneres',
+          items: ['De montaje fijo', 'De uso general', 'Industriales']
+        },
+        {
+          category: 'Consumibles',
+          items: ['Etiquetas', 'Ribbon', 'Tarjetas PVC', 'Tóner y tinta']
+        },
+        {
+          category: 'Terminales',
+          items: ['De almacén', 'De uso general', 'Industriales', 'RFID', 'Tableta']
+        },
+        {
+          category: 'Cómputo',
+          items: ['Accesorios e insumos', 'Computadoras de escritorio', 'Laptops', 'Gaming']
+        },
+        {
+          category: 'Seguridad',
+          items: ['Alarmas', 'Circuito Cerrado de Televisión (CCTV)', 'Protección perimetral', 'Vídeo porteros']
+        },
+        {
+          category: 'Redes y comunicación',
+          items: ['Accesorios de red', 'Equipo WLAN/Inalámbrico', 'Radio comunicación', 'Servidores']
+        },
+        {
+          category: 'Protección y energía',
+          items: ['Baterías', 'Fuentes de poder', 'Lámparas de emergencia', 'PDU/UPS/Respaldos']
+        }
       ]
     },
     { 
       name: 'Servicios', 
       href: '#soluciones',
       submenu: [
-        'Soporte y mantenimiento',
-        'Infraestructura IT',
-        'Soluciones especializadas',
-        'Plataformas de elevación'
+        {
+          category: 'Soporte y mantenimiento',
+          items: ['Instalación y mantenimiento', 'Soporte técnico', 'Pólizas de soporte']
+        },
+        {
+          category: 'Infraestructura IT',
+          items: ['Cableado estructurado', 'Cableado de red', 'Networking']
+        },
+        {
+          category: 'Soluciones especializadas',
+          items: ['Control de acceso', 'Energía solar', 'Maquila', 'Software a medida']
+        },
+        {
+          category: 'Plataformas de elevación',
+          items: ['Telescópica', 'Tijera', 'Articuladas']
+        }
       ]
     },
     { 
       name: 'Recursos', 
       href: '#blog',
       submenu: [
-        'Descargas',
-        'Manuales',
-        'Folletos técnicos',
+        {
+          category: 'Descargas',
+          items: ['Manuales', 'Folletos técnicos']
+        },
         'Preguntas frecuentes (FAQ)'
+      ]
+    },
+    { 
+      name: 'Blog & actualidad', 
+      href: '#blog',
+      submenu: [
+        'Novedades y tendencias',
+        'Noticias corporativas'
       ]
     },
     { name: 'Contacto', href: '#contacto' },
   ]
+  
+  const renderSubmenuItem = (subItem: any, subIndex: number, isMobile: boolean = false) => {
+    if (typeof subItem === 'string') {
+      // Mapear elementos específicos a secciones existentes
+      let targetHref = '#soluciones'; // Por defecto
+      
+      if (subItem.toLowerCase().includes('historia') || subItem.toLowerCase().includes('misión') || subItem.toLowerCase().includes('alianzas') || subItem.toLowerCase().includes('casos')) {
+        targetHref = '#nosotros';
+      } else if (subItem.toLowerCase().includes('novedades') || subItem.toLowerCase().includes('noticias') || subItem.toLowerCase().includes('faq') || subItem.toLowerCase().includes('descargas')) {
+        targetHref = '#blog';
+      } else if (subItem.toLowerCase().includes('contacto')) {
+        targetHref = '#contacto';
+      }
+      
+      return (
+        <a
+          key={subIndex}
+          href={targetHref}
+          className={`block px-4 py-2 text-sm text-gray-700 hover:bg-vito-gray hover:text-vito-blue transition-colors ${
+            isMobile ? 'text-gray-600' : ''
+          }`}
+          onClick={isMobile ? () => setIsMenuOpen(false) : undefined}
+        >
+          {subItem}
+        </a>
+      )
+    } else if (subItem.category && subItem.items) {
+      return (
+        <div key={subIndex} className="px-4 py-2 border-b border-gray-100 last:border-b-0">
+          <div className="font-semibold text-vito-blue text-sm mb-1">{subItem.category}</div>
+          {subItem.items.map((item: string, itemIndex: number) => (
+            <a
+              key={itemIndex}
+              href="#soluciones" // Todos los productos y servicios van a la sección de soluciones
+              className="block px-2 py-1 text-xs text-gray-600 hover:text-vito-blue transition-colors"
+              onClick={isMobile ? () => setIsMenuOpen(false) : undefined}
+            >
+              • {item}
+            </a>
+          ))}
+        </div>
+      )
+    }
+  }
 
   const handleMenuToggle = () => {
     setIsMenuOpen(!isMenuOpen)
@@ -122,19 +219,10 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
                     className="text-gray-700 hover:text-vito-blue font-medium transition-colors duration-300 py-2"
                   >
                     {item.name}
-                  </a>
-                  {item.submenu && (
-                    <div className="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                  </a>                  {item.submenu && (
+                    <div className="absolute top-full left-0 mt-2 w-80 bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 max-h-96 overflow-y-auto">
                       <div className="py-3">
-                        {item.submenu.map((subItem, subIndex) => (
-                          <a
-                            key={subIndex}
-                            href={`#${subItem.toLowerCase().replace(/\s+/g, '-')}`}
-                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-vito-gray hover:text-vito-blue transition-colors"
-                          >
-                            {subItem}
-                          </a>
-                        ))}
+                        {item.submenu.map((subItem, subIndex) => renderSubmenuItem(subItem, subIndex, false))}
                       </div>
                     </div>
                   )}
@@ -208,19 +296,9 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
                       onClick={() => setIsMenuOpen(false)}
                     >
                       {item.name}
-                    </a>
-                    {item.submenu && (
+                    </a>                    {item.submenu && (
                       <div className="bg-gray-50 border-l-4 border-vito-blue ml-4">
-                        {item.submenu.map((subItem, subIndex) => (
-                          <a
-                            key={subIndex}
-                            href={`#${subItem.toLowerCase().replace(/\s+/g, '-')}`}
-                            className="block px-4 py-2 text-sm text-gray-600 hover:text-vito-blue transition-colors"
-                            onClick={() => setIsMenuOpen(false)}
-                          >
-                            {subItem}
-                          </a>
-                        ))}
+                        {item.submenu.map((subItem, subIndex) => renderSubmenuItem(subItem, subIndex, true))}
                       </div>
                     )}
                   </div>

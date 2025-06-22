@@ -77,7 +77,7 @@ const Footer: React.FC = () => {
     },    { 
       name: 'YouTube', 
       icon: Youtube, 
-      href: 'https://www.youtube.com/channel/UCvklhpONJClrvObOxqd9uuA',
+      href: 'https://www.youtube.com/@VitoTechMX',
       hoverColor: 'hover:bg-red-600' 
     },{ 
       name: 'Instagram', 
