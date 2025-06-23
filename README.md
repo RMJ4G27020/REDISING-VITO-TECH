@@ -18,6 +18,8 @@ Este es el sitio web corporativo de VITO Technologies, desarrollado con tecnolog
 ## Características Principales
 
 - ✅ Navegación completa con submenús jerárquicos
+- ✅ **Navegación por anchors** - Sistema inteligente que hace scroll suave a secciones cuando ya estás en la página
+- ✅ **Páginas principales independientes** - ProductosPage, ServiciosPage, RecursosPage, NosotrosPage
 - ✅ Carrusel interactivo en sección "Nosotros"
 - ✅ Catálogo de productos avanzado con comparación y wishlist
 - ✅ Sistema de e-commerce integrado
@@ -25,16 +27,22 @@ Este es el sitio web corporativo de VITO Technologies, desarrollado con tecnolog
 - ✅ Formularios de contacto
 - ✅ Optimización SEO
 - ✅ Performance optimizada
+- ✅ **React Router** integrado para navegación SPA
 
 ## Estructura de Navegación
 
-- **Inicio**: Página principal con hero y resumen
-- **Nosotros**: Historia, misión/visión, valores y alianzas
-- **Productos**: Catálogo completo por categorías
-- **Servicios**: Soluciones y servicios especializados
-- **Recursos**: Documentación, manuales y soporte
+- **Inicio** (`/`): Página principal con hero y resumen
+- **Nosotros** (`/nosotros`): Historia, misión/visión, valores y alianzas
+  - Historia (`#historia`) - Con scroll suave
+  - Misión & Visión (`#mision-vision`) - Con scroll suave
+  - Alianzas (`#alianzas`) - Con scroll suave
+  - Casos de Éxito (`#casos-exito`) - Con scroll suave
+- **Productos** (`/productos`): Catálogo completo por categorías
+- **Servicios** (`/servicios`): Soluciones y servicios especializados
+- **Recursos** (`/recursos`): Documentación, manuales y soporte
 - **Blog & Actualidad**: Noticias y artículos
 - **Contacto**: Información de contacto y formularios
+- **Tienda** (`/tienda`): E-commerce integrado
 
 ## Despliegue
 

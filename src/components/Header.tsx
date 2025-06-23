@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { Menu, X, Search, ShoppingCart, Phone, Mail } from 'lucide-react'
 
 interface HeaderProps {
@@ -8,83 +9,106 @@ interface HeaderProps {
 const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isSearchOpen, setIsSearchOpen] = useState(false)
+  const location = useLocation()
 
   console.log('Header component rendering, menu state:', isMenuOpen)
+  
   const menuItems = [
-    { name: 'Home', href: '#home' },
-    { 
+    { name: 'Home', href: '/', route: '/' },    { 
       name: 'Nosotros', 
-      href: '#nosotros',
+      href: '/nosotros',
+      route: '/nosotros',
       submenu: [
-        'Historia de Vito Technologies',
-        'Misión, visión y valores',
-        'Alianzas estratégicas',
-        'Casos de éxito'
+        { 
+          name: 'Historia de Vito Technologies', 
+          route: '/nosotros#historia',
+          description: 'Nuestro viaje desde 2013 hasta convertirnos en líderes del sector'
+        },
+        { 
+          name: 'Misión, visión y valores', 
+          route: '/nosotros#mision-vision',
+          description: 'Nuestro propósito, objetivos y principios fundamentales'
+        },
+        { 
+          name: 'Alianzas estratégicas', 
+          route: '/nosotros#alianzas',
+          description: 'Partners tecnológicos y marcas de reconocimiento mundial'
+        },
+        { 
+          name: 'Casos de éxito', 
+          route: '/nosotros#casos-exito',
+          description: 'Historias reales de transformación digital en empresas líderes'
+        }
       ]
     },
     { 
       name: 'Productos', 
-      href: '#soluciones',
+      href: '/productos',
+      route: '/productos',
       submenu: [
         {
-          category: 'Impresoras',
-          items: ['De escritorio', 'De oficina', 'De puntos de venta', 'Industriales', 'Portátiles']
+          category: 'Impresión & Identificación',
+          items: ['Impresoras de Escritorio', 'Impresoras Industriales', 'Escáneres Fijos', 'Escáneres Portátiles', 'Etiquetas y Ribbons'],
+          route: '/productos/impresion'
         },
         {
-          category: 'Escáneres',
-          items: ['De montaje fijo', 'De uso general', 'Industriales']
+          category: 'Movilidad Empresarial',
+          items: ['Terminales de Almacén', 'Tablets Industriales', 'Dispositivos RFID', 'Lectores Móviles', 'Accesorios'],
+          route: '/productos/movilidad'
         },
         {
-          category: 'Consumibles',
-          items: ['Etiquetas', 'Ribbon', 'Tarjetas PVC', 'Tóner y tinta']
+          category: 'Tecnología & Cómputo',
+          items: ['Computadoras de Escritorio', 'Laptops Empresariales', 'Equipos Gaming', 'Accesorios', 'Periféricos'],
+          route: '/productos/computo'
         },
         {
-          category: 'Terminales',
-          items: ['De almacén', 'De uso general', 'Industriales', 'RFID', 'Tableta']
+          category: 'Seguridad & Vigilancia',
+          items: ['Sistemas de Seguridad', 'Videovigilancia', 'Control de Acceso', 'Alarmas', 'Protección Perimetral'],
+          route: '/productos/seguridad'
         },
         {
-          category: 'Cómputo',
-          items: ['Accesorios e insumos', 'Computadoras de escritorio', 'Laptops', 'Gaming']
+          category: 'Redes y Comunicación',
+          items: ['Accesorios de red', 'Equipo WLAN/Inalámbrico', 'Radio comunicación', 'Servidores'],
+          route: '/productos/redes'
         },
         {
-          category: 'Seguridad',
-          items: ['Alarmas', 'Circuito Cerrado de Televisión (CCTV)', 'Protección perimetral', 'Vídeo porteros']
-        },
-        {
-          category: 'Redes y comunicación',
-          items: ['Accesorios de red', 'Equipo WLAN/Inalámbrico', 'Radio comunicación', 'Servidores']
-        },
-        {
-          category: 'Protección y energía',
-          items: ['Baterías', 'Fuentes de poder', 'Lámparas de emergencia', 'PDU/UPS/Respaldos']
+          category: 'Protección y Energía',
+          items: ['Baterías', 'Fuentes de poder', 'Lámparas de emergencia', 'PDU/UPS/Respaldos'],
+          route: '/productos/energia'
         }
       ]
     },
     { 
       name: 'Servicios', 
-      href: '#soluciones',
+      href: '/servicios',
+      route: '/servicios',
       submenu: [
         {
-          category: 'Soporte y mantenimiento',
-          items: ['Instalación y mantenimiento', 'Soporte técnico', 'Pólizas de soporte']
+          category: 'Soporte y Mantenimiento',
+          items: ['Instalación y mantenimiento', 'Soporte técnico', 'Pólizas de soporte'],
+          route: '/servicios/soporte'
         },
         {
           category: 'Infraestructura IT',
-          items: ['Cableado estructurado', 'Cableado de red', 'Networking']
+          items: ['Cableado estructurado', 'Cableado de red', 'Networking'],
+          route: '/servicios/infraestructura'
         },
         {
-          category: 'Soluciones especializadas',
-          items: ['Control de acceso', 'Energía solar', 'Maquila', 'Software a medida']
+          category: 'Soluciones Especializadas',
+          items: ['Control de acceso', 'Energía solar', 'Maquila', 'Software a medida'],
+          route: '/servicios/especializadas'
         },
         {
-          category: 'Plataformas de elevación',
-          items: ['Telescópica', 'Tijera', 'Articuladas']
+          category: 'Plataformas de Elevación',
+          items: ['Telescópica', 'Tijera', 'Articuladas'],
+          route: '/servicios/elevacion'
         }
       ]
     },
     { 
       name: 'Recursos', 
-      href: '#blog',
+      href: '/recursos',
+      route: '/recursos',
       submenu: [
         {
           category: 'Descargas',
@@ -96,52 +120,83 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
     { 
       name: 'Blog & actualidad', 
       href: '#blog',
+      route: '/#blog',
       submenu: [
-        'Novedades y tendencias',
-        'Noticias corporativas'
+        'Novedades y tendencias',        'Noticias corporativas'
       ]
-    },
-    { name: 'Contacto', href: '#contacto' },
+    },    { name: 'Contacto', href: '/#contacto', route: '/#contacto' },
   ]
   
   const renderSubmenuItem = (subItem: any, subIndex: number, isMobile: boolean = false) => {
-    if (typeof subItem === 'string') {
+    // Si es un objeto con name y route (para Nosotros con descripción)
+    if (subItem.name && subItem.route) {
+      return (        <Link
+          key={subIndex}
+          to={subItem.route}
+          className={`block px-4 py-3 hover:bg-vito-gray transition-colors ${
+            isMobile ? 'text-gray-600' : 'border-b border-gray-100 last:border-b-0'
+          }`}
+          onClick={() => {
+            if (isMobile) setIsMenuOpen(false)
+            handleAnchorNavigation(subItem.route)
+          }}
+        >
+          <div className="text-sm font-medium text-gray-900 hover:text-vito-blue">
+            {subItem.name}
+          </div>
+          {subItem.description && (
+            <div className="text-xs text-gray-500 mt-1">
+              {subItem.description}
+            </div>
+          )}
+        </Link>
+      )
+    }
+    // Si es un string (para otros menús)
+    else if (typeof subItem === 'string') {
       // Mapear elementos específicos a secciones existentes
-      let targetHref = '#soluciones'; // Por defecto
+      let targetHref = '/#soluciones'; // Por defecto
       
       if (subItem.toLowerCase().includes('historia') || subItem.toLowerCase().includes('misión') || subItem.toLowerCase().includes('alianzas') || subItem.toLowerCase().includes('casos')) {
-        targetHref = '#nosotros';
+        targetHref = '/nosotros';
       } else if (subItem.toLowerCase().includes('novedades') || subItem.toLowerCase().includes('noticias') || subItem.toLowerCase().includes('faq') || subItem.toLowerCase().includes('descargas')) {
-        targetHref = '#blog';
+        targetHref = '/#blog';
       } else if (subItem.toLowerCase().includes('contacto')) {
-        targetHref = '#contacto';
+        targetHref = '/#contacto';
       }
       
       return (
-        <a
+        <Link
           key={subIndex}
-          href={targetHref}
+          to={targetHref}
           className={`block px-4 py-2 text-sm text-gray-700 hover:bg-vito-gray hover:text-vito-blue transition-colors ${
             isMobile ? 'text-gray-600' : ''
           }`}
           onClick={isMobile ? () => setIsMenuOpen(false) : undefined}
         >
           {subItem}
-        </a>
+        </Link>
       )
     } else if (subItem.category && subItem.items) {
+      const categoryRoute = subItem.route || '/#soluciones';
       return (
         <div key={subIndex} className="px-4 py-2 border-b border-gray-100 last:border-b-0">
-          <div className="font-semibold text-vito-blue text-sm mb-1">{subItem.category}</div>
+          <Link 
+            to={categoryRoute}
+            className="font-semibold text-vito-blue text-sm mb-1 block hover:text-blue-700 transition-colors"
+            onClick={isMobile ? () => setIsMenuOpen(false) : undefined}
+          >
+            {subItem.category}
+          </Link>
           {subItem.items.map((item: string, itemIndex: number) => (
-            <a
+            <Link
               key={itemIndex}
-              href="#soluciones" // Todos los productos y servicios van a la sección de soluciones
+              to={categoryRoute}
               className="block px-2 py-1 text-xs text-gray-600 hover:text-vito-blue transition-colors"
               onClick={isMobile ? () => setIsMenuOpen(false) : undefined}
             >
               • {item}
-            </a>
+            </Link>
           ))}
         </div>
       )
@@ -152,20 +207,36 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
     setIsMenuOpen(!isMenuOpen)
     console.log('Menu toggled, new state:', !isMenuOpen)
   }
-
   const handleSearchToggle = () => {
     setIsSearchOpen(!isSearchOpen)
     console.log('Search toggled, new state:', !isSearchOpen)
   }
 
+  const handleAnchorNavigation = (route: string) => {
+    const [path, hash] = route.split('#')
+    
+    if (hash && location.pathname === path) {
+      // Si ya estamos en la página correcta, hacer scroll suave al elemento
+      setTimeout(() => {
+        const element = document.getElementById(hash)
+        if (element) {
+          element.scrollIntoView({ 
+            behavior: 'smooth',
+            block: 'start'
+          })
+        }
+      }, 100)
+    }
+    // Si no estamos en la página correcta, React Router manejará la navegación normal
+  }
   const handleGoToStore = (e: React.MouseEvent) => {
     e.preventDefault()
     console.log('Go to store clicked from header')
     if (onGoToStore) {
       onGoToStore()
     } else {
-      // Fallback to direct navigation
-      window.location.hash = '#tienda'
+      // Fallback to direct navigation using React Router
+      window.location.href = '/tienda'
     }
     setIsMenuOpen(false)
   }
@@ -194,8 +265,9 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
       {/* Main navigation */}
       <header className="bg-white shadow-lg sticky top-0 z-50">
         <div className="container-custom max-w-7xl mx-auto px-4">
-          <div className="flex justify-between items-center h-20">            {/* Logo */}            <div className="flex-shrink-0">
-              <a href="#home" className="flex items-center hover:opacity-80 transition-opacity group">
+          <div className="flex justify-between items-center h-20">            {/* Logo */}
+            <div className="flex-shrink-0">
+              <Link to="/" className="flex items-center hover:opacity-80 transition-opacity group">
                 <div className="relative">
                   <img 
                     src="/assets/videos/vito logo azul.png" 
@@ -207,20 +279,33 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
                   {/* Shimmer effect */}
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12 translate-x-[-100%] group-hover:translate-x-[200%] transition-transform duration-1000 ease-out"></div>
                 </div>
-              </a>
+              </Link>
             </div>
 
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center space-x-8">
               {menuItems.map((item, index) => (
                 <div key={index} className="relative group">
-                  <a
-                    href={item.href}
-                    className="text-gray-700 hover:text-vito-blue font-medium transition-colors duration-300 py-2"
-                  >
-                    {item.name}
-                  </a>                  {item.submenu && (
-                    <div className="absolute top-full left-0 mt-2 w-80 bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 max-h-96 overflow-y-auto">
+                  {item.route && item.route.startsWith('/') && !item.route.includes('#') ? (
+                    <Link
+                      to={item.route}
+                      className={`text-gray-700 hover:text-vito-blue font-medium transition-colors duration-300 py-2 ${
+                        location.pathname === item.route ? 'text-vito-blue border-b-2 border-vito-blue' : ''
+                      }`}
+                    >
+                      {item.name}
+                    </Link>
+                  ) : (
+                    <a
+                      href={item.href}
+                      className="text-gray-700 hover:text-vito-blue font-medium transition-colors duration-300 py-2"
+                    >
+                      {item.name}
+                    </a>
+                  )}                  {item.submenu && (
+                    <div className={`absolute top-full left-0 mt-2 bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 max-h-96 overflow-y-auto ${
+                      item.name === 'Nosotros' ? 'w-96' : 'w-80'
+                    }`}>
                       <div className="py-3">
                         {item.submenu.map((subItem, subIndex) => renderSubmenuItem(subItem, subIndex, false))}
                       </div>
@@ -286,17 +371,28 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
 
           {/* Mobile Navigation */}
           {isMenuOpen && (
-            <div className="lg:hidden absolute top-full left-0 right-0 bg-white shadow-lg border-t z-40 animate-slide-up">
-              <nav className="py-4">
+            <div className="lg:hidden absolute top-full left-0 right-0 bg-white shadow-lg border-t z-40 animate-slide-up">              <nav className="py-4">
                 {menuItems.map((item, index) => (
                   <div key={index}>
-                    <a
-                      href={item.href}
-                      className="block px-4 py-3 text-gray-700 hover:bg-vito-gray hover:text-vito-blue transition-colors"
-                      onClick={() => setIsMenuOpen(false)}
-                    >
-                      {item.name}
-                    </a>                    {item.submenu && (
+                    {item.route && item.route.startsWith('/') && !item.route.includes('#') ? (
+                      <Link
+                        to={item.route}
+                        className={`block px-4 py-3 text-gray-700 hover:bg-vito-gray hover:text-vito-blue transition-colors ${
+                          location.pathname === item.route ? 'text-vito-blue bg-blue-50 border-r-4 border-vito-blue' : ''
+                        }`}
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        {item.name}
+                      </Link>
+                    ) : (
+                      <a
+                        href={item.href}
+                        className="block px-4 py-3 text-gray-700 hover:bg-vito-gray hover:text-vito-blue transition-colors"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        {item.name}
+                      </a>
+                    )}{item.submenu && (
                       <div className="bg-gray-50 border-l-4 border-vito-blue ml-4">
                         {item.submenu.map((subItem, subIndex) => renderSubmenuItem(subItem, subIndex, true))}
                       </div>
