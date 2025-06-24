@@ -238,179 +238,188 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-/* ===== ANIMACIONES PROFESIONALES VITO TECHNOLOGIES ===== */
+/* ==========================================
+   ANIMACIONES PROFESIONALES EMPRESARIALES
+   ========================================== */
 
-/* Fade In Animations */
-@keyframes fadeInUp {
+/* Animaciones de entrada suaves y profesionales */
+@keyframes professional-fadeIn {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(30px) scale(0.95);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
-@keyframes fadeInDown {
+@keyframes professional-slideInLeft {
   from {
     opacity: 0;
-    transform: translateY(-30px);
+    transform: translateX(-60px) rotateY(-15deg);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0) rotateY(0deg);
   }
 }
 
-@keyframes fadeInLeft {
+@keyframes professional-slideInRight {
   from {
     opacity: 0;
-    transform: translateX(-30px);
+    transform: translateX(60px) rotateY(15deg);
   }
   to {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateX(0) rotateY(0deg);
   }
 }
 
-@keyframes fadeInRight {
+@keyframes professional-scaleIn {
   from {
     opacity: 0;
-    transform: translateX(30px);
+    transform: scale(0.8) rotateZ(-5deg);
   }
   to {
     opacity: 1;
-    transform: translateX(0);
+    transform: scale(1) rotateZ(0deg);
   }
 }
 
-@keyframes fadeIn {
+/* Animaciones de texto profesionales - Sutiles */
+@keyframes typewriter {
   from {
-    opacity: 0;
+    width: 0;
   }
   to {
-    opacity: 1;
+    width: 100%;
   }
 }
 
-/* Scale Animations */
-@keyframes scaleIn {
+@keyframes text-glow-subtle {
+  0%, 100% {
+    text-shadow: 0 0 8px rgba(59, 130, 246, 0.15);
+  }
+  50% {
+    text-shadow: 0 0 12px rgba(59, 130, 246, 0.25);
+  }
+}
+
+/* Animaciones de partículas flotantes - Más sutiles */
+@keyframes floating-particles-subtle {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  25% {
+    transform: translateY(-8px) translateX(4px);
+  }
+  50% {
+    transform: translateY(-4px) translateX(-4px);
+  }
+  75% {
+    transform: translateY(-12px) translateX(2px);
+  }
+}
+
+@keyframes particle-drift-subtle {
+  0% {
+    transform: translateY(0px) translateX(0px) scale(1);
+  }
+  33% {
+    transform: translateY(-6px) translateX(6px) scale(1.02);
+  }
+  66% {
+    transform: translateY(-2px) translateX(-4px) scale(0.98);
+  }
+  100% {
+    transform: translateY(-10px) translateX(3px) scale(1);
+  }
+}
+
+/* Efectos de hover profesionales - Más conservadores */
+@keyframes professional-hover-lift-subtle {
   from {
-    opacity: 0;
-    transform: scale(0.8);
+    transform: translateY(0) scale(1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
   }
   to {
-    opacity: 1;
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+  }
+}
+
+@keyframes corporate-glow-subtle {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.15), 0 0 30px rgba(59, 130, 246, 0.05);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.2), 0 0 40px rgba(59, 130, 246, 0.08);
+  }
+}
+
+/* Animaciones de contadores profesionales */
+@keyframes counter-pulse {
+  0%, 100% {
     transform: scale(1);
   }
-}
-
-@keyframes scaleUp {
-  from {
-    transform: scale(1);
-  }
-  to {
+  50% {
     transform: scale(1.05);
   }
 }
 
-/* Slide Animations */
-@keyframes slideInUp {
-  from {
-    opacity: 0;
-    transform: translateY(100px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes slideInDown {
-  from {
-    opacity: 0;
-    transform: translateY(-100px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Rotation and Complex Animations */
-@keyframes rotateIn {
-  from {
-    opacity: 0;
-    transform: rotate(-180deg) scale(0.8);
-  }
-  to {
-    opacity: 1;
-    transform: rotate(0deg) scale(1);
-  }
-}
-
-@keyframes bounceIn {
+@keyframes number-highlight {
   0% {
-    opacity: 0;
-    transform: scale(0.3) translateY(-50px);
+    background: linear-gradient(45deg, transparent, transparent);
   }
   50% {
-    opacity: 1;
-    transform: scale(1.1) translateY(-10px);
-  }
-  70% {
-    transform: scale(0.95) translateY(0);
+    background: linear-gradient(45deg, rgba(59, 130, 246, 0.1), rgba(59, 130, 246, 0.2));
   }
   100% {
+    background: linear-gradient(45deg, transparent, transparent);
+  }
+}
+
+/* Animaciones de timeline sofisticadas */
+@keyframes timeline-draw {
+  from {
+    height: 0;
+  }
+  to {
+    height: 100%;
+  }
+}
+
+@keyframes timeline-dot-pop {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.2) rotate(180deg);
     opacity: 1;
-    transform: scale(1) translateY(0);
+  }
+  100% {
+    transform: scale(1) rotate(360deg);
+    opacity: 1;
   }
 }
 
-/* Floating Animation */
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
+@keyframes timeline-card-reveal {
+  from {
+    opacity: 0;
+    transform: translateX(-30px) rotateY(-15deg);
+    filter: blur(3px);
   }
-  50% {
-    transform: translateY(-20px);
-  }
-}
-
-@keyframes floatSlow {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  33% {
-    transform: translateY(-15px) rotate(1deg);
-  }
-  66% {
-    transform: translateY(-5px) rotate(-1deg);
+  to {
+    opacity: 1;
+    transform: translateX(0) rotateY(0deg);
+    filter: blur(0px);
   }
 }
 
-/* Pulse Animations */
-@keyframes pulseGlow {
-  0%, 100% {
-    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
-  }
-  50% {
-    box-shadow: 0 0 40px rgba(59, 130, 246, 0.6);
-  }
-}
-
-@keyframes pulseBorder {
-  0%, 100% {
-    border-color: rgba(59, 130, 246, 0.3);
-  }
-  50% {
-    border-color: rgba(59, 130, 246, 1);
-  }
-}
-
-/* Gradient Animations */
-@keyframes gradientShift {
+/* Efectos de gradiente animado profesional */
+@keyframes corporate-gradient {
   0% {
     background-position: 0% 50%;
   }
@@ -422,17 +431,7 @@ body {
   }
 }
 
-@keyframes gradientPulse {
-  0%, 100% {
-    background-size: 100% 100%;
-  }
-  50% {
-    background-size: 120% 120%;
-  }
-}
-
-/* Shimmer Effect */
-@keyframes shimmer {
+@keyframes elegant-shimmer {
   0% {
     transform: translateX(-100%);
   }
@@ -441,261 +440,293 @@ body {
   }
 }
 
-/* Typewriter Effect */
-@keyframes typewriter {
-  from {
-    width: 0;
-  }
-  to {
-    width: 100%;
-  }
-}
-
-@keyframes blink {
-  0%, 50% {
-    border-color: transparent;
-  }
-  51%, 100% {
-    border-color: #3b82f6;
-  }
-}
-
-/* 3D Flip Animation */
-@keyframes flipIn {
-  from {
-    transform: perspective(1000px) rotateY(-90deg);
-    opacity: 0;
-  }
-  to {
-    transform: perspective(1000px) rotateY(0deg);
-    opacity: 1;
-  }
-}
-
-/* Elastic Animations */
-@keyframes elasticIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.3);
-  }
-  40% {
-    transform: scale(1.1);
-  }
-  60% {
-    transform: scale(0.95);
-  }
-  80% {
-    transform: scale(1.03);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* Slide Up with Bounce */
-@keyframes slideUpBounce {
-  0% {
-    opacity: 0;
-    transform: translateY(100px);
-  }
-  60% {
-    opacity: 1;
-    transform: translateY(-10px);
-  }
-  80% {
-    transform: translateY(5px);
-  }
-  100% {
+/* Animaciones de iconos profesionales - Más sutiles */
+@keyframes icon-bounce-professional-subtle {
+  0%, 100% {
     transform: translateY(0);
   }
+  50% {
+    transform: translateY(-2px);
+  }
 }
 
-/* ===== CLASES DE UTILIDAD PARA ANIMACIONES ===== */
-
-.animate-fadeInUp {
-  animation: fadeInUp 0.8s ease-out forwards;
+@keyframes icon-pulse-glow-subtle {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.2);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0);
+    transform: scale(1.02);
+  }
 }
 
-.animate-fadeInDown {
-  animation: fadeInDown 0.8s ease-out forwards;
+/* Clases de utilidad para animaciones */
+.animate-professional-fadeIn {
+  animation: professional-fadeIn 1s ease-out forwards;
 }
 
-.animate-fadeInLeft {
-  animation: fadeInLeft 0.8s ease-out forwards;
+.animate-professional-slideInLeft {
+  animation: professional-slideInLeft 0.8s ease-out forwards;
 }
 
-.animate-fadeInRight {
-  animation: fadeInRight 0.8s ease-out forwards;
+.animate-professional-slideInRight {
+  animation: professional-slideInRight 0.8s ease-out forwards;
 }
 
-.animate-scaleIn {
-  animation: scaleIn 0.6s ease-out forwards;
+.animate-professional-scaleIn {
+  animation: professional-scaleIn 0.6s ease-out forwards;
 }
 
-.animate-bounceIn {
-  animation: bounceIn 1s ease-out forwards;
+.animate-text-glow-subtle {
+  animation: text-glow-subtle 4s ease-in-out infinite;
 }
 
-.animate-slideInUp {
-  animation: slideInUp 0.8s ease-out forwards;
+.animate-floating-particles-subtle {
+  animation: floating-particles-subtle 12s ease-in-out infinite;
 }
 
-.animate-slideUpBounce {
-  animation: slideUpBounce 1s ease-out forwards;
+.animate-particle-drift-subtle {
+  animation: particle-drift-subtle 10s ease-in-out infinite;
 }
 
-.animate-rotateIn {
-  animation: rotateIn 0.8s ease-out forwards;
+.animate-timeline-draw {
+  animation: timeline-draw 2s ease-out forwards;
 }
 
-.animate-elasticIn {
-  animation: elasticIn 1s ease-out forwards;
+.animate-timeline-dot-pop {
+  animation: timeline-dot-pop 0.6s ease-out forwards;
 }
 
-.animate-flipIn {
-  animation: flipIn 0.8s ease-out forwards;
+.animate-timeline-card-reveal {
+  animation: timeline-card-reveal 0.8s ease-out forwards;
 }
 
-.animate-float {
-  animation: float 3s ease-in-out infinite;
-}
-
-.animate-floatSlow {
-  animation: floatSlow 4s ease-in-out infinite;
-}
-
-.animate-pulseGlow {
-  animation: pulseGlow 2s ease-in-out infinite;
-}
-
-.animate-pulseBorder {
-  animation: pulseBorder 2s ease-in-out infinite;
-}
-
-.animate-gradientShift {
+.animate-corporate-gradient {
   background-size: 200% 200%;
-  animation: gradientShift 3s ease infinite;
+  animation: corporate-gradient 4s ease infinite;
 }
 
-.animate-shimmer {
+.animate-elegant-shimmer {
   position: relative;
   overflow: hidden;
 }
 
-.animate-shimmer::before {
+.animate-elegant-shimmer::after {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.2),
-    transparent
-  );
-  animation: shimmer 2s infinite;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: elegant-shimmer 2s ease-in-out infinite;
 }
 
-/* Delays para animaciones escalonadas */
-.delay-100 { animation-delay: 0.1s; }
-.delay-200 { animation-delay: 0.2s; }
-.delay-300 { animation-delay: 0.3s; }
-.delay-400 { animation-delay: 0.4s; }
-.delay-500 { animation-delay: 0.5s; }
-.delay-600 { animation-delay: 0.6s; }
-.delay-700 { animation-delay: 0.7s; }
-.delay-800 { animation-delay: 0.8s; }
-
-/* Estados iniciales para animaciones */
-.opacity-0 { opacity: 0; }
-.translate-y-10 { transform: translateY(40px); }
-.translate-y-20 { transform: translateY(80px); }
-.scale-95 { transform: scale(0.95); }
-.scale-110 { transform: scale(1.1); }
-
-/* Hover Animations */
-.hover-lift {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+.animate-icon-bounce-professional {
+  animation: icon-bounce-professional 2s ease-in-out infinite;
 }
 
-.hover-lift:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+.animate-icon-pulse-glow {
+  animation: icon-pulse-glow 2s ease-in-out infinite;
 }
 
-.hover-tilt {
-  transition: transform 0.3s ease;
+.animate-counter-pulse {
+  animation: counter-pulse 1.5s ease-in-out infinite;
 }
 
-.hover-tilt:hover {
-  transform: perspective(1000px) rotateX(10deg) rotateY(10deg);
+.animate-number-highlight {
+  animation: number-highlight 2s ease-in-out infinite;
 }
 
-.hover-glow {
-  transition: box-shadow 0.3s ease;
+/* Nuevas animaciones sutiles profesionales */
+.animate-icon-bounce-professional-subtle {
+  animation: icon-bounce-professional-subtle 3s ease-in-out infinite;
 }
 
-.hover-glow:hover {
-  box-shadow: 0 0 30px rgba(59, 130, 246, 0.4);
+.animate-icon-pulse-glow-subtle {
+  animation: icon-pulse-glow-subtle 3s ease-in-out infinite;
 }
 
-/* Intersection Observer Animations */
-.reveal {
+/* Hover effects profesionales sutiles */
+.hover-professional-lift-subtle {
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.hover-professional-lift-subtle:hover {
+  animation: professional-hover-lift-subtle 0.3s ease-out forwards;
+}
+
+.hover-corporate-glow-subtle:hover {
+  animation: corporate-glow-subtle 3s ease-in-out infinite;
+}
+
+/* Delays para efectos escalonados */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+.delay-700 { animation-delay: 700ms; }
+.delay-800 { animation-delay: 800ms; }
+
+/* Efectos de entrada con Intersection Observer */
+.animate-on-scroll {
   opacity: 0;
-  transform: translateY(50px);
-  transition: all 0.8s ease;
+  transition: all 0.6s ease-out;
 }
 
-.reveal.active {
+.animate-on-scroll.animate-in {
   opacity: 1;
-  transform: translateY(0);
 }
 
-.reveal-left {
-  opacity: 0;
-  transform: translateX(-50px);
-  transition: all 0.8s ease;
+/* Responsive animations */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-.reveal-left.active {
-  opacity: 1;
-  transform: translateX(0);
-}
+/* ==============================================
+   GOOGLE MAPS INTERACTIVO STYLES
+   ============================================== */
 
-.reveal-right {
-  opacity: 0;
-  transform: translateX(50px);
-  transition: all 0.8s ease;
-}
-
-.reveal-right.active {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.reveal-scale {
-  opacity: 0;
-  transform: scale(0.8);
-  transition: all 0.8s ease;
-}
-
-.reveal-scale.active {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* Smooth Transitions */
-.transition-all-300 {
+/* Contenedor del mapa con animaciones sutiles */
+.map-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
 }
 
-.transition-all-500 {
-  transition: all 0.5s ease;
+.map-container:hover {
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
 }
 
-.transition-all-700 {
-  transition: all 0.7s ease;
+/* Animación de carga para el iframe del mapa */
+.map-iframe {
+  transition: opacity 0.5s ease;
+}
+
+.map-iframe.loading {
+  opacity: 0;
+}
+
+.map-iframe.loaded {
+  opacity: 1;
+}
+
+/* Overlay de información del mapa */
+.map-overlay {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  animation: mapOverlaySlide 0.8s ease-out forwards;
+}
+
+@keyframes mapOverlaySlide {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.map-overlay:hover {
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  transform: scale(1.02);
+}
+
+/* Header del mapa con gradiente animado */
+.map-header {
+  background: linear-gradient(135deg, #0066CC, #004499, #0066CC);
+  background-size: 200% 200%;
+  animation: mapHeaderGradient 6s ease infinite;
+}
+
+@keyframes mapHeaderGradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Botón de Google Maps con efecto profesional mejorado */
+.map-button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-block;
+  user-select: none;
+}
+
+.map-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.map-button:hover::before {
+  left: 100%;
+}
+
+.map-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.map-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive para el mapa */
+@media (max-width: 768px) {
+  .map-overlay {
+    position: static;
+    margin-top: 1rem;
+    max-width: none;
+  }
+  
+  .map-container {
+    border-radius: 0.5rem;
+  }
+}
+
+/* Animación de pulse para el pin de ubicación */
+.location-pin {
+  animation: locationPulse 2s ease-in-out infinite;
+}
+
+@keyframes locationPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
 }

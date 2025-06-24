@@ -40,97 +40,223 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
           description: 'Historias reales de transformación digital en empresas líderes'
         }
       ]
-    },
-    { 
+    },    { 
       name: 'Productos', 
       href: '/productos',
       route: '/productos',
       submenu: [
         {
           category: 'Impresión & Identificación',
-          items: ['Impresoras de Escritorio', 'Impresoras Industriales', 'Escáneres Fijos', 'Escáneres Portátiles', 'Etiquetas y Ribbons'],
-          route: '/productos/impresion'
+          description: 'Impresoras, escáneres y consumibles',
+          route: '/productos/impresion',
+          icon: '🖨️'
         },
         {
           category: 'Movilidad Empresarial',
-          items: ['Terminales de Almacén', 'Tablets Industriales', 'Dispositivos RFID', 'Lectores Móviles', 'Accesorios'],
-          route: '/productos/movilidad'
+          description: 'Terminales móviles y tablets industriales',
+          route: '/productos/movilidad',
+          icon: '📱'
         },
         {
           category: 'Tecnología & Cómputo',
-          items: ['Computadoras de Escritorio', 'Laptops Empresariales', 'Equipos Gaming', 'Accesorios', 'Periféricos'],
-          route: '/productos/computo'
+          description: 'Equipos de cómputo y accesorios',
+          route: '/productos/computo',
+          icon: '💻'
         },
         {
           category: 'Seguridad & Vigilancia',
-          items: ['Sistemas de Seguridad', 'Videovigilancia', 'Control de Acceso', 'Alarmas', 'Protección Perimetral'],
-          route: '/productos/seguridad'
+          description: 'Sistemas de seguridad y videovigilancia',
+          route: '/productos/seguridad',
+          icon: '🛡️'
         },
         {
-          category: 'Redes y Comunicación',
-          items: ['Accesorios de red', 'Equipo WLAN/Inalámbrico', 'Radio comunicación', 'Servidores'],
-          route: '/productos/redes'
+          category: 'Redes & Comunicación',
+          description: 'Infraestructura de red y comunicaciones',
+          route: '/productos/redes',
+          icon: '🌐'
         },
         {
-          category: 'Protección y Energía',
-          items: ['Baterías', 'Fuentes de poder', 'Lámparas de emergencia', 'PDU/UPS/Respaldos'],
-          route: '/productos/energia'
+          category: 'Energía & Protección',
+          description: 'UPS, baterías y respaldos energéticos',
+          route: '/productos/energia',
+          icon: '🔋'
+        },
+        {
+          category: 'Ver Todos los Productos',
+          description: 'Explora nuestro catálogo completo',
+          route: '/productos',
+          icon: '📋',
+          featured: true
         }
       ]
-    },
-    { 
+    },    { 
       name: 'Servicios', 
       href: '/servicios',
       route: '/servicios',
       submenu: [
         {
-          category: 'Soporte y Mantenimiento',
-          items: ['Instalación y mantenimiento', 'Soporte técnico', 'Pólizas de soporte'],
-          route: '/servicios/soporte'
+          category: 'Soporte & Mantenimiento',
+          description: 'Soporte técnico 24/7 y mantenimiento',
+          route: '/servicios/soporte',
+          icon: '🔧'
         },
         {
           category: 'Infraestructura IT',
-          items: ['Cableado estructurado', 'Cableado de red', 'Networking'],
-          route: '/servicios/infraestructura'
+          description: 'Cableado estructurado y redes',
+          route: '/servicios/infraestructura',
+          icon: '🏗️'
         },
         {
           category: 'Soluciones Especializadas',
-          items: ['Control de acceso', 'Energía solar', 'Maquila', 'Software a medida'],
-          route: '/servicios/especializadas'
+          description: 'Proyectos a medida y consultoría',
+          route: '/servicios/especializadas',
+          icon: '⚙️'
         },
         {
           category: 'Plataformas de Elevación',
-          items: ['Telescópica', 'Tijera', 'Articuladas'],
-          route: '/servicios/elevacion'
+          description: 'Renta y venta de plataformas',
+          route: '/servicios/elevacion',
+          icon: '🏗️'
+        },
+        {
+          category: 'Ver Todos los Servicios',
+          description: 'Conoce nuestra oferta completa',
+          route: '/servicios',
+          icon: '📋',
+          featured: true
         }
       ]
-    },
-    { 
+    },    { 
       name: 'Recursos', 
       href: '/recursos',
       route: '/recursos',
       submenu: [
         {
-          category: 'Descargas',
-          items: ['Manuales', 'Folletos técnicos']
+          category: 'Centro de Descargas',
+          description: 'Manuales, drivers y documentación',
+          route: '/recursos',
+          icon: '📥'
         },
-        'Preguntas frecuentes (FAQ)'
+        {
+          category: 'Soporte Técnico',
+          description: 'FAQ y asistencia especializada',
+          route: '/recursos',
+          icon: '❓'
+        },
+        {
+          category: 'Contactar Soporte',
+          description: 'Asistencia inmediata',
+          route: '/#contacto',
+          icon: '📞',
+          featured: true
+        }
       ]
-    },
-    { 
+    },    { 
       name: 'Blog & actualidad', 
-      href: '#blog',
-      route: '/#blog',
+      href: '/blog',
+      route: '/blog',
       submenu: [
-        'Novedades y tendencias',        'Noticias corporativas'
+        {
+          category: 'Novedades y Tendencias',
+          description: 'Últimas innovaciones tecnológicas',
+          route: '/blog/novedades',
+          icon: '🚀'
+        },
+        {
+          category: 'Noticias Corporativas',
+          description: 'Actualizaciones de la empresa',
+          route: '/blog/noticias',
+          icon: '📰'
+        },
+        {
+          category: 'Casos de Éxito',
+          description: 'Historias de clientes exitosos',
+          route: '/blog/casos-exito',
+          icon: '🏆'
+        },
+        {
+          category: 'Guías Técnicas',
+          description: 'Tutoriales y mejores prácticas',
+          route: '/blog/guias',
+          icon: '📖'
+        },
+        {
+          category: 'Eventos y Webinars',
+          description: 'Próximos eventos y capacitaciones',
+          route: '/blog/eventos',
+          icon: '🎥'
+        },
+        {
+          category: 'Ver Todo el Blog',
+          description: 'Explora todo nuestro contenido',
+          route: '/blog',
+          icon: '📝',
+          featured: true
+        }
       ]
-    },    { name: 'Contacto', href: '/#contacto', route: '/#contacto' },
+    },{ name: 'Contacto', href: '/#contacto', route: '/#contacto' },
   ]
-  
-  const renderSubmenuItem = (subItem: any, subIndex: number, isMobile: boolean = false) => {
+    const renderSubmenuItem = (subItem: any, subIndex: number, isMobile: boolean = false) => {
+    // Si es un objeto con category (para Productos y Servicios con nueva estructura)
+    if (subItem.category && subItem.route) {
+      const isFeatureItem = subItem.featured;
+      
+      return (
+        <Link
+          key={subIndex}
+          to={subItem.route}
+          className={`block px-4 py-3 hover:bg-vito-gray transition-colors border-b border-gray-100 last:border-b-0 group ${
+            isFeatureItem ? 'bg-gradient-to-r from-blue-50 to-cyan-50 border-blue-200' : ''
+          }`}
+          onClick={() => {
+            if (isMobile) setIsMenuOpen(false)
+            handleAnchorNavigation(subItem.route)
+          }}
+        >
+          <div className="flex items-start space-x-3">
+            {/* Icono */}
+            {subItem.icon && (
+              <span className={`text-lg flex-shrink-0 mt-0.5 ${
+                isFeatureItem ? 'text-blue-600' : 'text-gray-600'
+              }`}>
+                {subItem.icon}
+              </span>
+            )}
+            <div className="flex-1">
+              {/* Nombre de la categoría */}
+              <div className={`text-sm font-semibold mb-1 transition-colors ${
+                isFeatureItem 
+                  ? 'text-blue-700 group-hover:text-blue-800' 
+                  : 'text-gray-900 group-hover:text-vito-blue'
+              }`}>
+                {subItem.category}
+              </div>
+              {/* Descripción */}
+              {subItem.description && (
+                <div className={`text-xs transition-colors ${
+                  isFeatureItem 
+                    ? 'text-blue-600 group-hover:text-blue-700' 
+                    : 'text-gray-500 group-hover:text-gray-600'
+                }`}>
+                  {subItem.description}
+                </div>
+              )}
+            </div>
+            {/* Flecha para elementos destacados */}
+            {isFeatureItem && (
+              <span className="text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity">
+                →
+              </span>
+            )}
+          </div>
+        </Link>
+      )
+    }
+    
     // Si es un objeto con name y route (para Nosotros con descripción)
-    if (subItem.name && subItem.route) {
-      return (        <Link
+    else if (subItem.name && subItem.route) {
+      return (
+        <Link
           key={subIndex}
           to={subItem.route}
           className={`block px-4 py-3 hover:bg-vito-gray transition-colors ${
@@ -152,16 +278,30 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
         </Link>
       )
     }
-    // Si es un string (para otros menús)
+    
+    // Si es un string (para otros menús legacy)
     else if (typeof subItem === 'string') {
       // Mapear elementos específicos a secciones existentes
-      let targetHref = '/#soluciones'; // Por defecto
+      let targetHref = '/recursos'; // Por defecto para recursos
       
+      // Elementos de Nosotros
       if (subItem.toLowerCase().includes('historia') || subItem.toLowerCase().includes('misión') || subItem.toLowerCase().includes('alianzas') || subItem.toLowerCase().includes('casos')) {
         targetHref = '/nosotros';
-      } else if (subItem.toLowerCase().includes('novedades') || subItem.toLowerCase().includes('noticias') || subItem.toLowerCase().includes('faq') || subItem.toLowerCase().includes('descargas')) {
+      } 
+      // Elementos de Blog/Recursos
+      else if (subItem.toLowerCase().includes('novedades') || subItem.toLowerCase().includes('noticias')) {
         targetHref = '/#blog';
-      } else if (subItem.toLowerCase().includes('contacto')) {
+      }
+      // Elementos de Recursos
+      else if (subItem.toLowerCase().includes('descargas') || subItem.toLowerCase().includes('manuales') || subItem.toLowerCase().includes('folletos')) {
+        targetHref = '/recursos';
+      }
+      // FAQ específico
+      else if (subItem.toLowerCase().includes('faq') || subItem.toLowerCase().includes('preguntas')) {
+        targetHref = '/recursos';
+      }
+      // Contacto
+      else if (subItem.toLowerCase().includes('contacto')) {
         targetHref = '/#contacto';
       }
       
@@ -177,8 +317,11 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
           {subItem}
         </Link>
       )
-    } else if (subItem.category && subItem.items) {
-      const categoryRoute = subItem.route || '/#soluciones';
+    }
+    
+    // Estructura legacy con items anidados (por compatibilidad)
+    else if (subItem.category && subItem.items) {
+      const categoryRoute = subItem.route || '/productos';
       return (
         <div key={subIndex} className="px-4 py-2 border-b border-gray-100 last:border-b-0">
           <Link 
@@ -304,7 +447,8 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
                     </a>
                   )}                  {item.submenu && (
                     <div className={`absolute top-full left-0 mt-2 bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 max-h-96 overflow-y-auto ${
-                      item.name === 'Nosotros' ? 'w-96' : 'w-80'
+                      item.name === 'Productos' || item.name === 'Servicios' ? 'w-96' : 
+                      item.name === 'Nosotros' || item.name === 'Blog & actualidad' ? 'w-96' : 'w-80'
                     }`}>
                       <div className="py-3">
                         {item.submenu.map((subItem, subIndex) => renderSubmenuItem(subItem, subIndex, false))}

@@ -145,17 +145,33 @@ const Hero: React.FC<HeroProps> = ({ onGoToStore }) => {
                   <a href="/assets/videos/VITOVIDEO.mp4" className="underline ml-2">Descargar video</a>
                 </p>
               </video>
-            </div>
-          ) : (
-            <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900 to-purple-900">
-              {/* Fallback background image when video fails */}              <div 
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-50"
-                style={{ backgroundImage: 'url(/images/Slide01.png)' }}
-              />
+            </div>          ) : (
+            <div className="absolute inset-0">
+              {/* Degradado sofisticado de fallback cuando el video falla */}
+              <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900 to-purple-900">
+                {/* Capas adicionales para profundidad visual */}
+                <div className="absolute inset-0 bg-gradient-to-tr from-cyan-900/30 via-transparent to-purple-800/40" />
+                <div className="absolute inset-0 bg-gradient-to-bl from-blue-800/20 via-transparent to-slate-800/60" />
+                
+                {/* Elementos geométricos para textura */}
+                <div className="absolute top-20 left-10 w-32 h-32 bg-gradient-to-br from-cyan-500/10 to-blue-600/10 rounded-full blur-2xl" />
+                <div className="absolute bottom-32 right-16 w-40 h-40 bg-gradient-to-br from-purple-500/10 to-pink-600/10 rounded-full blur-2xl" />
+                <div className="absolute top-1/2 left-1/3 w-24 h-24 bg-gradient-to-br from-blue-400/15 to-cyan-500/15 rounded-full blur-xl" />
+                
+                {/* Grid pattern sutil para textura tecnológica */}
+                <div className="absolute inset-0 opacity-5" style={{
+                  backgroundImage: `
+                    linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px)
+                  `,
+                  backgroundSize: '40px 40px'
+                }} />
+              </div>
+              
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center text-white">
-                  <div className="text-sm opacity-75 mb-2">Video no disponible</div>
-                  <div className="text-lg font-semibold">Contenido optimizado para tu dispositivo</div>
+                <div className="text-center text-white z-10">
+                  <div className="text-sm opacity-75 mb-2">Experiencia optimizada</div>
+                  <div className="text-lg font-semibold">Tecnología que transforma</div>
                 </div>
               </div>
             </div>

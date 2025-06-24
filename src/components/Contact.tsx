@@ -24,13 +24,12 @@ const Contact: React.FC = () => {
 
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
-
   const contactInfo = [
     {
       icon: Phone,
       title: 'Teléfono',
-      detail: '+52 (55) 5555-5555',
-      action: 'tel:+525555555555',
+      detail: '+52 (836) 111-7670',
+      action: 'tel:+5218361117670',
       description: 'Llámanos de Lun-Vie 9:00-18:00'
     },
     {
@@ -43,8 +42,8 @@ const Contact: React.FC = () => {
     {
       icon: MapPin,
       title: 'Oficinas',
-      detail: 'Ciudad de México, México',
-      action: 'https://maps.google.com',
+      detail: 'El Carmen, Nuevo León C.P 66583, Buena Vista',
+      action: 'https://maps.google.com/?q=El+Carmen,+Nuevo+León+66583',
       description: 'Visítanos con cita previa'
     },
     {
@@ -366,16 +365,164 @@ const Contact: React.FC = () => {
               )}
             </div>
           </div>
-        </div>
-
-        {/* Map Section */}
+        </div>        {/* Map Section - Google Maps Interactivo Funcional */}
         <div className="mt-16 animate-fade-in">
-          <div className="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100">
-            <div className="bg-gray-200 h-64 md:h-96 flex items-center justify-center">
-              <div className="text-center text-gray-500">
-                <MapPin className="w-16 h-16 mx-auto mb-4" />
-                <h3 className="text-xl font-bold mb-2">Mapa Interactivo</h3>
-                <p className="text-sm">Aquí se integrará Google Maps con la ubicación de Vito Technologies</p>
+          <div className="map-container bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+            {/* Header del mapa */}
+            <div className="map-header text-white p-6">
+              <div className="flex items-center justify-center space-x-3">
+                <MapPin className="w-6 h-6 location-pin" />
+                <h3 className="text-xl font-bold">Nuestra Ubicación</h3>
+              </div>
+              <p className="text-center text-blue-100 mt-2">
+                El Carmen, Nuevo León C.P 66583, Buena Vista
+              </p>
+            </div>
+              {/* Google Maps Embebido Funcional - Versión Simple y Confiable */}
+            <div className="relative h-64 md:h-96 bg-gray-100">
+              {/* Mapa embebido funcional */}
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d57471.05!2d-100.3293!3d25.6924!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zRWwgQ2FybWVuLCBOdWV2byBMZcOzbiwgTcOpeGljbw!5e0!3m2!1ses!2smx!4v1640995200000!5m2!1ses!2smx"
+                width="100%"
+                height="100%"
+                style={{ border: 0, filter: 'grayscale(0)' }}
+                allowFullScreen={true}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Ubicación de VITO Technologies en El Carmen, Nuevo León"
+                className="map-iframe w-full h-full"
+                onLoad={() => {
+                  const loadingDiv = document.getElementById('map-loading');
+                  if (loadingDiv) {
+                    loadingDiv.style.opacity = '0';
+                    setTimeout(() => {
+                      loadingDiv.style.display = 'none';
+                    }, 300);
+                  }
+                }}
+              ></iframe>
+              
+              {/* Fallback: Mapa estático con enlace directo si el embed falla */}
+              <div 
+                className="absolute inset-0 bg-gradient-to-br from-blue-100 to-blue-200 hidden"
+                id="map-fallback"
+              >
+                <div className="flex items-center justify-center h-full">
+                  <div className="text-center p-8">
+                    <MapPin className="w-16 h-16 text-vito-blue mx-auto mb-4" />
+                    <h3 className="text-xl font-bold text-gray-900 mb-2">VITO Technologies</h3>
+                    <p className="text-gray-600 mb-4">
+                      El Carmen, Nuevo León<br />
+                      C.P 66583, Buena Vista
+                    </p>
+                    <button
+                      onClick={() => window.open('https://maps.google.com/maps?q=El+Carmen,+Nuevo+Le%C3%B3n,+M%C3%A9xico', '_blank')}
+                      className="bg-vito-blue text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold"
+                    >
+                      🗺️ Abrir en Google Maps
+                    </button>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Overlay con información y botones funcionales */}
+              <div className="map-overlay absolute top-4 right-4 bg-white/95 backdrop-blur-sm rounded-lg p-4 shadow-lg max-w-xs">
+                <div className="flex items-start space-x-3">
+                  <div className="w-10 h-10 bg-vito-blue rounded-lg flex items-center justify-center flex-shrink-0">
+                    <MapPin className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-gray-900 text-sm">VITO Technologies</h4>
+                    <p className="text-xs text-gray-600 mt-1">
+                      El Carmen, Nuevo León<br />
+                      C.P 66583, Buena Vista
+                    </p>                    <div className="flex flex-col space-y-2 mt-3">
+                      <button
+                        onClick={() => window.open('https://maps.google.com/maps?q=El+Carmen,+Nuevo+Le%C3%B3n,+M%C3%A9xico&hl=es', '_blank')}
+                        className="map-button text-xs bg-vito-blue text-white px-3 py-1.5 rounded hover:bg-blue-700 transition-colors text-center cursor-pointer"
+                      >
+                        📍 Ver en Google Maps
+                      </button>
+                      <button
+                        onClick={() => window.open('https://www.google.com/maps/dir//El+Carmen,+Nuevo+Le%C3%B3n,+M%C3%A9xico', '_blank')}
+                        className="map-button text-xs bg-green-600 text-white px-3 py-1.5 rounded hover:bg-green-700 transition-colors text-center cursor-pointer"
+                      >
+                        🧭 Cómo llegar
+                      </button>                      <button
+                        onClick={() => {
+                          if (navigator.geolocation) {
+                            navigator.geolocation.getCurrentPosition((position) => {
+                              const lat = position.coords.latitude;
+                              const lng = position.coords.longitude;
+                              window.open(`https://www.google.com/maps/dir/${lat},${lng}/El+Carmen,+Nuevo+Le%C3%B3n,+M%C3%A9xico`, '_blank');
+                            });
+                          } else {
+                            window.open('https://www.google.com/maps/dir//El+Carmen,+Nuevo+Le%C3%B3n,+M%C3%A9xico', '_blank');
+                          }
+                        }}
+                        className="map-button text-xs bg-orange-600 text-white px-3 py-1.5 rounded hover:bg-orange-700 transition-colors text-center cursor-pointer"
+                      >
+                        📱 Desde mi ubicación
+                      </button>
+                      <button
+                        onClick={() => {
+                          const iframe = document.querySelector('.map-iframe') as HTMLIFrameElement;
+                          if (iframe) {
+                            iframe.src = iframe.src; // Recargar iframe para centrar en ubicación
+                          }
+                        }}
+                        className="map-button text-xs bg-purple-600 text-white px-3 py-1.5 rounded hover:bg-purple-700 transition-colors text-center cursor-pointer"
+                      >
+                        🎯 Centrar ubicación
+                      </button>
+                      <button
+                        onClick={() => {
+                          // Recargar el iframe para volver a la ubicación original
+                          const iframe = document.querySelector('.map-iframe') as HTMLIFrameElement;
+                          if (iframe) {
+                            const originalSrc = iframe.src;
+                            iframe.src = '';
+                            setTimeout(() => {
+                              iframe.src = originalSrc;
+                            }, 100);
+                          }
+                        }}
+                        className="map-button text-xs bg-purple-600 text-white px-3 py-1.5 rounded hover:bg-purple-700 transition-colors text-center cursor-pointer"
+                      >
+                        🎯 Volver a ubicación
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Indicador de carga */}
+              <div className="absolute inset-0 bg-gray-200 flex items-center justify-center opacity-100 transition-opacity duration-300" id="map-loading">
+                <div className="text-center text-gray-500">
+                  <div className="w-8 h-8 border-4 border-vito-blue border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
+                  <p className="text-sm">Cargando mapa interactivo...</p>
+                </div>
+              </div>
+            </div>
+            
+            {/* Información adicional debajo del mapa */}
+            <div className="bg-gray-50 p-4 border-t border-gray-200">
+              <div className="flex flex-col md:flex-row md:items-center md:justify-between space-y-2 md:space-y-0">
+                <div className="text-sm text-gray-600">
+                  <strong className="text-gray-900">Horarios:</strong> Lunes a Viernes 9:00 AM - 6:00 PM
+                </div>
+                <div className="text-sm text-gray-600">
+                  <strong className="text-gray-900">Tel:</strong> 
+                  <a href="tel:+5218361117670" className="text-vito-blue hover:underline ml-1">
+                    +52 (836) 111-7670
+                  </a>
+                </div>
+                <div className="text-sm text-gray-600">
+                  <strong className="text-gray-900">Email:</strong> 
+                  <a href="mailto:info@vitotechnologies.com" className="text-vito-blue hover:underline ml-1">
+                    info@vitotechnologies.com
+                  </a>
+                </div>
               </div>
             </div>
           </div>

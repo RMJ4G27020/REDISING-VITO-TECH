@@ -26,66 +26,109 @@ const NosotrosPage: React.FC = () => {
   useEffect(() => {
     const observerOptions = {
       threshold: 0.2,
-      rootMargin: '-50px 0px -50px 0px'
+      rootMargin: '-20px'
     }
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        const sectionId = entry.target.id || 'hero'
-        
-        if (entry.isIntersecting) {          
-          // Activar contadores cuando hero es visible
+        if (entry.isIntersecting) {
+          const sectionId = entry.target.id || 'hero'
+            // Activar contadores cuando la sección hero es visible
           if (sectionId === 'hero' && !countersVisible) {
             setCountersVisible(true)
           }
 
-          // Animar elementos dentro de la sección
-          const animatedElements = entry.target.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale')
+          // Activar animaciones específicas por sección
+          entry.target.classList.add('animate-in')
+          
+          // Animaciones específicas para elementos hijo
+          const animatedElements = entry.target.querySelectorAll('.animate-on-scroll')
           animatedElements.forEach((element, index) => {
             setTimeout(() => {
-              element.classList.add('active')
-            }, index * 100) // Animación escalonada
+              element.classList.add('animate-in')
+            }, index * 100) // Delay escalonado
           })
         }
       })
     }, observerOptions)
 
-    // Observar todas las secciones y elementos animables
+    // Observar todas las secciones
     const sections = document.querySelectorAll('section[id]')
-    sections.forEach((section) => observer.observe(section))
+    sections.forEach((section) => {
+      section.classList.add('animate-on-scroll')
+      observer.observe(section)
+    })
 
-    // Observador adicional para elementos individuales con animaciones específicas
-    const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale')
-    revealElements.forEach((element) => observer.observe(element))
+    // Observer específico para elementos con animaciones
+    const elementObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const element = entry.target as HTMLElement
+          const animationType = element.dataset.animation
+          
+          if (animationType) {
+            element.classList.add(animationType)
+          }
+        }
+      })
+    }, { threshold: 0.1 })
 
-    return () => observer.disconnect()
+    // Observar elementos con data-animation
+    const animatedElements = document.querySelectorAll('[data-animation]')
+    animatedElements.forEach(element => elementObserver.observe(element))
+
+    return () => {
+      observer.disconnect()
+      elementObserver.disconnect()
+    }
   }, [countersVisible])
-
-  // Animación de contadores
-  const AnimatedCounter: React.FC<{ value: number; suffix?: string }> = ({ value, suffix = '' }) => {
+  // Animación de contadores profesional
+  const AnimatedCounter: React.FC<{ value: number; suffix?: string; delay?: number }> = ({ 
+    value, 
+    suffix = '', 
+    delay = 0 
+  }) => {
     const [count, setCount] = useState(0)
+    const [isAnimating, setIsAnimating] = useState(false)
 
     useEffect(() => {
       if (!countersVisible) return
 
-      const duration = 2000
-      const increment = value / (duration / 16)
-      let current = 0
-
-      const timer = setInterval(() => {
-        current += increment
-        if (current >= value) {
-          setCount(value)
-          clearInterval(timer)
-        } else {
-          setCount(Math.floor(current))
+      const startAnimation = () => {
+        setIsAnimating(true)
+        const duration = 2500 + (Math.random() * 500) // Variación natural
+        const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3)
+        
+        let startTime: number
+        const animateCount = (timestamp: number) => {
+          if (!startTime) startTime = timestamp
+          const progress = Math.min((timestamp - startTime) / duration, 1)
+          const easedProgress = easeOutCubic(progress)
+          
+          setCount(Math.floor(value * easedProgress))
+          
+          if (progress < 1) {
+            requestAnimationFrame(animateCount)
+          } else {
+            setCount(value)
+            setIsAnimating(false)
+          }
         }
-      }, 16)
+        
+        requestAnimationFrame(animateCount)
+      }
 
-      return () => clearInterval(timer)
-    }, [countersVisible, value])
+      const timer = setTimeout(startAnimation, delay)
+      return () => clearTimeout(timer)
+    }, [countersVisible, value, delay])
 
-    return <span>{count}{suffix}</span>
+    return (
+      <span className={`inline-block transition-all duration-300 ${
+        isAnimating ? 'animate-counter-pulse' : ''
+      }`}>
+        {count.toLocaleString()}{suffix}
+      </span>
+    )
   }
   const historyMilestones = [
     {
@@ -192,69 +235,51 @@ const NosotrosPage: React.FC = () => {
     }
   ]
   return (
-    <div className="min-h-screen bg-gray-50">      {/* Hero Section Mejorada con Animaciones Profesionales */}
-      <section id="hero" className="relative min-h-screen flex items-center overflow-hidden">
-        {/* Background con gradiente animado y efectos visuales */}
-        <div className="absolute inset-0 bg-gradient-to-br from-vito-blue via-blue-600 to-vito-dark-blue animate-gradientShift">
-          <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/20"></div>
+    <div className="min-h-screen bg-gray-50">      {/* Hero Section Mejorada */}
+      <section id="hero" className="relative min-h-screen flex items-center overflow-hidden">        {/* Background con gradiente animado profesional */}
+        <div className="absolute inset-0 bg-gradient-to-br from-vito-blue via-blue-600 to-vito-dark-blue">
+          <div className="absolute inset-0 bg-gradient-to-r from-black/20 to-transparent"></div>
           
-          {/* Patrones geométricos animados */}
-          <div className="absolute inset-0 opacity-20">
-            <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-white rounded-full mix-blend-overlay animate-float"></div>
-            <div className="absolute top-3/4 right-1/4 w-96 h-96 bg-white rounded-full mix-blend-overlay animate-floatSlow"></div>
-            <div className="absolute bottom-1/4 left-1/2 w-32 h-32 bg-white rounded-full mix-blend-overlay animate-float delay-700"></div>
-          </div>
-          
-          {/* Efectos de partículas */}
-          <div className="absolute inset-0">
-            {[...Array(50)].map((_, i) => (
-              <div
-                key={i}
-                className="absolute w-1 h-1 bg-white rounded-full animate-pulse"
-                style={{
-                  left: `${Math.random() * 100}%`,
-                  top: `${Math.random() * 100}%`,
-                  animationDelay: `${Math.random() * 3}s`,
-                  animationDuration: `${2 + Math.random() * 3}s`
-                }}
-              ></div>
-            ))}
+          {/* Partículas flotantes sutiles y profesionales */}
+          <div className="absolute inset-0 opacity-10">
+            <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-white rounded-full mix-blend-overlay animate-floating-particles-subtle"></div>
+            <div className="absolute top-3/4 right-1/4 w-96 h-96 bg-white rounded-full mix-blend-overlay animate-particle-drift-subtle delay-500"></div>
+            <div className="absolute bottom-1/4 left-1/2 w-32 h-32 bg-white rounded-full mix-blend-overlay animate-floating-particles-subtle delay-300"></div>
           </div>
         </div>
 
-        {/* Contenido principal */}
+        {/* Contenido principal con animaciones profesionales */}
         <div className="relative z-10 container-custom max-w-7xl mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Texto principal con animaciones escalonadas */}
             <div className="text-white space-y-8">
-              <div className="space-y-6">
-                <div className="reveal-left inline-flex items-center px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-sm font-medium hover-glow">
+              <div className="space-y-6">                <div 
+                  className="inline-flex items-center px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-sm font-medium animate-professional-fadeIn delay-100"
+                  data-animation="animate-professional-scaleIn"
+                >
                   <MapPin className="w-4 h-4 mr-2" />
-                  Nuevo León & Tamaulipas
+                  El Carmen, Nuevo León
                 </div>
                 
-                <h1 className="reveal-left delay-200 text-6xl lg:text-7xl font-black leading-tight">
-                  <span className="block animate-fadeInUp">Nosotros</span>
-                  <span className="block text-3xl lg:text-4xl font-light text-blue-200 mt-2 animate-fadeInUp delay-300">
+                <h1 className="text-6xl lg:text-7xl font-black leading-tight animate-professional-slideInLeft delay-200">
+                  <span className="block">Nosotros</span>
+                  <span className="block text-3xl lg:text-4xl font-light text-blue-200 mt-2 animate-professional-fadeIn delay-400">
                     Transformando empresas con tecnología
                   </span>
-                </h1>
-
-                <div className="reveal-left delay-400 text-xl leading-relaxed space-y-4 text-blue-100">
-                  <p className="animate-fadeInUp delay-500">
+                </h1>                <div className="text-xl leading-relaxed space-y-4 text-blue-100 animate-professional-fadeIn delay-500">
+                  <p className="animate-on-scroll" data-animation="animate-professional-slideInLeft">
                     Somos una empresa dedicada a ofrecer <strong className="text-white">servicios y soluciones tecnológicas de calidad</strong> para la optimización de procesos en Automatización en la cadena de suministros, trazabilidad en producción de inventarios, desarrollo de software y gestión de información.
-                  </p>
-                  <p className="animate-fadeInUp delay-600">
-                    Con <strong className="text-white">más de 10 años de experiencia</strong> en el mercado industrial, contamos con cobertura completa en Nuevo León y Tamaulipas.
+                  </p>                  <p className="animate-on-scroll" data-animation="animate-professional-slideInLeft delay-200">
+                    Con <strong className="text-white">más de 10 años de experiencia</strong> en el mercado industrial, nuestra sede principal se encuentra en <strong className="text-white">El Carmen, Nuevo León, C.P 66583, Buena Vista</strong>, con cobertura en toda la región.
                   </p>
                 </div>
 
-                <div className="reveal-left delay-700 flex flex-col sm:flex-row gap-4 pt-4">
-                  <button className="group bg-white text-vito-blue px-8 py-4 rounded-xl font-semibold hover:bg-blue-50 transition-all duration-300 flex items-center justify-center hover-lift animate-shimmer">
+                <div className="flex flex-col sm:flex-row gap-4 pt-4 animate-professional-scaleIn delay-700">
+                  <button className="group bg-white text-vito-blue px-8 py-4 rounded-xl font-semibold hover-professional-lift-subtle transition-all-smooth flex items-center justify-center">
                     Conoce Nuestros Servicios
                     <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                   </button>
-                  <button className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold hover:bg-white hover:text-vito-blue transition-all duration-300 hover-lift">
+                  <button className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold hover:bg-white hover:text-vito-blue transition-all-smooth hover-professional-lift-subtle">
                     Ver Casos de Éxito
                   </button>
                 </div>
@@ -262,166 +287,132 @@ const NosotrosPage: React.FC = () => {
             </div>
 
             {/* Estadísticas mejoradas con animaciones profesionales */}
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-2 gap-6 animate-professional-slideInRight delay-600">
               {[
                 { value: 500, label: 'Clientes satisfechos', icon: Users, color: 'from-emerald-400 to-emerald-500' },
                 { value: 250, label: 'Proyectos exitosos', icon: CheckCircle, color: 'from-blue-400 to-blue-500' },
                 { value: 1500, label: 'Instalaciones', icon: Building2, color: 'from-purple-400 to-purple-500' },
                 { value: 10, label: 'Años de experiencia', icon: Calendar, color: 'from-orange-400 to-orange-500' }
-              ].map((stat, index) => (
-                <div 
+              ].map((stat, index) => (                <div 
                   key={index} 
-                  className={`reveal-scale bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center transform transition-all duration-500 hover:scale-105 hover:bg-white/20 hover-glow animate-bounceIn`}
-                  style={{ animationDelay: `${800 + index * 200}ms` }}
+                  className={`bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center hover-professional-lift-subtle transition-all-smooth animate-professional-scaleIn delay-${800 + (index * 100)}`}
+                  data-animation="animate-professional-fadeIn"
                 >
-                  <div className={`w-16 h-16 bg-gradient-to-r ${stat.color} rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg animate-rotateIn delay-${index + 2}00`}>
+                  <div className={`w-16 h-16 bg-gradient-to-r ${stat.color} rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg`}>
                     <stat.icon className="w-8 h-8 text-white" />
                   </div>
                   <div className="text-4xl font-black text-white mb-2">
-                    <AnimatedCounter value={stat.value} suffix={stat.label.includes('Años') ? '+' : ''} />
+                    <AnimatedCounter 
+                      value={stat.value} 
+                      suffix={stat.label.includes('Años') ? '+' : ''} 
+                      delay={index * 200}
+                    />
                   </div>
                   <div className="text-blue-200 font-medium">{stat.label}</div>
                 </div>
               ))}
             </div>
-          </div>
-
-          {/* Scroll indicator animado */}
+          </div>          {/* Scroll indicator animado */}
           <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-            <div className="w-8 h-12 border-2 border-white/50 rounded-full flex justify-center">
-              <div className="w-1 h-3 bg-white rounded-full mt-2 animate-pulse"></div>
-            </div>
-            <ChevronDown className="w-6 h-6 text-white/70 mx-auto mt-2" />
+            <ChevronDown className="w-8 h-8 text-white/70" />
           </div>
         </div>
-      </section>      {/* Historia de VITO Technologies - Diseño Mejorado con Animaciones */}
+      </section>      {/* Historia de VITO Technologies - Diseño Profesional y Sutil */}
       <section id="historia" className="py-24 bg-white relative overflow-hidden">
-        {/* Background decorativo animado */}
+        {/* Background decorativo sutil */}
         <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-purple-50"></div>
-        <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-blue-100/50 to-transparent animate-fadeInRight delay-300"></div>
-        
-        {/* Elementos decorativos flotantes */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-20 left-10 w-20 h-20 bg-blue-200/30 rounded-full animate-float delay-500"></div>
-          <div className="absolute bottom-32 right-20 w-16 h-16 bg-purple-200/30 rounded-full animate-floatSlow delay-700"></div>
-          <div className="absolute top-1/2 left-1/4 w-8 h-8 bg-blue-300/40 rounded-full animate-pulse delay-200"></div>
-        </div>
+        <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-blue-100/30 to-transparent"></div>
         
         <div className="relative container-custom max-w-7xl mx-auto px-4">
-          <div className="text-center mb-16">
-            <div className="reveal inline-flex items-center px-4 py-2 bg-vito-blue/10 rounded-full text-vito-blue font-medium mb-4 hover-glow">
+          <div className="text-center mb-16 animate-on-scroll" data-animation="animate-professional-fadeIn">
+            <div className="inline-flex items-center px-4 py-2 bg-vito-blue/10 rounded-full text-vito-blue font-medium mb-4 animate-professional-scaleIn">
               <Calendar className="w-4 h-4 mr-2" />
               Nuestra Trayectoria
             </div>
-            <h2 className="reveal delay-200 text-5xl font-black text-gray-900 mb-6">
-              Historia de <span className="text-vito-blue animate-shimmer">VITO Technologies</span>
+            <h2 className="text-5xl font-black text-gray-900 mb-6">
+              Historia de <span className="text-vito-blue">VITO Technologies</span>
             </h2>
-            <p className="reveal delay-400 text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed animate-professional-fadeIn delay-300">
               Una década de evolución constante, innovación tecnológica y crecimiento empresarial que nos ha posicionado como líderes del sector.
             </p>
           </div>
 
           <div className="relative max-w-6xl mx-auto">
-            {/* Timeline moderna con animaciones */}
-            <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-vito-blue via-blue-400 to-purple-500 rounded-full animate-slideInDown delay-500"></div>
+            {/* Timeline moderna con animación sutil */}
+            <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-vito-blue via-blue-400 to-purple-500 rounded-full animate-timeline-draw"></div>
             
-            {historyMilestones.map((milestone, index) => {
-              const isEven = index % 2 === 0
-              return (
-                <div 
-                  key={index} 
-                  className={`relative flex items-center mb-16 group ${
-                    isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'
-                  }`}
-                >
-                  <div className={`w-full lg:w-5/12 ${isEven ? 'lg:pr-12' : 'lg:pl-12'}`}>
-                    <div className={`reveal-${isEven ? 'left' : 'right'} bg-white rounded-3xl shadow-xl p-8 transform transition-all duration-700 hover:scale-105 hover:shadow-2xl border border-gray-100 hover-lift hover-glow ${
-                      isEven ? 'lg:text-right' : ''
-                    }`}
-                    style={{ animationDelay: `${600 + index * 200}ms` }}
-                    >
-                      <div className={`inline-flex items-center px-4 py-2 rounded-full text-sm font-bold mb-4 animate-bounceIn delay-${700 + index * 200} ${
-                        index % 4 === 0 ? 'bg-blue-100 text-blue-600' :
-                        index % 4 === 1 ? 'bg-emerald-100 text-emerald-600' :
-                        index % 4 === 2 ? 'bg-purple-100 text-purple-600' :
-                        'bg-orange-100 text-orange-600'
-                      }`}>
-                        {milestone.year}
-                      </div>
-                      <h3 className="text-2xl font-bold text-gray-900 mb-4 group-hover:text-vito-blue transition-colors">
-                        {milestone.title}
-                      </h3>
-                      <p className="text-gray-600 leading-relaxed">{milestone.description}</p>
-                      
-                      {/* Efecto shimmer en hover */}
-                      <div className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-shimmer"></div>
-                    </div>
-                  </div>
-                  
-                  {/* Timeline dot mejorado con animaciones */}
-                  <div className="absolute left-1/2 transform -translate-x-1/2 z-10">
-                    <div className={`w-8 h-8 rounded-full border-4 border-white shadow-lg transition-all duration-500 group-hover:scale-125 animate-scaleIn delay-${500 + index * 100} ${
-                      index % 4 === 0 ? 'bg-blue-500 animate-pulseGlow' :
-                      index % 4 === 1 ? 'bg-emerald-500 animate-pulseGlow' :
-                      index % 4 === 2 ? 'bg-purple-500 animate-pulseGlow' :
-                      'bg-orange-500 animate-pulseGlow'
+            {historyMilestones.map((milestone, index) => (
+              <div 
+                key={index} 
+                className={`relative flex items-center mb-16 group animate-on-scroll ${
+                  index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'
+                }`}
+                data-animation={`animate-timeline-card-reveal delay-${index * 100}`}
+              >
+                <div className={`w-full lg:w-5/12 ${index % 2 === 0 ? 'lg:pr-12' : 'lg:pl-12'}`}>
+                  <div className={`bg-white rounded-3xl shadow-lg p-8 hover-professional-lift-subtle border border-gray-100 hover:border-blue-200 transition-all duration-300 ${
+                    index % 2 === 0 ? 'lg:text-right' : ''
+                  }`}>
+                    <div className={`inline-flex items-center px-4 py-2 rounded-full text-sm font-bold mb-4 animate-professional-scaleIn delay-${index * 150} ${
+                      index % 4 === 0 ? 'bg-blue-100 text-blue-600' :
+                      index % 4 === 1 ? 'bg-emerald-100 text-emerald-600' :
+                      index % 4 === 2 ? 'bg-purple-100 text-purple-600' :
+                      'bg-orange-100 text-orange-600'
                     }`}>
-                      <div className="absolute inset-0 rounded-full animate-ping opacity-20 bg-current"></div>
-                      <div className="absolute inset-1 rounded-full bg-white opacity-30 animate-pulse"></div>
+                      <Calendar className="w-4 h-4 mr-2" />
+                      {milestone.year}
                     </div>
+                    <h3 className="text-2xl font-bold text-gray-900 mb-4">{milestone.title}</h3>
+                    <p className="text-gray-600 leading-relaxed">{milestone.description}</p>
                   </div>
-                  
-                  <div className="w-full lg:w-5/12"></div>
                 </div>
-              )
-            })}
-          </div>
-
-          {/* Elementos adicionales animados */}
-          <div className="mt-16 text-center">
-            <div className="reveal-scale inline-flex items-center px-6 py-3 bg-gradient-to-r from-vito-blue to-blue-600 text-white rounded-full font-semibold animate-shimmer hover-lift">
-              <TrendingUp className="w-5 h-5 mr-2" />
-              Crecimiento Continuo
-            </div>
+                
+                {/* Timeline dot sutil */}
+                <div className="absolute left-1/2 transform -translate-x-1/2 z-10">
+                  <div className={`w-6 h-6 rounded-full border-3 border-white shadow-md animate-timeline-dot-pop delay-${index * 200} ${
+                    index % 4 === 0 ? 'bg-blue-500' :
+                    index % 4 === 1 ? 'bg-emerald-500' :
+                    index % 4 === 2 ? 'bg-purple-500' :
+                    'bg-orange-500'
+                  }`}>
+                  </div>
+                </div>
+                
+                <div className="w-full lg:w-5/12"></div>
+              </div>
+            ))}
           </div>
         </div>
-      </section>      {/* Misión, Visión y Valores - Diseño Premium con Animaciones */}
+      </section>      {/* Misión, Visión y Valores - Diseño Profesional Sutil */}
       <section id="mision-vision" className="py-24 relative overflow-hidden">
-        {/* Background con patrones animados */}
+        {/* Background profesional sutil */}
         <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-vito-dark-blue to-black"></div>
-        <div className="absolute inset-0 bg-gray-900/10 animate-gradientShift" style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+        <div className="absolute inset-0 bg-gray-900/10" style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
         }}></div>
         
-        {/* Elementos decorativos flotantes */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-20 left-20 w-32 h-32 bg-blue-500/10 rounded-full animate-float"></div>
-          <div className="absolute bottom-20 right-20 w-24 h-24 bg-purple-500/10 rounded-full animate-floatSlow delay-300"></div>
-          <div className="absolute top-1/2 right-1/4 w-16 h-16 bg-blue-400/10 rounded-full animate-pulse delay-500"></div>
-        </div>
-        
         <div className="relative container-custom max-w-7xl mx-auto px-4">
-          <div className="text-center mb-20">
-            <div className="reveal inline-flex items-center px-6 py-3 bg-white/10 backdrop-blur-sm rounded-full text-white font-medium mb-6 animate-shimmer hover-glow">
+          <div className="text-center mb-20 animate-on-scroll" data-animation="animate-professional-fadeIn">
+            <div className="inline-flex items-center px-6 py-3 bg-white/10 backdrop-blur-sm rounded-full text-white font-medium mb-6 animate-professional-scaleIn">
               <Target className="w-5 h-5 mr-3" />
               Nuestros Fundamentos
             </div>
-            <h2 className="reveal delay-200 text-5xl font-black text-white mb-6">
-              Misión, Visión y <span className="text-blue-400 animate-shimmer">Valores</span>
+            <h2 className="text-5xl font-black text-white mb-6">
+              Misión, Visión y <span className="text-blue-400">Valores</span>
             </h2>
-            <p className="reveal delay-400 text-xl text-blue-200 max-w-3xl mx-auto">
+            <p className="text-xl text-blue-200 max-w-3xl mx-auto animate-professional-fadeIn delay-300">
               Los principios que guían cada decisión y nos impulsan hacia la excelencia tecnológica.
             </p>
           </div>
 
-          {/* Misión y Visión mejoradas con animaciones profesionales */}
+          {/* Misión y Visión con efectos sutiles */}
           <div className="grid lg:grid-cols-2 gap-12 mb-20">
             {/* Misión */}
-            <div className="reveal-left group relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-blue-600 rounded-3xl blur-xl opacity-20 group-hover:opacity-30 transition-opacity animate-pulseGlow"></div>
-              <div className="relative bg-white/10 backdrop-blur-lg rounded-3xl p-10 border border-white/20 hover:border-white/30 transition-all duration-500 hover-lift hover-tilt">
+            <div className="group relative animate-on-scroll" data-animation="animate-professional-slideInLeft">
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-blue-600 rounded-3xl blur-xl opacity-10 group-hover:opacity-20 transition-opacity duration-500"></div>
+              <div className="relative bg-white/10 backdrop-blur-lg rounded-3xl p-10 border border-white/20 hover:border-white/30 hover-professional-lift-subtle transition-all duration-300">
                 <div className="flex items-center mb-8">
-                  <div className="w-16 h-16 bg-gradient-to-r from-blue-400 to-blue-500 rounded-2xl flex items-center justify-center mr-6 animate-rotateIn delay-600 group-hover:scale-110 transition-transform duration-500">
+                  <div className="w-16 h-16 bg-gradient-to-r from-blue-400 to-blue-500 rounded-2xl flex items-center justify-center mr-6">
                     <Target className="w-8 h-8 text-white" />
                   </div>
                   <h3 className="text-3xl font-black text-white">Nuestra Misión</h3>
@@ -429,18 +420,15 @@ const NosotrosPage: React.FC = () => {
                 <p className="text-blue-100 leading-relaxed text-lg">
                   Transformar la operación de las empresas a través de <strong className="text-white">soluciones tecnológicas innovadoras</strong>, proporcionando herramientas de identificación automática, movilidad empresarial y tecnología industrial que optimicen sus procesos y potencien su crecimiento.
                 </p>
-                
-                {/* Efecto de brillo animado */}
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-blue-400 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-shimmer"></div>
               </div>
             </div>
 
             {/* Visión */}
-            <div className="reveal-right delay-300 group relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-purple-600 rounded-3xl blur-xl opacity-20 group-hover:opacity-30 transition-opacity animate-pulseGlow"></div>
-              <div className="relative bg-white/10 backdrop-blur-lg rounded-3xl p-10 border border-white/20 hover:border-white/30 transition-all duration-500 hover-lift hover-tilt">
+            <div className="group relative animate-on-scroll" data-animation="animate-professional-slideInRight">
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-purple-600 rounded-3xl blur-xl opacity-10 group-hover:opacity-20 transition-opacity duration-500"></div>
+              <div className="relative bg-white/10 backdrop-blur-lg rounded-3xl p-10 border border-white/20 hover:border-white/30 hover-professional-lift-subtle transition-all duration-300">
                 <div className="flex items-center mb-8">
-                  <div className="w-16 h-16 bg-gradient-to-r from-purple-400 to-purple-500 rounded-2xl flex items-center justify-center mr-6 animate-rotateIn delay-800 group-hover:scale-110 transition-transform duration-500">
+                  <div className="w-16 h-16 bg-gradient-to-r from-purple-400 to-purple-500 rounded-2xl flex items-center justify-center mr-6">
                     <Globe className="w-8 h-8 text-white" />
                   </div>
                   <h3 className="text-3xl font-black text-white">Nuestra Visión</h3>
@@ -448,17 +436,14 @@ const NosotrosPage: React.FC = () => {
                 <p className="text-purple-100 leading-relaxed text-lg">
                   Ser la empresa <strong className="text-white">líder en México</strong> en soluciones tecnológicas empresariales, reconocida por nuestra innovación, calidad de servicio y capacidad de transformar digitalmente a las organizaciones hacia un futuro más eficiente y competitivo.
                 </p>
-                
-                {/* Efecto de brillo animado */}
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-purple-400 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-shimmer"></div>
               </div>
             </div>
           </div>
 
-          {/* Valores con diseño de tarjetas flotantes mejorado */}
-          <div>
-            <h3 className="reveal text-4xl font-black text-center text-white mb-16 delay-500">
-              Nuestros <span className="text-blue-400 animate-shimmer">Valores</span>
+          {/* Valores con diseño profesional sutil */}
+          <div className="animate-on-scroll" data-animation="animate-professional-fadeIn delay-400">
+            <h3 className="text-4xl font-black text-center text-white mb-16">
+              Nuestros <span className="text-blue-400">Valores</span>
             </h3>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
               {values.map((value, index) => {
@@ -466,48 +451,19 @@ const NosotrosPage: React.FC = () => {
                 return (
                   <div 
                     key={index} 
-                    className={`reveal-scale group relative transform hover:scale-105 transition-all duration-500 delay-${600 + index * 100}`}
+                    className="group relative hover-professional-lift-subtle transition-all-smooth animate-on-scroll"
+                    data-animation={`animate-professional-scaleIn delay-${index * 100}`}
                   >
-                    {/* Glow effect animado */}
-                    <div className={`absolute inset-0 bg-gradient-to-r ${value.color} rounded-3xl blur-xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 animate-pulseGlow`}></div>
-                    
-                    <div className="relative bg-white/10 backdrop-blur-lg rounded-3xl p-8 border border-white/20 group-hover:border-white/40 transition-all duration-500 h-full hover-lift hover-tilt">
-                      {/* Icono con animaciones */}
-                      <div className={`w-16 h-16 bg-gradient-to-r ${value.color} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 animate-bounceIn delay-${700 + index * 100} group-hover:animate-pulse`}>
+                    <div className="relative bg-white/10 backdrop-blur-lg rounded-3xl p-8 border border-white/20 group-hover:border-white/30 transition-all duration-300 h-full">
+                      <div className={`w-16 h-16 bg-gradient-to-r ${value.color} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-105 transition-transform duration-300`}>
                         <IconComponent className="w-8 h-8 text-white" />
                       </div>
-                      
-                      <h4 className="text-2xl font-bold text-white mb-4 group-hover:text-blue-300 transition-colors">
-                        {value.title}
-                      </h4>
-                      <p className="text-gray-300 leading-relaxed group-hover:text-gray-200 transition-colors">
-                        {value.description}
-                      </p>
-                      
-                      {/* Efecto shimmer */}
-                      <div className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-shimmer"></div>
-                      
-                      {/* Partículas flotantes */}
-                      <div className="absolute top-4 right-4 w-2 h-2 bg-white/30 rounded-full animate-pulse opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                      <div className="absolute bottom-6 left-6 w-1 h-1 bg-white/40 rounded-full animate-ping opacity-0 group-hover:opacity-100 transition-opacity delay-200"></div>
+                      <h4 className="text-2xl font-bold text-white mb-4">{value.title}</h4>
+                      <p className="text-gray-300 leading-relaxed">{value.description}</p>
                     </div>
                   </div>
                 )
               })}
-            </div>
-          </div>
-
-          {/* Elemento decorativo final */}
-          <div className="mt-16 text-center">
-            <div className="reveal-scale delay-800 inline-flex items-center space-x-4">
-              {[Shield, Zap, Heart, TrendingUp].map((Icon, index) => (
-                <div 
-                  key={index}
-                  className={`w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center animate-float delay-${800 + index * 200} hover-glow cursor-pointer`}
-                >
-                  <Icon className="w-6 h-6 text-white" />
-                </div>
-              ))}
             </div>
           </div>
         </div>
@@ -683,8 +639,7 @@ const NosotrosPage: React.FC = () => {
               </button>
             </div>
 
-            {/* Información de contacto */}
-            <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            {/* Información de contacto */}            <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
               <div className="flex items-center justify-center space-x-3">
                 <Phone className="w-6 h-6 text-blue-300" />
                 <span className="text-blue-100">+52 (836) 111-7670</span>
@@ -695,7 +650,7 @@ const NosotrosPage: React.FC = () => {
               </div>
               <div className="flex items-center justify-center space-x-3">
                 <MapPin className="w-6 h-6 text-blue-300" />
-                <span className="text-blue-100">Nuevo León & Tamaulipas</span>
+                <span className="text-blue-100">El Carmen, Nuevo León C.P 66583</span>
               </div>
             </div>
           </div>

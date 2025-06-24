@@ -7,12 +7,20 @@ import {
   HelpCircle,
   Filter,
   Star,
-  Eye
+  Eye,
+  Phone,
+  Mail
 } from 'lucide-react'
+import PageHero from '../components/PageHero'
+import { Link } from 'react-router-dom'
 
 const RecursosPage: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('todos')
+
+  const breadcrumbs = [
+    { label: 'Recursos', active: true }
+  ]
 
   const categories = [
     { id: 'todos', name: 'Todos los Recursos' },
@@ -138,23 +146,14 @@ const RecursosPage: React.FC = () => {
         return 'bg-gray-100 text-gray-700'
     }
   }
-
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-vito-blue to-blue-800 text-white py-16 md:py-24">
-        <div className="container-custom max-w-7xl mx-auto px-4">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black mb-6">
-              Centro de <span className="text-vito-light">Recursos</span>
-            </h1>
-            <p className="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto leading-relaxed">
-              Documentación técnica, manuales, guías y recursos para maximizar 
-              el rendimiento de tus soluciones tecnológicas.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        title="Centro de"
+        subtitle="Recursos"
+        description="Documentación técnica, guías, manuales y recursos especializados para optimizar el uso de nuestras soluciones tecnológicas."
+        breadcrumbs={breadcrumbs}      />
 
       {/* Search and Filter Section */}
       <section className="py-12 bg-gray-50">
@@ -333,9 +332,7 @@ const RecursosPage: React.FC = () => {
             </div>
           )}
         </div>
-      </section>
-
-      {/* Help Section */}
+      </section>      {/* Help Section */}
       <section className="py-16 bg-vito-blue text-white">
         <div className="container-custom max-w-7xl mx-auto px-4 text-center">
           <h2 className="text-3xl md:text-4xl font-black mb-6">
@@ -345,12 +342,63 @@ const RecursosPage: React.FC = () => {
             Nuestro equipo de soporte está disponible para ayudarte con cualquier consulta técnica.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-white text-vito-blue px-8 py-4 rounded-lg font-semibold hover:shadow-lg transition-all duration-300">
+            <Link 
+              to="/#contacto"
+              className="bg-white text-vito-blue px-8 py-4 rounded-lg font-semibold hover:shadow-lg transition-all duration-300 inline-flex items-center justify-center"
+            >
+              <Phone className="w-5 h-5 mr-2" />
               Contactar Soporte
-            </button>
-            <button className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-vito-blue transition-all duration-300">
+            </Link>
+            <Link 
+              to="/#contacto"
+              className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-vito-blue transition-all duration-300 inline-flex items-center justify-center"
+            >
+              <Mail className="w-5 h-5 mr-2" />
               Solicitar Documento
-            </button>
+            </Link>
+          </div>
+          
+          {/* FAQ Section */}
+          <div className="mt-16 max-w-4xl mx-auto">
+            <h3 className="text-2xl font-bold mb-8">Preguntas Frecuentes</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+              <div className="bg-white/10 p-6 rounded-lg">
+                <h4 className="font-semibold mb-2 flex items-center">
+                  <HelpCircle className="w-5 h-5 mr-2" />
+                  ¿Cómo descargo los manuales?
+                </h4>
+                <p className="text-blue-100 text-sm">
+                  Simplemente haz clic en el botón de descarga junto al documento que necesites. Los archivos se descargarán directamente a tu dispositivo.
+                </p>
+              </div>
+              <div className="bg-white/10 p-6 rounded-lg">
+                <h4 className="font-semibold mb-2 flex items-center">
+                  <HelpCircle className="w-5 h-5 mr-2" />
+                  ¿Necesito registro para acceder?
+                </h4>
+                <p className="text-blue-100 text-sm">
+                  La mayoría de recursos están disponibles sin registro. Para documentos especializados puede requerirse autenticación.
+                </p>
+              </div>
+              <div className="bg-white/10 p-6 rounded-lg">
+                <h4 className="font-semibold mb-2 flex items-center">
+                  <HelpCircle className="w-5 h-5 mr-2" />
+                  ¿Con qué frecuencia se actualizan?
+                </h4>
+                <p className="text-blue-100 text-sm">
+                  Nuestros recursos se actualizan constantemente. Las versiones más recientes siempre están disponibles en esta sección.
+                </p>
+              </div>
+              <div className="bg-white/10 p-6 rounded-lg">
+                <h4 className="font-semibold mb-2 flex items-center">
+                  <HelpCircle className="w-5 h-5 mr-2" />
+                  ¿Puedo solicitar documentos específicos?
+                </h4>
+                <p className="text-blue-100 text-sm">
+                  Sí, contáctanos si necesitas documentación específica que no esté disponible en nuestro catálogo actual.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -22,30 +22,27 @@ const TikTokIcon: React.FC<{ className?: string }> = ({ className }) => (
 
 const Footer: React.FC = () => {
   console.log('Footer component rendering')
-  
-  const [newsletterData, setNewsletterData] = useState({
+    const [newsletterData, setNewsletterData] = useState({
     fullName: '',
     email: ''
   })
-  const quickLinks = [
-    { name: 'Inicio', href: '#home' },
-    { name: 'Nosotros', href: '#nosotros' },
-    { name: 'Productos', href: '#soluciones' },
-    { name: 'Servicios', href: '#servicios' },
-    { name: 'Blog & Actualidad', href: '#blog' },
-    { name: 'Contacto', href: '#contacto' },
-    { name: 'Vito Store', href: '#tienda' }
-  ]
 
+  const quickLinks = [
+    { name: 'Inicio', href: '/' },
+    { name: 'Nosotros', href: '/nosotros' },
+    { name: 'Productos', href: '/productos' },
+    { name: 'Servicios', href: '/servicios' },
+    { name: 'Blog & Actualidad', href: '/blog' },
+    { name: 'Recursos', href: '/recursos' },
+    { name: 'Contacto', href: '/#contacto' }
+  ]
   const products = [
-    { name: 'Impresoras', href: '#impresoras' },
-    { name: 'Escáneres', href: '#escaneres' },
-    { name: 'Consumibles', href: '#consumibles' },
-    { name: 'Terminales', href: '#terminales' },
-    { name: 'Cómputo', href: '#computo' },
-    { name: 'Seguridad', href: '#seguridad' },
-    { name: 'Redes y Comunicación', href: '#redes' },
-    { name: 'Protección y Energía', href: '#energia' }
+    { name: 'Impresión & Identificación', href: '/productos/impresion' },
+    { name: 'Movilidad Empresarial', href: '/productos/movilidad' },
+    { name: 'Tecnología & Cómputo', href: '/productos/computo' },
+    { name: 'Seguridad & Vigilancia', href: '/productos/seguridad' },
+    { name: 'Redes & Comunicación', href: '/productos/redes' },
+    { name: 'Energía & Protección', href: '/productos/energia' }
   ]
 
   const services = [
@@ -156,10 +153,9 @@ const Footer: React.FC = () => {
                   <a href="mailto:info@vitotechnologies.com" className="hover:text-white transition-colors">
                     info@vitotechnologies.com
                   </a>
-                </div>
-                <div className="flex items-start text-gray-300">
+                </div>                <div className="flex items-start text-gray-300">
                   <MapPin className="w-5 h-5 mr-3 text-vito-blue mt-1" />
-                  <span>Ciudad de México, México</span>
+                  <span>El Carmen, Nuevo León C.P 66583, Buena Vista</span>
                 </div>
               </div>
 

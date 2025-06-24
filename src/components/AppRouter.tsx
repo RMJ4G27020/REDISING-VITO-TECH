@@ -9,6 +9,10 @@ const ProductosPage = lazy(() => import('../pages/ProductosPage'))
 const ServiciosPage = lazy(() => import('../pages/ServiciosPage'))
 const RecursosPage = lazy(() => import('../pages/RecursosPage'))
 const AdvancedEcommerce = lazy(() => import('../pages/AdvancedEcommerce'))
+const ImpresionPage = lazy(() => import('../pages/ImpresionPage'))
+const MovilidadPage = lazy(() => import('../pages/MovilidadPage'))
+const SoportePage = lazy(() => import('../pages/SoportePage'))
+const BlogPage = lazy(() => import('../pages/BlogPage'))
 
 const AppRouter: React.FC = () => {
   const navigate = useNavigate()
@@ -25,29 +29,33 @@ const AppRouter: React.FC = () => {
     <Suspense fallback={<LoadingSpinner />}>
       <Routes>        {/* Main landing page */}
         <Route path="/" element={<MainPage onGoToStore={goToEcommerce} />} />
-        
-        {/* Main navigation pages */}
+          {/* Main navigation pages */}
         <Route path="/nosotros" element={<NosotrosPage />} />
         <Route path="/productos" element={<ProductosPage />} />
         <Route path="/servicios" element={<ServiciosPage />} />
         <Route path="/recursos" element={<RecursosPage />} />
+        <Route path="/blog" element={<BlogPage />} />
         
         {/* Ecommerce */}
         <Route path="/tienda" element={<AdvancedEcommerce onBackToMain={goToMain} />} />
-        
-        {/* Product subcategories - future implementation */}
-        <Route path="/productos/impresion" element={<div className="min-h-screen flex items-center justify-center"><h1 className="text-2xl">Página de Impresión (en desarrollo)</h1></div>} />
-        <Route path="/productos/movilidad" element={<div className="min-h-screen flex items-center justify-center"><h1 className="text-2xl">Página de Movilidad (en desarrollo)</h1></div>} />
+          {/* Product subcategories - implementation in progress */}
+        <Route path="/productos/impresion" element={<ImpresionPage />} />
+        <Route path="/productos/movilidad" element={<MovilidadPage />} />
         <Route path="/productos/computo" element={<div className="min-h-screen flex items-center justify-center"><h1 className="text-2xl">Página de Cómputo (en desarrollo)</h1></div>} />
         <Route path="/productos/seguridad" element={<div className="min-h-screen flex items-center justify-center"><h1 className="text-2xl">Página de Seguridad (en desarrollo)</h1></div>} />
         <Route path="/productos/redes" element={<div className="min-h-screen flex items-center justify-center"><h1 className="text-2xl">Página de Redes (en desarrollo)</h1></div>} />
         <Route path="/productos/energia" element={<div className="min-h-screen flex items-center justify-center"><h1 className="text-2xl">Página de Energía (en desarrollo)</h1></div>} />
-        
-        {/* Service subcategories - future implementation */}
-        <Route path="/servicios/soporte" element={<div className="min-h-screen flex items-center justify-center"><h1 className="text-2xl">Página de Soporte (en desarrollo)</h1></div>} />
+          {/* Service subcategories - implementation in progress */}
+        <Route path="/servicios/soporte" element={<SoportePage />} />
         <Route path="/servicios/infraestructura" element={<div className="min-h-screen flex items-center justify-center"><h1 className="text-2xl">Página de Infraestructura (en desarrollo)</h1></div>} />
-        <Route path="/servicios/especializadas" element={<div className="min-h-screen flex items-center justify-center"><h1 className="text-2xl">Página de Soluciones Especializadas (en desarrollo)</h1></div>} />
-        <Route path="/servicios/elevacion" element={<div className="min-h-screen flex items-center justify-center"><h1 className="text-2xl">Página de Plataformas de Elevación (en desarrollo)</h1></div>} />
+        <Route path="/servicios/especializadas" element={<div className="min-h-screen flex items-center justify-center"><h1 className="text-2xl">Página de Soluciones Especializadas (en desarrollo)</h1></div>} />        <Route path="/servicios/elevacion" element={<div className="min-h-screen flex items-center justify-center"><h1 className="text-2xl">Página de Plataformas de Elevación (en desarrollo)</h1></div>} />
+        
+        {/* Blog subcategories - implementation in progress */}
+        <Route path="/blog/novedades" element={<div className="min-h-screen flex items-center justify-center"><h1 className="text-2xl">Novedades y Tendencias (en desarrollo)</h1></div>} />
+        <Route path="/blog/noticias" element={<div className="min-h-screen flex items-center justify-center"><h1 className="text-2xl">Noticias Corporativas (en desarrollo)</h1></div>} />
+        <Route path="/blog/casos-exito" element={<div className="min-h-screen flex items-center justify-center"><h1 className="text-2xl">Casos de Éxito (en desarrollo)</h1></div>} />
+        <Route path="/blog/guias" element={<div className="min-h-screen flex items-center justify-center"><h1 className="text-2xl">Guías Técnicas (en desarrollo)</h1></div>} />
+        <Route path="/blog/eventos" element={<div className="min-h-screen flex items-center justify-center"><h1 className="text-2xl">Eventos y Webinars (en desarrollo)</h1></div>} />
         
         {/* Fallback for unmatched routes */}
         <Route path="*" element={<MainPage onGoToStore={goToEcommerce} />} />

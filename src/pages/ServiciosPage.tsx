@@ -8,10 +8,18 @@ import {
   Clock,
   CheckCircle,
   Star,
-  Users
+  Users,
+  Phone,
+  Mail
 } from 'lucide-react'
+import PageHero from '../components/PageHero'
+import { Link } from 'react-router-dom'
 
 const ServiciosPage: React.FC = () => {
+  const breadcrumbs = [
+    { label: 'Servicios', active: true }
+  ]
+
   const serviceCategories = [
     {
       id: 'soporte',
@@ -70,23 +78,15 @@ const ServiciosPage: React.FC = () => {
     console.log(`Navegando a servicio: ${service.title}`)
     // Aquí se implementará la navegación con React Router
   }
-
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-vito-blue to-blue-800 text-white py-16 md:py-24">
-        <div className="container-custom max-w-7xl mx-auto px-4">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black mb-6">
-              Nuestros <span className="text-vito-light">Servicios</span>
-            </h1>
-            <p className="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto leading-relaxed">
-              Servicios profesionales especializados para maximizar el rendimiento 
-              y la confiabilidad de tu infraestructura tecnológica.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        title="Nuestros"
+        subtitle="Servicios"
+        description="Servicios profesionales especializados para maximizar el rendimiento y la confiabilidad de tu infraestructura tecnológica."
+        breadcrumbs={breadcrumbs}
+      />
 
       {/* Stats Section */}
       <section className="py-16 bg-gray-50">
@@ -232,9 +232,7 @@ const ServiciosPage: React.FC = () => {
             </div>
           </div>
         </div>
-      </section>
-
-      {/* CTA Section */}
+      </section>      {/* CTA Section */}
       <section className="bg-vito-light py-16">
         <div className="container-custom max-w-7xl mx-auto px-4 text-center">
           <h2 className="text-3xl md:text-4xl font-black text-gray-900 mb-6">
@@ -244,12 +242,32 @@ const ServiciosPage: React.FC = () => {
             Contáctanos para una consulta gratuita y descubre cómo podemos ayudarte a alcanzar tus objetivos tecnológicos.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="btn-primary text-white px-8 py-4 rounded-lg font-semibold hover:shadow-lg transition-all duration-300">
+            <Link 
+              to="/#contacto"
+              className="btn-primary text-white px-8 py-4 rounded-lg font-semibold hover:shadow-lg transition-all duration-300 inline-flex items-center justify-center"
+            >
+              <Phone className="w-5 h-5 mr-2" />
               Consulta Gratuita
-            </button>
-            <button className="btn-secondary border-2 border-vito-blue text-vito-blue px-8 py-4 rounded-lg font-semibold hover:bg-vito-blue hover:text-white transition-all duration-300">
+            </Link>
+            <Link 
+              to="/nosotros#casos-exito"
+              className="btn-secondary border-2 border-vito-blue text-vito-blue px-8 py-4 rounded-lg font-semibold hover:bg-vito-blue hover:text-white transition-all duration-300 inline-flex items-center justify-center"
+            >
+              <Star className="w-5 h-5 mr-2" />
               Ver Casos de Éxito
-            </button>
+            </Link>
+          </div>
+          
+          {/* Contact Information */}
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-2xl mx-auto">
+            <div className="flex items-center justify-center space-x-3 text-gray-700">
+              <Phone className="w-5 h-5 text-vito-blue" />
+              <span className="font-medium">+52 (81) 1234-5678</span>
+            </div>
+            <div className="flex items-center justify-center space-x-3 text-gray-700">
+              <Mail className="w-5 h-5 text-vito-blue" />
+              <span className="font-medium">servicios@vitotechnologies.com</span>
+            </div>
           </div>
         </div>
       </section>

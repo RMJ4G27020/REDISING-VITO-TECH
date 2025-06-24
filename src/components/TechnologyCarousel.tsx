@@ -97,10 +97,9 @@ const TechnologyCarousel: React.FC = () => {
                 <div className="flex items-center mb-8 animate-fade-in professional-hover" style={{animationDelay: '0.2s'}}>
                   <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mr-4 border-2 border-white/30 animate-soft-float">
                     <span className="text-2xl font-black text-white">V</span>
-                  </div>
-                  <div>
+                  </div>                  <div>
                     <h3 className="text-xl font-bold text-white">VITO</h3>
-                    <p className="text-sm text-cyan-200">TECHNOLOGIES</p>
+                    <p className="text-sm text-white/90">TECHNOLOGIES</p>
                   </div>
                 </div>
 
@@ -111,14 +110,13 @@ const TechnologyCarousel: React.FC = () => {
                   style={{animationDelay: '0.3s'}}
                 >
                   {technologies[currentIndex].title}
-                </h1>
-                  {/* Subtitle */}
+                </h1>                  {/* Subtitle */}
                 <h2 
                   key={`subtitle-${currentIndex}`}
                   className="text-2xl md:text-4xl lg:text-5xl font-bold mb-6 animate-slide-up"
                   style={{animationDelay: '0.4s'}}
                 >
-                  <span className="bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-white to-gray-100 bg-clip-text text-transparent">
                     {technologies[currentIndex].subtitle}
                   </span>
                 </h2>
