@@ -12,6 +12,7 @@ import {
   Award,
   Clock
 } from 'lucide-react'
+import { useSecurity } from '../hooks/useSecurity'
 
 // TikTok icon component (custom since it's not available in lucide-react)
 const TikTokIcon: React.FC<{ className?: string }> = ({ className }) => (
@@ -21,8 +22,9 @@ const TikTokIcon: React.FC<{ className?: string }> = ({ className }) => (
 )
 
 const Footer: React.FC = () => {
-  console.log('Footer component rendering')
-    const [newsletterData, setNewsletterData] = useState({
+  const { sanitizeInput, validateEmail, detectMaliciousContent } = useSecurity()
+
+  const [newsletterData, setNewsletterData] = useState({
     fullName: '',
     email: ''
   })
@@ -34,7 +36,7 @@ const Footer: React.FC = () => {
     { name: 'Servicios', href: '/servicios' },
     { name: 'Blog & Actualidad', href: '/blog' },
     { name: 'Recursos', href: '/recursos' },
-    { name: 'Contacto', href: '/#contacto' }
+    { name: 'Contacto', href: '/contacto' }
   ]
   const products = [
     { name: 'Impresión & Identificación', href: '/productos/impresion' },
@@ -90,33 +92,58 @@ const Footer: React.FC = () => {
     }
   ]
 
-  const handleNewsletterSubmit = (e: React.FormEvent) => {
+  const handleNewsletterSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    console.log('Newsletter subscription submitted:', newsletterData)
+    
+    // Validaciones de seguridad
+    const sanitizedName = sanitizeInput(newsletterData.fullName)
+    const sanitizedEmail = sanitizeInput(newsletterData.email)
+    
+    // Validar email
+    if (!validateEmail(sanitizedEmail)) {
+      alert('Por favor, ingresa un correo electrónico válido.')
+      return
+    }
+    
+    // Detectar contenido malicioso
+    if (detectMaliciousContent(sanitizedName) || detectMaliciousContent(sanitizedEmail)) {
+      alert('Se detectó contenido no válido. Por favor, revisa los datos ingresados.')
+      return
+    }
     
     // Aquí puedes agregar la lógica para enviar los datos al backend
     // Por ejemplo: enviar a una API de newsletter
     
-    // Reset form after submission
-    setNewsletterData({
-      fullName: '',
-      email: ''
-    })
-    
-    // Optional: Show success message
-    alert('¡Gracias por suscribirte! Te mantendremos informado.')
+    try {
+      // Simulación de envío seguro
+      await new Promise(resolve => setTimeout(resolve, 1000))
+      
+      // Reset form after successful submission
+      setNewsletterData({
+        fullName: '',
+        email: ''
+      })
+      
+      alert('¡Gracias por suscribirte! Te mantendremos informado.')
+    } catch (error) {
+      alert('Ha ocurrido un error. Por favor, intenta de nuevo.')
+    }
   }
 
   const handleNewsletterInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target
+    
+    // Sanitizar input en tiempo real
+    const sanitizedValue = sanitizeInput(value)
+    
     setNewsletterData(prev => ({
       ...prev,
-      [name]: value
+      [name]: sanitizedValue
     }))
   }
 
-  const handleSocialClick = (platform: string) => {
-    console.log(`${platform} social link clicked`)
+  const handleSocialClick = (_platform: string) => {
+    // Social link clicked
   }
 
   return (

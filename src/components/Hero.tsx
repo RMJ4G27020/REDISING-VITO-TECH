@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react'
 import { ArrowRight, CheckCircle, Play, Zap, Award } from 'lucide-react'
+import { useSecurity } from '../hooks/useSecurity'
 
 // Configuration constants
 const HERO_CONFIG = {
@@ -20,6 +21,7 @@ interface HeroProps {
 }
 
 const Hero: React.FC<HeroProps> = ({ onGoToStore }) => {
+  const { safeNavigate } = useSecurity()
   const [isLoaded, setIsLoaded] = useState(false)
   const [videoError, setVideoError] = useState(false)
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
@@ -67,31 +69,46 @@ const Hero: React.FC<HeroProps> = ({ onGoToStore }) => {
   }, [])
   // Event handlers
   const handleLearnMore = useCallback(() => {
-    scrollToSection('soluciones')
-  }, [scrollToSection])
+    // Navigate to solutions section or products page
+    const solutionsSection = document.getElementById('soluciones')
+    if (solutionsSection) {
+      scrollToSection('soluciones')
+    } else {
+      // If not on main page, navigate to products
+      safeNavigate('/productos')
+    }
+  }, [scrollToSection, safeNavigate])
 
   const handleContactUs = useCallback(() => {
-    scrollToSection('contacto')
-  }, [scrollToSection])
+    // Navigate to contact section or contact page
+    const contactSection = document.getElementById('contacto')
+    if (contactSection) {
+      scrollToSection('contacto')
+    } else {
+      // If not on main page, navigate to contact page
+      safeNavigate('/contacto')
+    }
+  }, [scrollToSection, safeNavigate])
+  
   const handleVisitStore = useCallback(() => {
-    console.log('Visit store clicked from Hero')
+    // Visit store clicked
     if (onGoToStore) {
       onGoToStore()
     } else {
-      // Fallback to hash navigation
-      window.location.hash = '#tienda'
+      // Navigate to store page
+      safeNavigate('/tienda')
     }
-  }, [onGoToStore])
+  }, [onGoToStore, safeNavigate])
     const handleVideoError = useCallback(() => {
     setVideoError(true)
     setVideoLoaded(false)
     console.warn('Video failed to load, using fallback background')
-    console.log('Image fallback should now be visible at: /images/Slide01.png')
+    // Image fallback visible
   }, [])
   const handleVideoLoad = useCallback(() => {
     setVideoError(false)
     setVideoLoaded(true)
-    console.log('Video loaded successfully')
+    // Video loaded successfully
   }, [])
 
   const handleVideoCanPlay = useCallback(() => {
@@ -99,13 +116,27 @@ const Hero: React.FC<HeroProps> = ({ onGoToStore }) => {
   }, [])
 
   const handleScrollIndicatorClick = useCallback(() => {
-    scrollToSection('nosotros')
-  }, [scrollToSection])
-  const handleScrollIndicatorKeyDown = useCallback((e: React.KeyboardEvent) => {    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault()
+    // Navigate to next section or about page
+    const aboutSection = document.getElementById('nosotros') || document.getElementById('about')
+    if (aboutSection) {
       scrollToSection('nosotros')
+    } else {
+      // Scroll to first section available or navigate to about
+      const firstSection = document.querySelector('section:nth-of-type(2)')
+      if (firstSection && firstSection.id) {
+        scrollToSection(firstSection.id)
+      } else {
+        safeNavigate('/nosotros')
+      }
     }
-  }, [scrollToSection])
+  }, [scrollToSection, safeNavigate])
+  
+  const handleScrollIndicatorKeyDown = useCallback((e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      handleScrollIndicatorClick()
+    }
+  }, [handleScrollIndicatorClick])
   return (
     <section 
       id="home" 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { 
   Calendar, 
   User, 
@@ -33,6 +33,26 @@ const BlogPage: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [searchTerm, setSearchTerm] = useState('')
   const navigate = useNavigate()
+
+  // Manejar navegación con hash al cargar la página
+  useEffect(() => {
+    const hash = window.location.hash.substring(1)
+    if (hash) {
+      setTimeout(() => {
+        const element = document.getElementById(hash)
+        if (element) {
+          const headerOffset = 80
+          const elementPosition = element.offsetTop
+          const offsetPosition = elementPosition - headerOffset
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+          })
+        }
+      }, 500)
+    }
+  }, [])
 
   const breadcrumbs: any[] = []
   const categories = [
@@ -98,7 +118,7 @@ const BlogPage: React.FC = () => {
   ]
 
   const handleCategoryClick = (category: any) => {
-    console.log(`Navegando a categoría: ${category.name}`)
+    // Navigating to category
     navigate(category.route)
   }
 

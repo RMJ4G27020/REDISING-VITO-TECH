@@ -9,9 +9,16 @@ import {
   ArrowRight,
   CheckCircle
 } from 'lucide-react'
+import { useSecurity } from '../hooks/useSecurity'
 
 const Contact: React.FC = () => {
-  console.log('Contact component rendering')
+  const { 
+    sanitizeInput, 
+    validateEmail, 
+    validatePhone, 
+    detectMaliciousContent,
+    rateLimiter 
+  } = useSecurity()
 
   const [formData, setFormData] = useState({
     name: '',
@@ -57,23 +64,61 @@ const Contact: React.FC = () => {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target
+    
+    // Sanitizar input en tiempo real
+    const sanitizedValue = sanitizeInput(value)
+    
     setFormData(prev => ({
       ...prev,
-      [name]: value
+      [name]: sanitizedValue
     }))
-    console.log(`Form field ${name} updated:`, value)
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setIsSubmitting(true)
-    console.log('Form submitted with data:', formData)
     
-    // Simulate form submission
-    setTimeout(() => {
+    // Rate limiting check
+    if (!rateLimiter.canAttempt('contact-form')) {
+      alert('Has enviado muchos mensajes recientemente. Por favor, espera un momento antes de intentar de nuevo.')
+      return
+    }
+    
+    // Sanitizar todos los inputs
+    const sanitizedData = {
+      name: sanitizeInput(formData.name),
+      email: sanitizeInput(formData.email),
+      phone: sanitizeInput(formData.phone),
+      company: sanitizeInput(formData.company),
+      subject: sanitizeInput(formData.subject),
+      message: sanitizeInput(formData.message)
+    }
+    
+    // Validaciones de seguridad
+    if (!validateEmail(sanitizedData.email)) {
+      alert('Por favor, ingresa un correo electrónico válido.')
+      return
+    }
+    
+    if (!validatePhone(sanitizedData.phone)) {
+      alert('Por favor, ingresa un número de teléfono válido.')
+      return
+    }
+    
+    // Detectar contenido malicioso
+    const fieldsToCheck = Object.values(sanitizedData)
+    if (fieldsToCheck.some(field => detectMaliciousContent(field))) {
+      alert('Se detectó contenido no válido. Por favor, revisa los datos ingresados.')
+      return
+    }
+    
+    setIsSubmitting(true)
+    
+    try {
+      // Simulate secure form submission
+      await new Promise(resolve => setTimeout(resolve, 2000))
+      
       setIsSubmitting(false)
       setIsSubmitted(true)
-      console.log('Form submission completed')
       
       // Reset form after 3 seconds
       setTimeout(() => {
@@ -87,11 +132,14 @@ const Contact: React.FC = () => {
           message: ''
         })
       }, 3000)
-    }, 2000)
+    } catch (error) {
+      setIsSubmitting(false)
+      alert('Ha ocurrido un error al enviar el formulario. Por favor, intenta de nuevo.')
+    }
   }
 
   const handleWhatsApp = () => {
-    console.log('WhatsApp clicked')
+    // WhatsApp clicked
     window.open('https://wa.me/525512345678?text=Hola, me interesa conocer más sobre las soluciones de Vito Technologies', '_blank')
   }
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { 
   Printer, 
   Smartphone, 
@@ -27,12 +27,35 @@ import {
 } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import { Link, useNavigate } from 'react-router-dom'
+import { useCart } from '../contexts/CartContext'
+import type { Product } from '../types/store'
 
 const ProductosPage: React.FC = () => {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
   const [searchTerm, setSearchTerm] = useState('')
   const navigate = useNavigate()
+  const { addItem } = useCart()
+
+  // Manejar navegación con hash al cargar la página
+  useEffect(() => {
+    const hash = window.location.hash.substring(1)
+    if (hash) {
+      setTimeout(() => {
+        const element = document.getElementById(hash)
+        if (element) {
+          const headerOffset = 80
+          const elementPosition = element.offsetTop
+          const offsetPosition = elementPosition - headerOffset
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+          })
+        }
+      }, 500)
+    }
+  }, [])
 
   const breadcrumbs = [
     { label: 'Productos', active: true }
@@ -113,39 +136,78 @@ const ProductosPage: React.FC = () => {
     }
   ]
 
-  const featuredProducts = [
+  const featuredProducts: Product[] = [
     {
       id: 1,
       name: 'Zebra ZT610 Industrial',
-      category: 'Impresión',
-      price: '$2,850.00',
+      category: 'impresion',
+      price: 2850,
+      originalPrice: 3200,
       image: '/assets/videos/04Impresionindustrial.jpg',
       rating: 4.8,
+      reviewCount: 45,
       inStock: true,
-      isNew: true,
-      description: 'Impresora industrial de alta velocidad para entornos exigentes'
+      stockCount: 12,
+      brand: 'Zebra',
+      sku: 'ZT610-001',
+      description: 'Impresora industrial de alta velocidad para entornos exigentes',
+      features: ['Alta velocidad de impresión', 'Resistente a condiciones industriales', 'Conectividad múltiple'],
+      specifications: {
+        'Velocidad': 'Hasta 12 ips',
+        'Resolución': '203, 300, 600 dpi',
+        'Ancho máximo': '4.09" (104 mm)',
+        'Conectividad': 'USB, Serial, Ethernet, Wi-Fi'
+      },
+      badge: 'Nuevo',
+      discount: 11
     },
     {
       id: 2,
       name: 'Honeywell CT60 Terminal',
-      category: 'Movilidad',
-      price: '$1,450.00',
+      category: 'movilidad',
+      price: 1450,
+      originalPrice: 1650,
       image: '/assets/videos/03Movilidadempresarial.jpg',
       rating: 4.9,
+      reviewCount: 78,
       inStock: true,
-      isNew: false,
-      description: 'Terminal móvil resistente para almacén y logística'
+      stockCount: 25,
+      brand: 'Honeywell',
+      sku: 'CT60-001',
+      description: 'Terminal móvil resistente para almacén y logística',
+      features: ['Android OS', 'Escáner 2D avanzado', 'Batería de larga duración'],
+      specifications: {
+        'OS': 'Android 10',
+        'Escáner': '2D FlexRange',
+        'Batería': '4000 mAh',
+        'Pantalla': '4.7" HD'
+      },
+      badge: 'Destacado',
+      discount: 12
     },
     {
       id: 3,
       name: 'Ubiquiti Dream Machine',
-      category: 'Redes',
-      price: '$650.00',
+      category: 'redes',
+      price: 650,
+      originalPrice: 750,
       image: '/assets/videos/01Redesyconectividad.png',
       rating: 4.7,
+      reviewCount: 156,
       inStock: false,
-      isNew: true,
-      description: 'Router empresarial con gestión unificada de red'
+      stockCount: 0,
+      brand: 'Ubiquiti',
+      sku: 'UDM-001',
+      description: 'Router empresarial con gestión unificada de red',
+      features: ['Wi-Fi 6', 'IDS/IPS integrado', 'Controlador UniFi', 'Protección Threat Management'],
+      specifications: {
+        'Wi-Fi': 'Wi-Fi 6 (802.11ax)',
+        'Puertos': '8 puertos Gigabit',
+        'Throughput': 'Hasta 3.5 Gbps',
+        'Cobertura': 'Hasta 185 m²'
+      },
+      badge: 'Nuevo',
+      discount: 13
     }
   ]
 
@@ -172,18 +234,33 @@ const ProductosPage: React.FC = () => {
     }
   ]
   const handleCategoryClick = (category: any) => {
-    console.log(`Navegando a categoría: ${category.title}`)
+    // Navigating to category
     navigate(category.route)
   }
 
+  const formatPrice = (price: number) => {
+    return new Intl.NumberFormat('es-MX', {
+      style: 'currency',
+      currency: 'MXN',
+      minimumFractionDigits: 0
+    }).format(price)
+  }
+
   const handleProductView = (productId: number) => {
-    console.log(`Ver producto: ${productId}`)
-    // Navegación a página de producto específico
+    // Navigate to individual product page
+    const product = featuredProducts.find(p => p.id === productId)
+    if (product) {
+      navigate(`/productos/${product.category}/${productId}`)
+    }
   }
 
   const handleAddToCart = (productId: number) => {
-    console.log(`Agregar al carrito: ${productId}`)
-    // Lógica del carrito de compras
+    const product = featuredProducts.find(p => p.id === productId)
+    if (product) {
+      addItem(product as Product, 1)
+      // Optional: Show success notification
+      alert(`${product.name} agregado al carrito`)
+    }
   }
   const filteredCategories = productCategories.filter(category =>
     selectedCategory === 'all' || category.id === selectedCategory
@@ -302,9 +379,9 @@ const ProductosPage: React.FC = () => {
                     alt={product.name}
                     className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
                   />
-                  {product.isNew && (
+                  {product.badge && (
                     <span className="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                      Nuevo
+                      {product.badge}
                     </span>
                   )}
                   <div className="absolute top-4 right-4 bg-black/70 text-white px-2 py-1 rounded-lg flex items-center space-x-1">
@@ -335,7 +412,7 @@ const ProductosPage: React.FC = () => {
                   <p className="text-gray-600 text-sm mb-4">{product.description}</p>
                   
                   <div className="flex items-center justify-between">
-                    <span className="text-2xl font-black text-vito-blue">{product.price}</span>
+                    <span className="text-2xl font-black text-vito-blue">{formatPrice(product.price)}</span>
                     <div className="flex items-center space-x-2">
                       <button
                         onClick={() => handleProductView(product.id)}

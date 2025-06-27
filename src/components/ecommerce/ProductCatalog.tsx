@@ -22,14 +22,14 @@ const ProductCatalog: React.FC<ProductCatalogProps> = ({
   onAddToCart,
   onFiltersChange
 }) => {
-  console.log('ProductCatalog rendering with', products.length, 'products')
+  // ProductCatalog rendering
 
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
   const [showFilters, setShowFilters] = useState(false)
 
   // Filter and search products
   const filteredProducts = useMemo(() => {
-    console.log('Filtering products with query:', searchQuery, 'filters:', filters)
+    // Filtering products
     
     let filtered = products
 
@@ -150,7 +150,7 @@ const ProductCatalog: React.FC<ProductCatalogProps> = ({
           className="absolute bottom-3 right-3 p-2 bg-white bg-opacity-80 hover:bg-opacity-100 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300"
           onClick={(e) => {
             e.stopPropagation()
-            console.log('Add to wishlist:', product.name)
+            // Add to wishlist
           }}
         >
           <Heart className="w-5 h-5 text-gray-600 hover:text-red-500 transition-colors" />

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { 
   Wrench, 
   Network, 
@@ -16,6 +16,26 @@ import PageHero from '../components/PageHero'
 import { Link } from 'react-router-dom'
 
 const ServiciosPage: React.FC = () => {
+  // Manejar navegación con hash al cargar la página
+  useEffect(() => {
+    const hash = window.location.hash.substring(1)
+    if (hash) {
+      setTimeout(() => {
+        const element = document.getElementById(hash)
+        if (element) {
+          const headerOffset = 80
+          const elementPosition = element.offsetTop
+          const offsetPosition = elementPosition - headerOffset
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+          })
+        }
+      }, 500)
+    }
+  }, [])
+
   const breadcrumbs = [
     { label: 'Servicios', active: true }
   ]
@@ -74,8 +94,8 @@ const ServiciosPage: React.FC = () => {
     { number: '50+', label: 'Técnicos Certificados', icon: Users }
   ]
 
-  const handleServiceClick = (service: any) => {
-    console.log(`Navegando a servicio: ${service.title}`)
+  const handleServiceClick = (_service: any) => {
+    // Navigating to service
     // Aquí se implementará la navegación con React Router
   }
   return (

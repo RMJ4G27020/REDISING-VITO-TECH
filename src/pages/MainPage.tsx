@@ -1,4 +1,5 @@
-import React, { lazy, Suspense } from 'react'
+import React, { lazy, Suspense, useEffect } from 'react'
+import { useSecurity } from '../hooks/useSecurity'
 
 // Lazy load non-critical components for better performance
 const Hero = lazy(() => import('../components/Hero'))
@@ -9,14 +10,35 @@ const TechnologyCarousel = lazy(() => import('../components/TechnologyCarousel')
 const Store = lazy(() => import('../components/Store'))
 const Testimonials = lazy(() => import('../components/Testimonials'))
 const Blog = lazy(() => import('../components/Blog'))
-const Contact = lazy(() => import('../components/Contact'))
+const InteractiveMap = lazy(() => import('../components/InteractiveMap'))
 
 interface MainPageProps {
   onGoToStore?: () => void
 }
 
 const MainPage: React.FC<MainPageProps> = ({ onGoToStore }) => {
-  console.log('MainPage component rendering - Vito Technologies main page')
+  const { safeNavigate } = useSecurity()
+
+  // Manejar navegación con hash al cargar la página
+  useEffect(() => {
+    const hash = window.location.hash.substring(1)
+    if (hash) {
+      // Delay para asegurar que el DOM esté completamente renderizado
+      setTimeout(() => {
+        const element = document.getElementById(hash)
+        if (element) {
+          const headerOffset = 80 // Altura del header sticky
+          const elementPosition = element.offsetTop
+          const offsetPosition = elementPosition - headerOffset
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+          })
+        }
+      }, 1000) // Más delay en MainPage porque hay más componentes lazy
+    }
+  }, [])
 
   // Loading indicator for lazy-loaded components
   const LoadingIndicator = () => (
@@ -30,7 +52,7 @@ const MainPage: React.FC<MainPageProps> = ({ onGoToStore }) => {
       onGoToStore()
     } else {
       // Fallback navigation
-      window.location.href = '/tienda'
+      safeNavigate('/tienda')
     }
   }
 
@@ -76,9 +98,9 @@ const MainPage: React.FC<MainPageProps> = ({ onGoToStore }) => {
         <Blog />
       </Suspense>
       
-      {/* Contact section - Formulario de contacto */}
+      {/* Interactive Map section - Ubicación y mapa */}
       <Suspense fallback={<LoadingIndicator />}>
-        <Contact />
+        <InteractiveMap />
       </Suspense>
     </main>
   )

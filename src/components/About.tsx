@@ -2,14 +2,14 @@ import React, { useState, useEffect } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 const About: React.FC = () => {
-  console.log('About carousel component rendering')
+
   
   const [currentSlide, setCurrentSlide] = useState(0)
   const [isTransitioning, setIsTransitioning] = useState(false)
   const [imageError, setImageError] = useState<{ [key: number]: boolean }>({})
 
   const handleImageError = (slideIndex: number) => {
-    console.log(`Image error for slide ${slideIndex}, using fallback`)
+    // Image error for slide, using fallback
     setImageError(prev => ({ ...prev, [slideIndex]: true }))
   }
     const slides = [
@@ -190,7 +190,7 @@ const About: React.FC = () => {
                     alt={currentSlideData.title}
                     className="w-full h-full object-cover transition-all duration-1000 ease-out"
                     onError={() => handleImageError(currentSlide)}
-                    onLoad={() => console.log(`Image loaded for slide ${currentSlide}`)}
+                    onLoad={() => {/* Image loaded */}}
                   />
                   
                   {/* Liquid glass overlay */}

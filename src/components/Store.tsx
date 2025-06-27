@@ -1,12 +1,13 @@
 import React from 'react'
 import { ShoppingCart, Star, Truck, Shield, ArrowRight } from 'lucide-react'
+import { useSecurity } from '../hooks/useSecurity'
 
 interface StoreProps {
   onGoToStore?: () => void
 }
 
 const Store: React.FC<StoreProps> = ({ onGoToStore }) => {
-  console.log('Store component rendering')
+  const { safeNavigate } = useSecurity()
 
   const featuredProducts = [
     {
@@ -60,17 +61,17 @@ const Store: React.FC<StoreProps> = ({ onGoToStore }) => {
   ]
 
   const handleVisitStore = () => {
-    console.log('Visit store clicked from store section')
+    // Visit store clicked
     if (onGoToStore) {
       onGoToStore()
     } else {
-      // Fallback to direct navigation
-      window.location.hash = '#tienda'
+      // Navigate to store page
+      safeNavigate('/tienda')
     }
   }
 
-  const handleViewProduct = (productId: number) => {
-    console.log(`View product ${productId} clicked`)
+  const handleViewProduct = (_productId: number) => {
+    // View product clicked
     handleVisitStore()
   }
 

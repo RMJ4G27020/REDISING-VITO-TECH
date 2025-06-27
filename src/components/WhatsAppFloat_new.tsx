@@ -23,7 +23,7 @@ const WhatsAppFloat: React.FC = () => {
   }, [])
 
   const handleWhatsAppClick = () => {
-    console.log('WhatsApp float button clicked')
+    // WhatsApp float button clicked
     const message = encodeURIComponent(
       'Hola, me interesa conocer más sobre las soluciones de Vito Technologies. ¿Podrían brindarme más información?'
     )

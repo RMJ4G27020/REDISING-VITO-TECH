@@ -13,10 +13,10 @@ interface EcommerceStoreProps {
 }
 
 const EcommerceStore: React.FC<EcommerceStoreProps> = ({ isOpen, onClose }) => {
-  console.log('EcommerceStore component rendering', { isOpen })
+  // EcommerceStore component rendering
   
   if (!isOpen) {
-    console.log('EcommerceStore - isOpen is false, not rendering modal')
+    // EcommerceStore not rendering modal (closed)
     return null
   }
 
@@ -47,7 +47,7 @@ const EcommerceStore: React.FC<EcommerceStoreProps> = ({ isOpen, onClose }) => {
 
   // Mock data for demonstration
   useEffect(() => {
-    console.log('Loading store data...')
+    // Loading store data
     
     const mockCategories: Category[] = [
       {
@@ -216,7 +216,7 @@ const EcommerceStore: React.FC<EcommerceStoreProps> = ({ isOpen, onClose }) => {
   }, [])
 
   const updateCart = (newCart: Cart) => {
-    console.log('Updating cart:', newCart)
+    // Updating cart
     setStoreState(prev => ({
       ...prev,
       cart: newCart
@@ -224,7 +224,7 @@ const EcommerceStore: React.FC<EcommerceStoreProps> = ({ isOpen, onClose }) => {
   }
 
   const addToCart = (product: Product, quantity: number = 1) => {
-    console.log('Adding to cart:', product.name, 'qty:', quantity)
+    // Adding to cart
     
     const existingItem = storeState.cart.items.find(item => item.product.id === product.id)
     
@@ -256,7 +256,7 @@ const EcommerceStore: React.FC<EcommerceStoreProps> = ({ isOpen, onClose }) => {
   }
 
   const removeFromCart = (productId: number) => {
-    console.log('Removing from cart:', productId)
+    // Removing from cart
     
     const newItems = storeState.cart.items.filter(item => item.product.id !== productId)
     
@@ -277,7 +277,7 @@ const EcommerceStore: React.FC<EcommerceStoreProps> = ({ isOpen, onClose }) => {
   }
 
   const navigateToProduct = (product: Product) => {
-    console.log('Navigating to product:', product.name)
+    // Navigating to product
     setStoreState(prev => ({
       ...prev,
       currentView: 'product',
@@ -286,7 +286,7 @@ const EcommerceStore: React.FC<EcommerceStoreProps> = ({ isOpen, onClose }) => {
   }
 
   const navigateBack = () => {
-    console.log('Navigating back to catalog')
+    // Navigating back to catalog
     setStoreState(prev => ({
       ...prev,
       currentView: 'catalog',
@@ -296,7 +296,7 @@ const EcommerceStore: React.FC<EcommerceStoreProps> = ({ isOpen, onClose }) => {
 
   const cartItemCount = storeState.cart.items.reduce((sum, item) => sum + item.quantity, 0)
 
-  console.log('EcommerceStore - isOpen is true, rendering modal')
+  // EcommerceStore rendering modal (open)
 
   return (
     <AnimatePresence>
@@ -420,7 +420,7 @@ const EcommerceStore: React.FC<EcommerceStoreProps> = ({ isOpen, onClose }) => {
           onClose={() => setShowCart(false)}
           cart={storeState.cart}
           onUpdateQuantity={(productId, quantity) => {
-            console.log('Updating quantity:', productId, quantity)
+            // Updating quantity
             const newItems = storeState.cart.items.map(item =>
               item.product.id === productId ? { ...item, quantity } : item
             ).filter(item => item.quantity > 0)

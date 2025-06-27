@@ -1,8 +1,10 @@
 import React from 'react'
 import { Calendar, Clock, ArrowRight, User, Tag } from 'lucide-react'
+import { useSecurity } from '../hooks/useSecurity'
 
 const Blog: React.FC = () => {
-  console.log('Blog component rendering')
+  const { safeNavigate } = useSecurity()
+
   const blogPosts = [
     {
       id: 1,
@@ -81,19 +83,30 @@ const Blog: React.FC = () => {
     'Innovación'
   ]
 
-  const handleReadPost = (postId: number) => {
-    console.log(`Read post ${postId} clicked`)
-    // Navigate to blog post
+  const handleReadPost = (_postId: number) => {
+    // Navigate to specific blog post or blog page
+    // For now, navigate to blog page as individual posts might not be implemented
+    safeNavigate('/blog')
   }
 
   const handleViewAllPosts = () => {
-    console.log('View all posts clicked')
     // Navigate to blog page
+    safeNavigate('/blog')
   }
 
   const handleCategoryFilter = (category: string) => {
-    console.log(`Filter by category: ${category}`)
-    // Filter posts by category
+    // Navigate to blog page with category filter
+    const categoryRoutes: { [key: string]: string } = {
+      'Novedades y Tendencias': '/blog/novedades',
+      'Noticias Corporativas': '/blog/noticias', 
+      'Casos de Éxito': '/blog/casos-exito',
+      'Tecnología Industrial': '/blog/guias',
+      'Soluciones Empresariales': '/blog/guias',
+      'Innovación': '/blog/novedades'
+    }
+    
+    const route = categoryRoutes[category] || '/blog'
+    safeNavigate(route)
   }
 
   return (

@@ -8,9 +8,11 @@ import {
   Network,
   Settings
 } from 'lucide-react'
+import { useSecurity } from '../hooks/useSecurity'
 
 const Solutions: React.FC = () => {
-  console.log('Solutions component rendering')
+  const { safeNavigate } = useSecurity()
+
   const solutions = [
     {
       icon: Printer,
@@ -99,8 +101,31 @@ const Solutions: React.FC = () => {
   ]
 
   const handleViewMore = (solutionTitle: string) => {
-    console.log(`View more clicked for: ${solutionTitle}`)
-    // Aquí se puede navegar a la página específica de la solución
+    // Map solution titles to routes
+    const solutionRoutes: { [key: string]: string } = {
+      'Impresoras': '/productos/impresion',
+      'Escáneres': '/productos/impresion',
+      'Consumibles': '/productos/impresion',
+      'Terminales': '/productos/movilidad',
+      'Cómputo': '/productos/computo',
+      'Comunicación': '/productos/redes',
+      'Protección y Energía': '/productos/energia',
+      'Soporte y Mantenimiento': '/servicios/soporte',
+      'Infraestructura IT': '/servicios/infraestructura',
+      'Soluciones Especializadas': '/servicios/especializadas',
+      'Plataformas de Elevación': '/servicios/elevacion'
+    }
+    
+    const route = solutionRoutes[solutionTitle] || '/productos'
+    safeNavigate(route)
+  }
+
+  const handleConsultancy = () => {
+    safeNavigate('/contacto')
+  }
+
+  const handleSuccessCases = () => {
+    safeNavigate('/blog/casos-exito')
   }
 
   return (
@@ -176,10 +201,16 @@ const Solutions: React.FC = () => {
               Nuestro equipo de expertos puede diseñar una solución específica para las necesidades de tu empresa.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="btn-primary text-white px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-300">
+              <button 
+                onClick={handleConsultancy}
+                className="btn-primary text-white px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-300"
+              >
                 Solicitar consultoría
               </button>
-              <button className="border-2 border-vito-blue text-vito-blue px-8 py-3 rounded-lg font-semibold hover:bg-vito-blue hover:text-white transition-all duration-300">
+              <button 
+                onClick={handleSuccessCases}
+                className="border-2 border-vito-blue text-vito-blue px-8 py-3 rounded-lg font-semibold hover:bg-vito-blue hover:text-white transition-all duration-300"
+              >
                 Ver casos de éxito
               </button>
             </div>

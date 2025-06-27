@@ -11,7 +11,7 @@ interface EcommercePageProps {
 }
 
 const EcommercePage: React.FC<EcommercePageProps> = ({ onBackToMain }) => {
-  console.log('EcommercePage component rendering')
+
 
   const [storeState, setStoreState] = useState<StoreState>({
     currentView: 'catalog',
@@ -40,7 +40,7 @@ const EcommercePage: React.FC<EcommercePageProps> = ({ onBackToMain }) => {
 
   // Mock data for demonstration - same as in EcommerceStore
   useEffect(() => {
-    console.log('Loading store data...')
+    // Loading store data
     
     const mockCategories: Category[] = [
       {
@@ -209,7 +209,7 @@ const EcommercePage: React.FC<EcommercePageProps> = ({ onBackToMain }) => {
   }, [])
 
   const updateCart = (newCart: Cart) => {
-    console.log('Updating cart:', newCart)
+    // Updating cart
     setStoreState(prev => ({
       ...prev,
       cart: newCart
@@ -217,7 +217,7 @@ const EcommercePage: React.FC<EcommercePageProps> = ({ onBackToMain }) => {
   }
 
   const addToCart = (product: Product, quantity: number = 1) => {
-    console.log('Adding to cart:', product.name, 'qty:', quantity)
+    // Adding to cart
     
     const existingItem = storeState.cart.items.find(item => item.product.id === product.id)
     
@@ -249,7 +249,7 @@ const EcommercePage: React.FC<EcommercePageProps> = ({ onBackToMain }) => {
   }
 
   const removeFromCart = (productId: number) => {
-    console.log('Removing from cart:', productId)
+    // Removing from cart
     
     const newItems = storeState.cart.items.filter(item => item.product.id !== productId)
     
@@ -270,7 +270,7 @@ const EcommercePage: React.FC<EcommercePageProps> = ({ onBackToMain }) => {
   }
 
   const navigateToProduct = (product: Product) => {
-    console.log('Navigating to product:', product.name)
+    // Navigating to product
     setStoreState(prev => ({
       ...prev,
       currentView: 'product',
@@ -279,7 +279,7 @@ const EcommercePage: React.FC<EcommercePageProps> = ({ onBackToMain }) => {
   }
 
   const navigateBack = () => {
-    console.log('Navigating back to catalog')
+    // Navigating back to catalog
     setStoreState(prev => ({
       ...prev,
       currentView: 'catalog',
@@ -395,7 +395,7 @@ const EcommercePage: React.FC<EcommercePageProps> = ({ onBackToMain }) => {
         onClose={() => setShowCart(false)}
         cart={storeState.cart}
         onUpdateQuantity={(productId, quantity) => {
-          console.log('Updating quantity:', productId, quantity)
+          // Updating quantity
           const newItems = storeState.cart.items.map(item =>
             item.product.id === productId ? { ...item, quantity } : item
           ).filter(item => item.quantity > 0)

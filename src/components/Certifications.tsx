@@ -2,7 +2,7 @@ import React from 'react'
 import { Shield, Award, CheckCircle } from 'lucide-react'
 
 const Certifications: React.FC = () => {
-  console.log('Certifications component rendering')
+
 
   const partners = [
     {

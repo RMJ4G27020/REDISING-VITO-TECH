@@ -1,17 +1,39 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Menu, X, Search, ShoppingCart, Phone, Mail } from 'lucide-react'
+import { useSecurity } from '../hooks/useSecurity'
 
 interface HeaderProps {
   onGoToStore?: () => void
 }
 
 const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
+  const { safeNavigate } = useSecurity()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const location = useLocation()
+  const headerRef = useRef<HTMLElement>(null)
 
-  console.log('Header component rendering, menu state:', isMenuOpen)
+  // Cerrar menús al hacer click fuera
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
+        setIsMenuOpen(false)
+        setIsSearchOpen(false)
+      }
+    }
+
+    if (isMenuOpen || isSearchOpen) {
+      document.addEventListener('mousedown', handleClickOutside)
+      return () => document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [isMenuOpen, isSearchOpen])
+
+  // Cerrar menús al cambiar de ruta
+  useEffect(() => {
+    setIsMenuOpen(false)
+    setIsSearchOpen(false)
+  }, [location.pathname])
   
   const menuItems = [
     { name: 'Home', href: '/', route: '/' },    { 
@@ -146,7 +168,7 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
         {
           category: 'Contactar Soporte',
           description: 'Asistencia inmediata',
-          route: '/#contacto',
+          route: '/contacto',
           icon: '📞',
           featured: true
         }
@@ -194,7 +216,7 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
           featured: true
         }
       ]
-    },{ name: 'Contacto', href: '/#contacto', route: '/#contacto' },
+    },{ name: 'Contacto', href: '/contacto', route: '/contacto' },
   ]
     const renderSubmenuItem = (subItem: any, subIndex: number, isMobile: boolean = false) => {
     // Si es un objeto con category (para Productos y Servicios con nueva estructura)
@@ -202,15 +224,20 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
       const isFeatureItem = subItem.featured;
       
       return (
-        <Link
+        <a
           key={subIndex}
-          to={subItem.route}
+          href={subItem.route}
           className={`block px-4 py-3 hover:bg-vito-gray transition-colors border-b border-gray-100 last:border-b-0 group ${
             isFeatureItem ? 'bg-gradient-to-r from-blue-50 to-cyan-50 border-blue-200' : ''
           }`}
-          onClick={() => {
+          onClick={(e) => {
             if (isMobile) setIsMenuOpen(false)
-            handleAnchorNavigation(subItem.route)
+            
+            // Solo prevenir el comportamiento por defecto si es un link con hash
+            if (subItem.route.includes('#')) {
+              e.preventDefault()
+              handleAnchorNavigation(subItem.route)
+            }
           }}
         >
           <div className="flex items-start space-x-3">
@@ -249,33 +276,38 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
               </span>
             )}
           </div>
-        </Link>
+        </a>
       )
     }
     
     // Si es un objeto con name y route (para Nosotros con descripción)
     else if (subItem.name && subItem.route) {
       return (
-        <Link
+        <a
           key={subIndex}
-          to={subItem.route}
-          className={`block px-4 py-3 hover:bg-vito-gray transition-colors ${
+          href={subItem.route}
+          className={`block px-4 py-3 hover:bg-vito-gray transition-colors group ${
             isMobile ? 'text-gray-600' : 'border-b border-gray-100 last:border-b-0'
           }`}
-          onClick={() => {
+          onClick={(e) => {
             if (isMobile) setIsMenuOpen(false)
-            handleAnchorNavigation(subItem.route)
+            
+            // Solo prevenir el comportamiento por defecto si es un link con hash
+            if (subItem.route.includes('#')) {
+              e.preventDefault()
+              handleAnchorNavigation(subItem.route)
+            }
           }}
         >
-          <div className="text-sm font-medium text-gray-900 hover:text-vito-blue">
+          <div className="text-sm font-medium text-gray-900 group-hover:text-vito-blue transition-colors">
             {subItem.name}
           </div>
           {subItem.description && (
-            <div className="text-xs text-gray-500 mt-1">
+            <div className="text-xs text-gray-500 mt-1 group-hover:text-gray-600 transition-colors">
               {subItem.description}
             </div>
           )}
-        </Link>
+        </a>
       )
     }
     
@@ -302,20 +334,28 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
       }
       // Contacto
       else if (subItem.toLowerCase().includes('contacto')) {
-        targetHref = '/#contacto';
+        targetHref = '/contacto';
       }
       
       return (
-        <Link
+        <a
           key={subIndex}
-          to={targetHref}
+          href={targetHref}
           className={`block px-4 py-2 text-sm text-gray-700 hover:bg-vito-gray hover:text-vito-blue transition-colors ${
             isMobile ? 'text-gray-600' : ''
           }`}
-          onClick={isMobile ? () => setIsMenuOpen(false) : undefined}
+          onClick={(e) => {
+            if (isMobile) setIsMenuOpen(false)
+            
+            // Solo prevenir el comportamiento por defecto si es un link con hash
+            if (targetHref.includes('#')) {
+              e.preventDefault()
+              handleAnchorNavigation(targetHref)
+            }
+          }}
         >
           {subItem}
-        </Link>
+        </a>
       )
     }
     
@@ -324,22 +364,38 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
       const categoryRoute = subItem.route || '/productos';
       return (
         <div key={subIndex} className="px-4 py-2 border-b border-gray-100 last:border-b-0">
-          <Link 
-            to={categoryRoute}
+          <a 
+            href={categoryRoute}
             className="font-semibold text-vito-blue text-sm mb-1 block hover:text-blue-700 transition-colors"
-            onClick={isMobile ? () => setIsMenuOpen(false) : undefined}
+            onClick={(e) => {
+              if (isMobile) setIsMenuOpen(false)
+              
+              // Solo prevenir el comportamiento por defecto si es un link con hash
+              if (categoryRoute.includes('#')) {
+                e.preventDefault()
+                handleAnchorNavigation(categoryRoute)
+              }
+            }}
           >
             {subItem.category}
-          </Link>
+          </a>
           {subItem.items.map((item: string, itemIndex: number) => (
-            <Link
+            <a
               key={itemIndex}
-              to={categoryRoute}
+              href={categoryRoute}
               className="block px-2 py-1 text-xs text-gray-600 hover:text-vito-blue transition-colors"
-              onClick={isMobile ? () => setIsMenuOpen(false) : undefined}
+              onClick={(e) => {
+                if (isMobile) setIsMenuOpen(false)
+                
+                // Solo prevenir el comportamiento por defecto si es un link con hash
+                if (categoryRoute.includes('#')) {
+                  e.preventDefault()
+                  handleAnchorNavigation(categoryRoute)
+                }
+              }}
             >
               • {item}
-            </Link>
+            </a>
           ))}
         </div>
       )
@@ -348,38 +404,44 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
 
   const handleMenuToggle = () => {
     setIsMenuOpen(!isMenuOpen)
-    console.log('Menu toggled, new state:', !isMenuOpen)
   }
   const handleSearchToggle = () => {
     setIsSearchOpen(!isSearchOpen)
-    console.log('Search toggled, new state:', !isSearchOpen)
   }
 
   const handleAnchorNavigation = (route: string) => {
     const [path, hash] = route.split('#')
     
-    if (hash && location.pathname === path) {
-      // Si ya estamos en la página correcta, hacer scroll suave al elemento
-      setTimeout(() => {
-        const element = document.getElementById(hash)
-        if (element) {
-          element.scrollIntoView({ 
-            behavior: 'smooth',
-            block: 'start'
-          })
-        }
-      }, 100)
+    if (hash) {
+      if (location.pathname === path) {
+        // Si ya estamos en la página correcta, hacer scroll suave al elemento
+        setTimeout(() => {
+          const element = document.getElementById(hash)
+          if (element) {
+            const headerOffset = 80 // Altura del header sticky
+            const elementPosition = element.offsetTop
+            const offsetPosition = elementPosition - headerOffset
+
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: 'smooth'
+            })
+          }
+        }, 100)
+      } else {
+        // Si no estamos en la página correcta, navegar y luego hacer scroll
+        safeNavigate(route)
+      }
     }
-    // Si no estamos en la página correcta, React Router manejará la navegación normal
+    // Si no hay hash, React Router manejará la navegación normal
   }
   const handleGoToStore = (e: React.MouseEvent) => {
     e.preventDefault()
-    console.log('Go to store clicked from header')
     if (onGoToStore) {
       onGoToStore()
     } else {
       // Fallback to direct navigation using React Router
-      window.location.href = '/tienda'
+      safeNavigate('/tienda')
     }
     setIsMenuOpen(false)
   }
@@ -390,11 +452,11 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
       <div className="bg-vito-dark-blue text-white py-2 hidden md:block">
         <div className="container-custom max-w-7xl mx-auto px-4 flex justify-between items-center text-sm">
           <div className="flex items-center space-x-6">
-            <a href="tel:+5218361117670" className="flex items-center hover:text-blue-200 transition-colors">
+            <a href="tel:+5218361117670" className="flex items-center hover:text-blue-200 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-offset-2 focus:ring-offset-vito-dark-blue rounded-sm px-1">
               <Phone className="w-4 h-4 mr-2" />
               +52 (836) 111-7670
             </a>
-            <a href="mailto:info@vitotechnologies.com" className="flex items-center hover:text-blue-200 transition-colors">
+            <a href="mailto:info@vitotechnologies.com" className="flex items-center hover:text-blue-200 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-offset-2 focus:ring-offset-vito-dark-blue rounded-sm px-1">
               <Mail className="w-4 h-4 mr-2" />
               info@vitotechnologies.com
             </a>
@@ -406,16 +468,17 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
       </div>
 
       {/* Main navigation */}
-      <header className="bg-white shadow-lg sticky top-0 z-50">
+      <header ref={headerRef} className="bg-white shadow-lg sticky top-0 z-50">
         <div className="container-custom max-w-7xl mx-auto px-4">
           <div className="flex justify-between items-center h-20">            {/* Logo */}
             <div className="flex-shrink-0">
-              <Link to="/" className="flex items-center hover:opacity-80 transition-opacity group">
+              <Link to="/" className="flex items-center hover:opacity-80 transition-opacity group" aria-label="VITO Technologies - Ir al inicio">
                 <div className="relative">
                   <img 
                     src="/assets/videos/vito logo azul.png" 
-                    alt="VITO Technologies Logo" 
+                    alt="VITO Technologies - Soluciones Tecnológicas Empresariales"
                     className="h-12 w-auto object-contain relative z-10 transition-all duration-300"
+                    loading="eager"
                   />
                   {/* Glow effect */}
                   <div className="absolute inset-0 h-12 w-auto bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-500 rounded-lg blur-md opacity-0 group-hover:opacity-50 transition-opacity duration-300 animate-pulse"></div>
@@ -464,7 +527,9 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
               {/* Search */}
               <button 
                 onClick={handleSearchToggle}
-                className="p-2 text-gray-600 hover:text-vito-blue transition-colors"
+                aria-label="Abrir búsqueda"
+                aria-expanded={isSearchOpen}
+                className="p-2 text-gray-600 hover:text-vito-blue transition-colors focus:outline-none focus:ring-2 focus:ring-vito-blue focus:ring-offset-2 rounded-md"
               >
                 <Search className="w-5 h-5" />
               </button>
@@ -472,7 +537,8 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
               {/* Store Button */}
               <button
                 onClick={handleGoToStore}
-                className="btn-primary text-white px-6 py-3 rounded-lg font-semibold flex items-center hover:shadow-lg transition-all duration-300"
+                aria-label="Ir a la tienda en línea"
+                className="btn-primary text-white px-6 py-3 rounded-lg font-semibold flex items-center hover:shadow-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-vito-blue focus:ring-offset-2"
               >
                 <ShoppingCart className="w-5 h-5 mr-2" />
                 Ir a Vito Store
@@ -483,13 +549,17 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
             <div className="lg:hidden flex items-center space-x-2">
               <button 
                 onClick={handleSearchToggle}
-                className="p-2 text-gray-600 hover:text-vito-blue transition-colors"
+                aria-label="Abrir búsqueda"
+                aria-expanded={isSearchOpen}
+                className="p-2 text-gray-600 hover:text-vito-blue transition-colors focus:outline-none focus:ring-2 focus:ring-vito-blue focus:ring-offset-2 rounded-md"
               >
                 <Search className="w-5 h-5" />
               </button>
               <button
                 onClick={handleMenuToggle}
-                className="p-2 text-gray-600 hover:text-vito-blue transition-colors"
+                aria-label={isMenuOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"}
+                aria-expanded={isMenuOpen}
+                className="p-2 text-gray-600 hover:text-vito-blue transition-colors focus:outline-none focus:ring-2 focus:ring-vito-blue focus:ring-offset-2 rounded-md"
               >
                 {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
@@ -503,11 +573,26 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
                 <div className="relative">
                   <input
                     type="text"
-                    placeholder="Buscar productos, servicios..."
-                    className="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-vito-blue focus:border-transparent"
+                    placeholder="Buscar productos, servicios o información..."
+                    className="w-full px-4 py-3 pl-12 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-vito-blue focus:border-transparent transition-all duration-200"
                     autoFocus
+                    onKeyDown={(e) => {
+                      if (e.key === 'Escape') {
+                        setIsSearchOpen(false)
+                      }
+                    }}
                   />
                   <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                  <button
+                    onClick={() => setIsSearchOpen(false)}
+                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 p-1 rounded-full hover:bg-gray-100 transition-colors"
+                    aria-label="Cerrar búsqueda"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+                <div className="mt-2 text-xs text-gray-500 text-center">
+                  Presiona Escape para cerrar
                 </div>
               </div>
             </div>
@@ -547,7 +632,8 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
                 <div className="px-4 pt-4">
                   <button
                     onClick={handleGoToStore}
-                    className="btn-primary text-white px-6 py-3 rounded-lg font-semibold flex items-center justify-center w-full hover:shadow-lg transition-all duration-300"
+                    aria-label="Ir a la tienda en línea"
+                    className="btn-primary text-white px-6 py-3 rounded-lg font-semibold flex items-center justify-center w-full hover:shadow-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-vito-blue focus:ring-offset-2"
                   >
                     <ShoppingCart className="w-5 h-5 mr-2" />
                     Ir a Vito Store

@@ -2,7 +2,7 @@ import React from 'react'
 import { Quote, Star, ArrowRight, TrendingUp, Users, Clock } from 'lucide-react'
 
 const Testimonials: React.FC = () => {
-  console.log('Testimonials component rendering')
+
 
   const testimonials = [
     {
@@ -42,11 +42,12 @@ const Testimonials: React.FC = () => {
   }
 
   const handleViewMoreCases = () => {
-    console.log('View more cases clicked')
+    // View more cases clicked
     // Navigate to cases page
   }
 
-  const handleContactUs = () => {    console.log('Contact us from testimonials clicked')
+  const handleContactUs = () => {
+    // Contact us from testimonials clicked
     document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' })
   }
 

@@ -20,7 +20,7 @@ const ShoppingCartModal: React.FC<ShoppingCartModalProps> = ({
   onRemoveItem,
   onProceedToCheckout
 }) => {
-  console.log('ShoppingCartModal rendering', { isOpen, itemCount: cart.items.length })
+  // ShoppingCartModal rendering
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat('es-MX', {
@@ -31,7 +31,7 @@ const ShoppingCartModal: React.FC<ShoppingCartModalProps> = ({
   }
 
   const handleProceedToCheckout = () => {
-    console.log('Proceeding to checkout')
+    // Proceeding to checkout
     onClose()
     onProceedToCheckout()
   }

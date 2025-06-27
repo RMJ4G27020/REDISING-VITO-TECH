@@ -18,7 +18,7 @@ interface CheckoutFlowProps {
 }
 
 const CheckoutFlow: React.FC<CheckoutFlowProps> = ({ cart, onBack, onOrderComplete }) => {
-  console.log('CheckoutFlow rendering with cart:', cart)
+  // CheckoutFlow rendering
 
   const [currentStep, setCurrentStep] = useState<'shipping' | 'payment' | 'confirmation'>('shipping')
   const [formData, setFormData] = useState({
@@ -62,14 +62,14 @@ const CheckoutFlow: React.FC<CheckoutFlowProps> = ({ cart, onBack, onOrderComple
 
   const handleProceedToPayment = () => {
     if (validateShippingForm()) {
-      console.log('Proceeding to payment step')
+      // Proceeding to payment step
       setCurrentStep('payment')
     }
   }
 
   const handleCompleteOrder = () => {
     if (validatePaymentForm()) {
-      console.log('Completing order')
+      // Completing order
       setCurrentStep('confirmation')
       setTimeout(() => {
         onOrderComplete()

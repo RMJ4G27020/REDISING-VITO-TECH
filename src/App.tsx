@@ -3,12 +3,14 @@ import { useNavigate, useLocation } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import WhatsAppFloat from './components/WhatsAppFloat'
+import CartFloat from './components/CartFloat'
 import AppRouter from './components/AppRouter'
 import { WishlistProvider } from './contexts/WishlistContext'
 import { CompareProvider } from './contexts/CompareContext'
+import { CartProvider } from './contexts/CartContext'
 
 function App() {
-  console.log('App component rendering - Vito Technologies website')
+
   
   const navigate = useNavigate()
   const location = useLocation()
@@ -24,15 +26,13 @@ function App() {
       });
     }
     
-    // Track client-side navigation timing
-    const startTime = performance.now();
+    // Track client-side navigation timing    // Track navigation timing
     return () => {
-      const endTime = performance.now();
-      console.log(`Navigation to ${location.pathname} took ${Math.round(endTime - startTime)}ms`);
+      // Navigation completed
     };
   }, [location.pathname]);
   const goToEcommerce = () => {
-    console.log('Navigating to ecommerce via function call')
+
     navigate('/tienda')
   }
 
@@ -40,23 +40,28 @@ function App() {
   const isEcommercePage = location.pathname === '/tienda'
 
   return (
-    <WishlistProvider>
-      <CompareProvider>
-        <div className="App">
-          {/* Header with navigation - always visible except on ecommerce */}
-          {!isEcommercePage && <Header onGoToStore={goToEcommerce} />}
-          
-          {/* WhatsApp float button - always available */}
-          <WhatsAppFloat />
-          
-          {/* Main router content */}
-          <AppRouter />
-          
-          {/* Footer - always visible except on ecommerce */}
-          {!isEcommercePage && <Footer />}
-        </div>
-      </CompareProvider>
-    </WishlistProvider>
+    <CartProvider>
+      <WishlistProvider>
+        <CompareProvider>
+          <div className="App">
+            {/* Header with navigation - always visible except on ecommerce */}
+            {!isEcommercePage && <Header onGoToStore={goToEcommerce} />}
+            
+            {/* WhatsApp float button - always available */}
+            <WhatsAppFloat />
+            
+            {/* Cart float button - always available except on ecommerce */}
+            {!isEcommercePage && <CartFloat />}
+            
+            {/* Main router content */}
+            <AppRouter />
+            
+            {/* Footer - always visible except on ecommerce */}
+            {!isEcommercePage && <Footer />}
+          </div>
+        </CompareProvider>
+      </WishlistProvider>
+    </CartProvider>
   )
 }
 

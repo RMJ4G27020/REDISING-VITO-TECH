@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { 
   FileText, 
   Download, 
@@ -17,6 +17,26 @@ import { Link } from 'react-router-dom'
 const RecursosPage: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('todos')
+
+  // Manejar navegación con hash al cargar la página
+  useEffect(() => {
+    const hash = window.location.hash.substring(1)
+    if (hash) {
+      setTimeout(() => {
+        const element = document.getElementById(hash)
+        if (element) {
+          const headerOffset = 80
+          const elementPosition = element.offsetTop
+          const offsetPosition = elementPosition - headerOffset
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+          })
+        }
+      }, 500)
+    }
+  }, [])
 
   const breadcrumbs = [
     { label: 'Recursos', active: true }
@@ -116,8 +136,8 @@ const RecursosPage: React.FC = () => {
 
   const featuredResources = resources.filter(resource => resource.featured)
 
-  const handleDownload = (resourceId: number) => {
-    console.log(`Descargando recurso ${resourceId}`)
+  const handleDownload = (_resourceId: number) => {
+    // Download resource
     // Aquí se implementaría la lógica de descarga
   }
 

@@ -23,7 +23,7 @@ interface ProductDetailProps {
 }
 
 const ProductDetail: React.FC<ProductDetailProps> = ({ product, onAddToCart, onBack }) => {
-  console.log('ProductDetail rendering for:', product.name)
+  // ProductDetail rendering
 
   const [selectedImageIndex, setSelectedImageIndex] = useState(0)
   const [quantity, setQuantity] = useState(1)
@@ -38,7 +38,7 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product, onAddToCart, onB
   }
 
   const handleAddToCart = () => {
-    console.log('Adding to cart:', product.name, 'quantity:', quantity)
+    // Adding to cart
     onAddToCart(product, quantity)
   }
 

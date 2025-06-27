@@ -82,6 +82,27 @@ const NosotrosPage: React.FC = () => {
       elementObserver.disconnect()
     }
   }, [countersVisible])
+
+  // Manejar navegación con hash al cargar la página
+  useEffect(() => {
+    const hash = window.location.hash.substring(1)
+    if (hash) {
+      // Delay para asegurar que el DOM esté completamente renderizado
+      setTimeout(() => {
+        const element = document.getElementById(hash)
+        if (element) {
+          const headerOffset = 80 // Altura del header sticky
+          const elementPosition = element.offsetTop
+          const offsetPosition = elementPosition - headerOffset
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+          })
+        }
+      }, 500)
+    }
+  }, [])
   // Animación de contadores profesional
   const AnimatedCounter: React.FC<{ value: number; suffix?: string; delay?: number }> = ({ 
     value, 
