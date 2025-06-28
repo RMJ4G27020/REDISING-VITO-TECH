@@ -2,107 +2,236 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem; /* Altura del header sticky */
-}
+/* Performance optimizations */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 
-body {
-  margin: 0;
-  font-family: 'Montserrat', system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
 
-/* Utility classes for project */
-.section-padding {
-  padding: 4rem 1.5rem;
-}
-
-@media (min-width: 768px) {
-  .section-padding {
-    padding: 4rem 2rem;
+  body {
+    margin: 0;
+    font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Hardware acceleration */
+    transform: translateZ(0);
+    backface-visibility: hidden;
   }
 }
 
-@media (min-width: 1024px) {
+/* Core utilities */
+@layer utilities {
   .section-padding {
-    padding: 6rem 3rem;
+    @apply py-16 px-6 md:py-16 md:px-8 lg:py-24 lg:px-12;
+  }
+
+  .container-custom {
+    @apply max-w-screen-xl mx-auto;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent;
+  }
+
+  .glass-effect {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+    will-change: backdrop-filter;
+  }
+
+  .focus-visible {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2;
   }
 }
 
-.container-custom {
-  max-width: 80rem;
-  margin-left: auto;
-  margin-right: auto;
+/* Optimized animations with hardware acceleration */
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-br from-blue-600 to-blue-700 text-white font-medium py-3 px-6 rounded-lg;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    will-change: transform, box-shadow;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px) translateZ(0);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0) translateZ(0);
+  }
+
+  .card-hover {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform, box-shadow;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px) translateZ(0);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  }
 }
 
-/* Gradient text effect */
-.gradient-text {
-  background: linear-gradient(to right, #0066CC, #004499);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+/* Essential keyframes only */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) translateZ(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) translateZ(0);
+  }
 }
 
-/* Animated gradient background */
-@keyframes gradient-x {
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) translateZ(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) translateZ(0);
+  }
+}
+
+@keyframes float {
   0%, 100% {
-    transform: translateX(-100%);
+    transform: translateY(0px) translateZ(0);
   }
   50% {
-    transform: translateX(100%);
+    transform: translateY(-8px) translateZ(0);
   }
 }
 
-.animate-gradient-x {
-  animation: gradient-x 8s ease-in-out infinite;
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
 }
 
-/* Custom button styles */
-.btn-primary {
-  background: linear-gradient(135deg, #0066CC, #004499);
-  transition: all 0.3s ease;
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-.btn-primary:hover {
-  background: linear-gradient(135deg, #004499, #0066CC);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(0, 102, 204, 0.3);
+/* Animation utilities */
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+    will-change: opacity, transform;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+    will-change: opacity, transform;
+  }
+
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .loading-shimmer {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    will-change: background-position;
+  }
+
+  .animate-spin {
+    animation: spin 1s linear infinite;
+    will-change: transform;
+  }
 }
 
-/* Hero video overlay */
-.hero-overlay {
-  background: linear-gradient(
-    135deg, 
-    rgba(0, 102, 204, 0.8) 0%, 
-    rgba(0, 68, 153, 0.9) 100%
-  );
+/* Accessibility and performance optimizations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
 }
 
-/* Card hover effects */
-.card-hover {
-  transition: all 0.3s ease;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
-.card-hover:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+/* Contact page specific optimizations */
+.contact-hero-icon {
+  animation: float 3s ease-in-out infinite;
 }
 
-/* Animation classes for ecommerce */
-.animate-fade-in {
-  animation: fadeIn 0.6s ease-out forwards;
+.contact-card {
+  @apply glass-effect rounded-xl p-6 transition-all duration-300;
 }
 
-.animate-slide-up {
-  animation: slideUp 0.6s ease-out forwards;
+.contact-card:hover {
+  @apply -translate-y-2 shadow-lg;
 }
 
-.animate-float {
-  animation: float 6s ease-in-out infinite;
+.contact-form-card {
+  @apply glass-effect rounded-2xl p-8 backdrop-blur-sm;
+}
+
+.contact-input {
+  @apply w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-colors duration-200;
+}
+
+.contact-submit-button {
+  @apply btn-primary w-full;
+}
+
+/* Responsive optimizations */
+@media (max-width: 768px) {
+  .section-padding {
+    @apply py-12 px-4;
+  }
+  
+  .card-hover:hover {
+    transform: translateY(-2px) translateZ(0);
+  }
+}
+
+/* Print optimizations */
+@media print {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  
+  .glass-effect {
+    background: white !important;
+    border: 1px solid #ccc !important;
+  }
 }
 
 @keyframes fadeIn {
@@ -729,5 +858,1516 @@ body {
   50% {
     transform: scale(1.1);
     opacity: 0.8;
+  }
+}
+
+/* Custom animations for SolucionesEspecializadasPage */
+@keyframes animate-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes animate-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float {
+  animation: animate-float 6s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: animate-fade-in 0.8s ease-out;
+}
+
+/* Plataformas de Elevación - Custom Animations */
+@keyframes elevator-move {
+  0% { transform: translateY(0px); }
+  25% { transform: translateY(-10px); }
+  50% { transform: translateY(-20px); }
+  75% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes construction-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes industrial-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(249, 115, 22, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(249, 115, 22, 0.6), 0 0 30px rgba(249, 115, 22, 0.4);
+  }
+}
+
+.animate-elevator {
+  animation: elevator-move 3s ease-in-out infinite;
+}
+
+.animate-construction {
+  animation: construction-pulse 2s ease-in-out infinite;
+}
+
+.animate-industrial-glow {
+  animation: industrial-glow 3s ease-in-out infinite;
+}
+
+/* Hexagonal pattern utility */
+.bg-hex-pattern {
+  background-image: radial-gradient(circle at 25% 25%, rgba(249, 115, 22, 0.05) 0%, transparent 50%), 
+                    radial-gradient(circle at 75% 75%, rgba(234, 179, 8, 0.05) 0%, transparent 50%);
+}
+
+/* Construction stripes */
+.bg-construction-stripes {
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(249, 115, 22, 0.1),
+    rgba(249, 115, 22, 0.1) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+}
+
+/* Cyber grid utility */
+.bg-cyber-grid {
+  background-image: linear-gradient(rgba(34, 197, 94, 0.1) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(34, 197, 94, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* ===========================================
+   NOVEDADES PAGE ANIMATIONS
+   =========================================== */
+
+/* News card animations */
+@keyframes news-card-entrance {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes trend-indicator {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes loading-dots {
+  0%, 20% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  80%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes tab-highlight {
+  0% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+  }
+}
+
+@keyframes content-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes stats-counter {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes news-hover-lift {
+  0% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  }
+  100% {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+}
+
+/* Newsletter subscription animations */
+@keyframes newsletter-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes email-input-focus {
+  0% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+  }
+}
+
+/* Utility classes for Novedades page */
+.animate-news-entrance {
+  animation: news-card-entrance 0.6s ease-out forwards;
+}
+
+.animate-trend-indicator {
+  animation: trend-indicator 2s ease-in-out infinite;
+}
+
+.animate-loading-dots {
+  animation: loading-dots 1.4s ease-in-out infinite;
+}
+
+.animate-tab-highlight {
+  animation: tab-highlight 2s infinite;
+}
+
+.animate-content-reveal {
+  animation: content-reveal 0.8s ease-out forwards;
+}
+
+.animate-stats-counter {
+  animation: stats-counter 0.5s ease-out forwards;
+}
+
+.hover\:animate-news-lift:hover {
+  animation: news-hover-lift 0.3s ease-out forwards;
+}
+
+.animate-newsletter-pulse {
+  animation: newsletter-pulse 3s ease-in-out infinite;
+}
+
+.focus\:animate-email-focus:focus {
+  animation: email-input-focus 0.3s ease-out forwards;
+}
+
+/* Loading spinner for Novedades */
+.news-loading-spinner {
+  border: 4px solid rgba(59, 130, 246, 0.1);
+  border-top: 4px solid #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Development banner styles */
+.development-banner {
+  background: linear-gradient(135deg, #f59e0b, #ef4444, #dc2626);
+  position: relative;
+  overflow: hidden;
+}
+
+.development-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  animation: banner-shine 3s infinite;
+}
+
+@keyframes banner-shine {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Trending topics specific animations */
+.trending-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.trending-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.trending-icon {
+  transition: transform 0.3s ease;
+}
+
+.trending-card:hover .trending-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* Event card animations */
+.event-card {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.event-card:hover {
+  transform: translateX(10px) scale(1.02);
+  background: linear-gradient(135deg, #ffffff, #f8fafc);
+}
+
+.event-status {
+  transition: all 0.3s ease;
+}
+
+.event-card:hover .event-status {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+/* ===========================================
+   NOTICIAS CORPORATIVAS PAGE ANIMATIONS
+   =========================================== */
+
+/* Corporate news card animations */
+@keyframes corporate-card-entrance {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes news-category-highlight {
+  0% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(59, 130, 246, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+  }
+}
+
+@keyframes featured-badge-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes press-release-slide {
+  0% {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes media-kit-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes search-input-focus {
+  0% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.3);
+    border-color: rgb(226, 232, 240);
+  }
+  100% {
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    border-color: rgb(59, 130, 246);
+  }
+}
+
+@keyframes tag-appear {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes corporate-hover-lift {
+  0% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  }
+  100% {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+}
+
+/* Utility classes for Noticias page */
+.corporate-news-card {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.corporate-news-card:hover {
+  animation: corporate-hover-lift 0.4s ease-out forwards;
+}
+
+.animate-corporate-entrance {
+  animation: corporate-card-entrance 0.8s ease-out forwards;
+}
+
+.animate-category-highlight {
+  animation: news-category-highlight 2s infinite;
+}
+
+.animate-featured-badge {
+  animation: featured-badge-pulse 2s ease-in-out infinite;
+}
+
+.animate-press-slide {
+  animation: press-release-slide 0.6s ease-out forwards;
+}
+
+.animate-media-float {
+  animation: media-kit-float 3s ease-in-out infinite;
+}
+
+.focus\:animate-search-focus:focus {
+  animation: search-input-focus 0.3s ease-out forwards;
+}
+
+.animate-tag-appear {
+  animation: tag-appear 0.5s ease-out forwards;
+}
+
+/* News type indicators */
+.news-type-announcement {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+}
+
+.news-type-achievement {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.news-type-team {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+}
+
+.news-type-product {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.news-type-partnership {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+.news-type-award {
+  background: linear-gradient(135deg, #eab308, #ca8a04);
+}
+
+/* Interactive elements */
+.news-search-bar {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.news-search-bar:focus-within {
+  transform: scale(1.02);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.category-filter-btn {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.category-filter-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.category-filter-btn:hover::before {
+  left: 100%;
+}
+
+/* Press release cards */
+.press-card {
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.press-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Media kit cards */
+.media-kit-card {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.media-kit-card:hover {
+  transform: translateY(-8px) rotate(1deg);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Loading states for news */
+.news-skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ===========================================
+   CASOS DE ÉXITO PAGE ANIMATIONS
+   =========================================== */
+
+/* Success case card animations */
+@keyframes success-case-entrance {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes success-stats-counter {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes case-result-highlight {
+  0%, 100% {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+  50% {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+@keyframes testimonial-fade-in {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes technology-badge-bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-5px);
+  }
+  60% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes success-card-hover-lift {
+  0% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+  100% {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 35px 70px -12px rgba(0, 0, 0, 0.35);
+  }
+}
+
+@keyframes impact-stat-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(16, 185, 129, 0.4);
+  }
+}
+
+@keyframes client-logo-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+/* Filter button animations */
+@keyframes filter-selection-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+@keyframes challenge-solution-reveal {
+  0% {
+    opacity: 0;
+    transform: translateX(-30px);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+/* Utility classes for Casos de Éxito page */
+.animate-success-entrance {
+  animation: success-case-entrance 0.8s ease-out forwards;
+}
+
+.animate-stats-counter {
+  animation: success-stats-counter 0.7s ease-out forwards;
+}
+
+.animate-result-highlight {
+  animation: case-result-highlight 2s ease-in-out infinite;
+}
+
+.animate-testimonial-fade {
+  animation: testimonial-fade-in 0.6s ease-out forwards;
+}
+
+.animate-tech-bounce {
+  animation: technology-badge-bounce 0.8s ease-in-out;
+}
+
+.hover\:animate-success-lift:hover {
+  animation: success-card-hover-lift 0.4s ease-out forwards;
+}
+
+.animate-impact-glow {
+  animation: impact-stat-glow 3s ease-in-out infinite;
+}
+
+.animate-client-float {
+  animation: client-logo-float 4s ease-in-out infinite;
+}
+
+.animate-filter-pulse {
+  animation: filter-selection-pulse 2s infinite;
+}
+
+.animate-challenge-reveal {
+  animation: challenge-solution-reveal 0.8s ease-out forwards;
+}
+
+/* Success case specific styles */
+.success-case-card {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.success-case-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.success-stats-card {
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.success-stats-card:hover {
+  transform: translateY(-12px) scale(1.05);
+  background: linear-gradient(135deg, #ffffff, #f0fdf4);
+}
+
+.case-result-metric {
+  transition: all 0.3s ease;
+}
+
+.success-case-card:hover .case-result-metric {
+  transform: scale(1.1);
+  color: #10b981;
+}
+
+.technology-badge {
+  transition: all 0.3s ease;
+}
+
+.success-case-card:hover .technology-badge {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+}
+
+/* Industry filter styling */
+.industry-filter {
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.industry-filter::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.industry-filter:hover::before {
+  left: 100%;
+}
+
+.industry-filter.active {
+  background: linear-gradient(135deg, #10b981, #059669);
+  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+}
+
+/* Results grid styling */
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+}
+
+.result-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 1rem;
+  padding: 1rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.result-card:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.testimonial-card {
+  background: linear-gradient(135deg, #f9fafb, #ffffff);
+  border: 1px solid #e5e7eb;
+  transition: all 0.3s ease;
+}
+
+.testimonial-card:hover {
+  background: linear-gradient(135deg, #ffffff, #f0fdf4);
+  border-color: #10b981;
+  transform: translateY(-2px);
+}
+
+/* GUÍAS TÉCNICAS PAGE ANIMATIONS */
+@keyframes technical-guide-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes technical-guide-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-5px) rotate(0.5deg);
+  }
+  50% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-3px) rotate(-0.5deg);
+  }
+}
+
+@keyframes guide-shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Technical Guide Cards */
+.technical-guide-card {
+  animation: technical-guide-entrance 0.6s ease-out forwards;
+  transform: translateY(30px);
+  opacity: 0;
+}
+
+.technical-guide-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Guide Level Badges */
+.guide-level-badge {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.guide-level-badge::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.guide-level-badge:hover::before {
+  left: 100%;
+}
+
+/* Featured Guide Animations */
+.featured-guide {
+  position: relative;
+  overflow: hidden;
+}
+
+.featured-guide::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 0deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  animation: technical-guide-float 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Download Counter Animation */
+.download-counter {
+  transition: all 0.3s ease;
+}
+
+.technical-guide-card:hover .download-counter {
+  color: #4f46e5;
+  transform: scale(1.1);
+}
+
+/* Category Filter Styling */
+.category-filter {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+.category-filter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, transparent, rgba(99, 102, 241, 0.1), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s;
+}
+
+.category-filter:hover::before {
+  transform: translateX(100%);
+}
+
+.category-filter.active {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Certification Badge Animation */
+.certification-badge {
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.certification-badge:hover {
+  transform: translateY(-10px) rotate(5deg);
+  box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
+}
+
+/* Guide Format Icons */
+.format-icon {
+  transition: all 0.3s ease;
+}
+
+.technical-guide-card:hover .format-icon {
+  transform: scale(1.2) rotate(10deg);
+  filter: brightness(1.2);
+}
+
+/* Quick Start Cards */
+.quick-start-card {
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  overflow: hidden;
+}
+
+.quick-start-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6, #a855f7);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.quick-start-card:hover::before {
+  transform: scaleX(1);
+}
+
+.quick-start-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(99, 102, 241, 0.2);
+}
+
+/* Tags Animation */
+.guide-tag {
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.guide-tag::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+  transform: scale(0);
+  transition: transform 0.3s ease;
+  border-radius: inherit;
+}
+
+.guide-tag:hover::before {
+  transform: scale(1);
+}
+
+.guide-tag:hover {
+  transform: translateY(-2px);
+  color: #6366f1;
+  border-color: #6366f1;
+}
+
+/* Rating Stars Animation */
+.rating-star {
+  transition: all 0.2s ease;
+}
+
+.rating-star:hover {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 5px #fbbf24);
+}
+
+/* Author Badge */
+.author-badge {
+  transition: all 0.3s ease;
+}
+
+.technical-guide-card:hover .author-badge {
+  background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+  transform: scale(1.05);
+}
+
+/* Progress Bar for Guides */
+.guide-progress {
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  background-size: 200% 100%;
+  animation: guide-shimmer 2s linear infinite;
+}
+
+/* =====================================
+   EVENTOS Y WEBINARS PAGE STYLES
+   ===================================== */
+
+/* Loading spinner específico para eventos */
+.eventos-webinars-spinner {
+  width: 60px;
+  height: 60px;
+  border: 6px solid #e5e7eb;
+  border-left: 6px solid #6366f1;
+  border-radius: 50%;
+  animation: eventos-spin 1.2s linear infinite;
+}
+
+@keyframes eventos-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Event cards con efectos especiales */
+.eventos-webinars-card {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.eventos-webinars-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.8s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.eventos-webinars-card:hover::before {
+  left: 100%;
+}
+
+.eventos-webinars-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+}
+
+/* Status badges con pulso */
+.evento-status-disponible {
+  position: relative;
+  animation: evento-pulse 2s infinite;
+}
+
+@keyframes evento-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+  }
+}
+
+/* Calendar integration effects */
+.evento-date-highlight {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: bold;
+}
+
+/* Progress bars para registro */
+.evento-progress-bar {
+  background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 100%);
+  height: 4px;
+  border-radius: 2px;
+  transition: width 0.8s ease-in-out;
+}
+
+/* Speaker avatars con gradiente */
+.speaker-avatar {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.speaker-avatar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+  animation: speaker-shine 3s infinite;
+}
+
+@keyframes speaker-shine {
+  0%, 100% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(100%);
+  }
+}
+
+/* Tags con efectos hover especiales */
+.evento-tag {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.evento-tag::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, #6366f1, #8b5cf6);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.evento-tag:hover::before {
+  opacity: 0.1;
+}
+
+.evento-tag:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+  color: #6366f1;
+  border-color: #6366f1;
+}
+
+/* Countdown timer effects */
+.evento-countdown {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  animation: countdown-pulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes countdown-pulse {
+  from {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4);
+  }
+  to {
+    box-shadow: 0 0 0 15px rgba(245, 158, 11, 0);
+  }
+}
+
+/* Live indicator */
+.evento-live-indicator {
+  position: relative;
+  background: #ef4444;
+}
+
+.evento-live-indicator::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  background: #ef4444;
+  border-radius: inherit;
+  animation: live-pulse 1.5s ease-out infinite;
+}
+
+@keyframes live-pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2);
+    opacity: 0;
+  }
+}
+
+/* Registro form con efectos */
+.evento-registro-form {
+  background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.evento-registro-button {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.evento-registro-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.evento-registro-button:hover::before {
+  left: 100%;
+}
+
+.evento-registro-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+}
+
+/* Rating stars con animación */
+.evento-rating-star {
+  color: #fbbf24;
+  transition: all 0.2s ease;
+  animation: star-twinkle 2s ease-in-out infinite;
+}
+
+@keyframes star-twinkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(0.9);
+  }
+}
+
+/* Development notice con efectos */
+.desarrollo-notice {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border: 2px solid #f59e0b;
+  position: relative;
+  overflow: hidden;
+}
+
+.desarrollo-notice::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #f59e0b, transparent);
+  animation: progress-bar 3s ease-in-out infinite;
+}
+
+@keyframes progress-bar {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* =====================================
+   CONTACT PAGE PROFESSIONAL STYLES
+   ===================================== */
+
+/* Hero icon animation */
+.contact-hero-icon {
+  animation: contact-hero-float 3s ease-in-out infinite;
+}
+
+@keyframes contact-hero-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Contact cards with advanced effects */
+.contact-card {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.contact-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: left 0.8s ease;
+  z-index: 1;
+}
+
+.contact-card:hover::before {
+  left: 100%;
+}
+
+.contact-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 25px 50px -12px rgba(20, 184, 166, 0.3);
+}
+
+/* Contact icon containers */
+.contact-icon-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-icon-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.2) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+/* Contact card styles - simplified, no animations */
+
+/* Contact form styles - simplified */
+
+.contact-submit-button:hover::before {
+  left: 100%;
+}
+
+.contact-submit-button:active {
+  transform: scale(0.98);
+}
+
+/* Success message animation */
+.contact-success-message {
+  animation: contact-success-in 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes contact-success-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.success-icon {
+  animation: contact-success-icon 1.5s ease-out;
+}
+
+@keyframes contact-success-icon {
+  0% {
+    transform: scale(0);
+    rotate: -180deg;
+  }
+  50% {
+    transform: scale(1.2);
+    rotate: 0deg;
+  }
+  100% {
+    transform: scale(1);
+    rotate: 0deg;
+  }
+}
+
+/* Info cards with hover effects */
+.contact-info-card {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.contact-info-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(20, 184, 166, 0.15);
+}
+
+/* Service items animation */
+.service-item {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.service-item:hover {
+  transform: translateX(8px);
+  box-shadow: 0 8px 25px rgba(20, 184, 166, 0.1);
+}
+
+/* Staggered animation for contact cards */
+.contact-card:nth-child(1) {
+  animation: contact-card-in 0.8s ease-out 0.1s both;
+}
+
+.contact-card:nth-child(2) {
+  animation: contact-card-in 0.8s ease-out 0.2s both;
+}
+
+.contact-card:nth-child(3) {
+  animation: contact-card-in 0.8s ease-out 0.3s both;
+}
+
+.contact-card:nth-child(4) {
+  animation: contact-card-in 0.8s ease-out 0.4s both;
+}
+
+@keyframes contact-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Loading spinner enhancement */
+.contact-submit-button .animate-spin {
+  animation: contact-spinner 1s linear infinite;
+}
+
+@keyframes contact-spinner {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .contact-card:hover {
+    transform: translateY(-6px) scale(1.01);
+  }
+  
+  .contact-submit-button:hover {
+    transform: scale(1.01);
+  }
+  
+  .service-item:hover {
+    transform: translateX(4px);
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .contact-card {
+    background: rgba(30, 41, 59, 0.8);
+    border-color: rgba(148, 163, 184, 0.2);
+  }
+  
+  .contact-info-card {
+    background: rgba(30, 41, 59, 0.8);
+    border-color: rgba(148, 163, 184, 0.2);
+  }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  .contact-hero-icon,
+  .contact-form-icon,
+  .contact-card,
+  .contact-submit-button,
+  .service-item {
+    animation: none;
+    transition: none;
+  }
+  
+  .contact-card:hover,
+  .service-item:hover,
+  .contact-submit-button:hover {
+    transform: none;
+  }
+  
+  .contact-card::before,
+  .contact-cta-button::before,
+  .contact-submit-button::before {
+    display: none;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .contact-card {
+    border: 2px solid #000;
+  }
+  
+  .contact-cta-button,
+  .contact-submit-button {
+    background: #000 !important;
+    color: #fff !important;
+    border: 2px solid #000;
   }
 }
