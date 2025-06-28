@@ -9,71 +9,86 @@ import {
 import PageHero from '../components/PageHero'
 import { useSecurity } from '../hooks/useSecurity'
 
+// 📞 PÁGINA DE CONTACTO PRINCIPAL
+// Formulario seguro con validaciones completas y protecciones anti-spam
 const ContactPage: React.FC = () => {
+  // 🔒 HOOK DE SEGURIDAD - Importa todas las funciones de protección
   const { 
-    sanitizeInput, 
-    validateEmail, 
-    validatePhone, 
-    detectMaliciousContent,
-    rateLimiter 
+    sanitizeInput,           // 🧼 Limpia inputs del usuario
+    validateEmail,           // 📧 Valida formato de email
+    validatePhone,           // 📱 Valida formato de teléfono
+    detectMaliciousContent,  // 🕵️ Detecta contenido malicioso
+    rateLimiter             // ⏱️ Controla frecuencia de envíos
   } = useSecurity()
   
+  // 📝 ESTADO DEL FORMULARIO
+  // Almacena todos los datos del formulario de contacto
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    company: '',
-    subject: '',
-    message: ''
+    name: '',        // 👤 Nombre completo
+    email: '',       // 📧 Correo electrónico
+    phone: '',       // 📱 Número de teléfono
+    company: '',     // 🏢 Empresa (opcional)
+    subject: '',     // 📋 Asunto del mensaje
+    message: ''      // 💬 Mensaje detallado
   })
 
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isSubmitted, setIsSubmitted] = useState(false)
+  // 🎛️ ESTADOS DE CONTROL DEL FORMULARIO
+  const [isSubmitting, setIsSubmitting] = useState(false)  // ⏳ Indica si se está enviando
+  const [isSubmitted, setIsSubmitted] = useState(false)    // ✅ Indica si se envió exitosamente
 
+  // 🍞 MIGAS DE PAN PARA NAVEGACIÓN
   const breadcrumbs = [
     { label: 'Contacto', active: true }
   ]
 
+  // 📞 INFORMACIÓN DE CONTACTO DE LA EMPRESA
   const contactInfo = [
     {
-      icon: Phone,
-      title: 'Teléfono',
-      detail: '+52 (836) 111-7670',
-      action: 'tel:+5218361117670'
+      icon: Phone,                                    // 📱 Icono de teléfono
+      title: 'Teléfono',                            // 🏷️ Título descriptivo
+      detail: '+52 (836) 111-7670',                 // 📞 Número principal
+      action: 'tel:+5218361117670'                  // 🔗 Link para llamar directamente
     },
     {
-      icon: Mail,
-      title: 'Email',
-      detail: 'info@vitotechnologies.com',
-      action: 'mailto:info@vitotechnologies.com'
+      icon: Mail,                                    // 📧 Icono de email
+      title: 'Email',                               // 🏷️ Título descriptivo
+      detail: 'info@vitotechnologies.com',          // 📧 Email principal
+      action: 'mailto:info@vitotechnologies.com'    // 🔗 Link para abrir cliente de email
     },
     {
-      icon: MapPin,
-      title: 'Ubicación',
-      detail: 'El Carmen, Nuevo León',
-      action: 'https://maps.google.com/?q=El+Carmen,+Nuevo+León+66583'
+      icon: MapPin,                                  // 📍 Icono de ubicación
+      title: 'Ubicación',                           // 🏷️ Título descriptivo
+      detail: 'El Carmen, Nuevo León',              // 📍 Dirección física
+      action: 'https://maps.google.com/?q=El+Carmen,+Nuevo+León+66583' // 🗺️ Link a Google Maps
     }
   ]
 
+  // ⏰ HORARIOS DE ATENCIÓN AL CLIENTE
   const businessHours = [
-    { day: 'Lun - Vie', hours: '9:00 - 18:00' },
-    { day: 'Sábados', hours: '9:00 - 14:00' },
-    { day: 'Domingos', hours: 'Cerrado' }
+    { day: 'Lun - Vie', hours: '9:00 - 18:00' },   // 📅 Horario entre semana
+    { day: 'Sábados', hours: '9:00 - 14:00' },     // 📅 Horario sábado
+    { day: 'Domingos', hours: 'Cerrado' }          // 📅 Cerrado domingos
   ]
 
+  // 📝 MANEJO DE CAMBIOS EN LOS INPUTS DEL FORMULARIO
+  // Sanitiza automáticamente cada input para prevenir ataques XSS
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target
     
-    // Sanitizar input en tiempo real
+    // 🧼 Sanitiza el input en tiempo real para seguridad
     const sanitizedValue = sanitizeInput(value)
     
+    // 💾 Actualiza el estado del formulario con el valor limpio
     setFormData(prev => ({ ...prev, [name]: sanitizedValue }))
   }
 
+  // 📤 MANEJO DEL ENVÍO DEL FORMULARIO
+  // Incluye todas las validaciones de seguridad y protecciones anti-spam
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     
-    // Rate limiting check
+    // ⏱️ VERIFICACIÓN DE RATE LIMITING
+    // Previene spam limitando la frecuencia de envíos
     if (!rateLimiter.canAttempt('contact-page-form')) {
       alert('Has enviado muchos mensajes recientemente. Por favor, espera un momento antes de intentar de nuevo.')
       return

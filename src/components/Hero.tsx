@@ -2,139 +2,172 @@ import React, { useState, useEffect, useMemo, useCallback } from 'react'
 import { ArrowRight, CheckCircle, Play, Zap, Award } from 'lucide-react'
 import { useSecurity } from '../hooks/useSecurity'
 
-// Configuration constants
+// 📋 CONFIGURACIÓN GLOBAL DEL COMPONENTE HERO
+// Centraliza toda la configuración para facilitar el mantenimiento
 const HERO_CONFIG = {
+  // 🏆 Información de certificaciones empresariales
   certification: {
     text: "Partner Certificado Zebra & Honeywell",
     badge: "Socios Oficiales"
   },
+  // 📊 Estadísticas de confianza para mostrar credibilidad
   stats: [
     { number: "11+", label: "Años de experiencia", icon: "🏆" },
     { number: "500+", label: "Clientes satisfechos", icon: "👥" },
     { number: "99%", label: "Tasa de éxito", icon: "✅" }
   ],
+  // ✨ Número de partículas para el efecto visual de fondo
   particleCount: 50
 }
 
+// 🎯 PROPS DEL COMPONENTE HERO
+// Define qué parámetros puede recibir el componente desde su padre
 interface HeroProps {
-  onGoToStore?: () => void
+  onGoToStore?: () => void // Función opcional para manejar clic en botón de tienda
 }
 
 const Hero: React.FC<HeroProps> = ({ onGoToStore }) => {
+  // 🔒 HOOK DE SEGURIDAD - Proporciona navegación segura y protección
   const { safeNavigate } = useSecurity()
-  const [isLoaded, setIsLoaded] = useState(false)
-  const [videoError, setVideoError] = useState(false)
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
-  const [videoLoaded, setVideoLoaded] = useState(false)
-  // Memoized particles to prevent re-renders
+  
+  // 🎮 ESTADOS DEL COMPONENTE
+  // Controlan el comportamiento y apariencia del hero
+  const [isLoaded, setIsLoaded] = useState(false)           // ⏳ Controla animaciones de entrada
+  const [videoError, setVideoError] = useState(false)       // ❌ Maneja errores de carga de video
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false) // ♿ Respeta preferencias de accesibilidad
+  const [videoLoaded, setVideoLoaded] = useState(false)     // ✅ Indica si el video se cargó correctamente
+  // ✨ PARTÍCULAS MEMOIZADAS PARA EFECTOS VISUALES
+  // useMemo evita recalcular las partículas en cada render, mejorando performance
   const particles = useMemo(() => 
     Array.from({ length: HERO_CONFIG.particleCount }, (_, i) => ({
-      id: i,
-      left: Math.random() * 100,
-      top: Math.random() * 100,
-      delay: i * 0.1,
-      duration: 3 + Math.random() * 4
+      id: i,                                    // 🆔 Identificador único de cada partícula
+      left: Math.random() * 100,               // 📍 Posición horizontal aleatoria (0-100%)
+      top: Math.random() * 100,                // 📍 Posición vertical aleatoria (0-100%)
+      delay: i * 0.1,                          // ⏱️ Retraso de animación escalonado
+      duration: 3 + Math.random() * 4         // ⏰ Duración aleatoria de animación (3-7s)
     })), []
   )
 
-  // Navigation utility with accessibility support
+  // 🧭 UTILIDAD DE NAVEGACIÓN CON SOPORTE DE ACCESIBILIDAD
+  // Permite hacer scroll suave a secciones específicas de la página
   const scrollToSection = useCallback((sectionId: string) => {
     const element = document.getElementById(sectionId)
     if (element) {
+      // 🎯 Scroll suave respetando preferencias de movimiento reducido
       element.scrollIntoView({ 
         behavior: prefersReducedMotion ? 'auto' : 'smooth',
         block: 'start'
       })
       return true
     }
+    // ⚠️ Log de advertencia si la sección no existe
     console.warn(`Section "${sectionId}" not found`)
     return false
   }, [prefersReducedMotion])
 
+  // ⚙️ EFECTO DE INICIALIZACIÓN DEL COMPONENTE
   useEffect(() => {
-    // Check for reduced motion preference
+    // 👁️‍🗨️ Detecta si el usuario prefiere movimiento reducido (accesibilidad)
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
     setPrefersReducedMotion(mediaQuery.matches)
     
+    // 🎧 Escucha cambios en las preferencias de movimiento
     const handleChange = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches)
     mediaQuery.addEventListener('change', handleChange)
     
-    // Simulate loading for staggered animations
+    // ⏱️ Temporizador para activar animaciones de entrada escalonadas
     const timer = setTimeout(() => setIsLoaded(true), 300)
     
+    // 🧹 Limpieza: Remueve listeners y cancela timers al desmontar
     return () => {
       clearTimeout(timer)
       mediaQuery.removeEventListener('change', handleChange)
     }
   }, [])
-  // Event handlers
+  // 🎯 MANEJADORES DE EVENTOS PARA BOTONES CTA (Call-to-Action)
+  
+  // 📖 BOTÓN "VER SOLUCIONES" - Navega a la sección de soluciones
   const handleLearnMore = useCallback(() => {
-    // Navigate to solutions section or products page
+    // 🔍 Busca primero la sección en la página actual
     const solutionsSection = document.getElementById('soluciones')
     if (solutionsSection) {
+      // ✅ Si existe, hace scroll hacia ella
       scrollToSection('soluciones')
     } else {
-      // If not on main page, navigate to products
+      // 🚀 Si no está en la página actual, navega a productos
       safeNavigate('/productos')
     }
   }, [scrollToSection, safeNavigate])
 
+  // 📞 BOTÓN "CONTACTO" - Navega a la sección de contacto
   const handleContactUs = useCallback(() => {
-    // Navigate to contact section or contact page
+    // 🔍 Busca primero la sección de contacto en la página actual
     const contactSection = document.getElementById('contacto')
     if (contactSection) {
+      // ✅ Si existe, hace scroll hacia ella
       scrollToSection('contacto')
     } else {
-      // If not on main page, navigate to contact page
+      // 🚀 Si no está en la página actual, navega a la página de contacto
       safeNavigate('/contacto')
     }
   }, [scrollToSection, safeNavigate])
   
+  // 🛒 BOTÓN "TIENDA" - Navega a la tienda online
   const handleVisitStore = useCallback(() => {
-    // Visit store clicked
     if (onGoToStore) {
+      // 🎯 Si hay una función custom definida, la ejecuta
       onGoToStore()
     } else {
-      // Navigate to store page
+      // 🚀 Navegación por defecto a la página de tienda
       safeNavigate('/tienda')
     }
   }, [onGoToStore, safeNavigate])
-    const handleVideoError = useCallback(() => {
-    setVideoError(true)
-    setVideoLoaded(false)
-    console.warn('Video failed to load, using fallback background')
-    // Image fallback visible
+  // 🎬 MANEJADORES DE EVENTOS PARA EL VIDEO DE FONDO
+  
+  // ❌ Maneja errores de carga del video
+  const handleVideoError = useCallback(() => {
+    setVideoError(true)      // 🚨 Activa el estado de error
+    setVideoLoaded(false)    // ❌ Marca el video como no cargado
+    console.warn('Video failed to load, using fallback background') // 📝 Log para debugging
   }, [])
+  
+  // ⏳ Maneja el inicio de carga del video
   const handleVideoLoad = useCallback(() => {
-    setVideoError(false)
-    setVideoLoaded(true)
-    // Video loaded successfully
+    setVideoError(false)     // ✅ Limpia cualquier error previo
+    setVideoLoaded(true)     // ✅ Marca el video como cargado
   }, [])
 
+  // ✅ Maneja cuando el video está listo para reproducir
   const handleVideoCanPlay = useCallback(() => {
-    setVideoLoaded(true)
+    setVideoLoaded(true)     // ✅ Confirma que el video está listo
   }, [])
 
+  // 📜 INDICADOR DE SCROLL - Ayuda al usuario a navegar hacia abajo
   const handleScrollIndicatorClick = useCallback(() => {
-    // Navigate to next section or about page
+    // 🔍 Busca la sección "nosotros" o "about" en la página
     const aboutSection = document.getElementById('nosotros') || document.getElementById('about')
     if (aboutSection) {
+      // ✅ Si encuentra la sección, hace scroll hacia ella
       scrollToSection('nosotros')
     } else {
-      // Scroll to first section available or navigate to about
+      // 🔍 Si no encuentra, busca la primera sección disponible
       const firstSection = document.querySelector('section:nth-of-type(2)')
       if (firstSection && firstSection.id) {
+        // ✅ Hace scroll a la primera sección encontrada
         scrollToSection(firstSection.id)
       } else {
+        // 🚀 Como último recurso, navega a la página "nosotros"
         safeNavigate('/nosotros')
       }
     }
   }, [scrollToSection, safeNavigate])
   
+  // ⌨️ Maneja navegación por teclado para accesibilidad
   const handleScrollIndicatorKeyDown = useCallback((e: React.KeyboardEvent) => {
+    // 🎯 Activa con Enter o Espacio (estándares de accesibilidad)
     if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault()
-      handleScrollIndicatorClick()
+      e.preventDefault()        // 🚫 Previene comportamiento por defecto
+      handleScrollIndicatorClick() // 🎯 Ejecuta la acción de scroll
     }
   }, [handleScrollIndicatorClick])
   return (

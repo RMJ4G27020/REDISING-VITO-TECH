@@ -22,21 +22,26 @@ const TikTokIcon: React.FC<{ className?: string }> = ({ className }) => (
 )
 
 const Footer: React.FC = () => {
+  // 🔒 HOOK DE SEGURIDAD - Para proteger el formulario de newsletter
   const { sanitizeInput, validateEmail, detectMaliciousContent } = useSecurity()
 
+  // 📧 ESTADO DEL FORMULARIO DE NEWSLETTER
+  // Almacena los datos de suscripción con validaciones de seguridad
   const [newsletterData, setNewsletterData] = useState({
-    fullName: '',
-    email: ''
+    fullName: '',    // 👤 Nombre completo del suscriptor
+    email: ''        // 📧 Email para recibir newsletter
   })
 
+  // 🔗 ENLACES RÁPIDOS DE NAVEGACIÓN
+  // Links principales del sitio web para fácil acceso
   const quickLinks = [
-    { name: 'Inicio', href: '/' },
-    { name: 'Nosotros', href: '/nosotros' },
-    { name: 'Productos', href: '/productos' },
-    { name: 'Servicios', href: '/servicios' },
-    { name: 'Blog & Actualidad', href: '/blog' },
-    { name: 'Recursos', href: '/recursos' },
-    { name: 'Contacto', href: '/contacto' }
+    { name: 'Inicio', href: '/' },                    // 🏠 Página principal
+    { name: 'Nosotros', href: '/nosotros' },          // 🏢 Información de la empresa
+    { name: 'Productos', href: '/productos' },        // 📦 Catálogo de productos
+    { name: 'Servicios', href: '/servicios' },        // 🛠️ Servicios ofrecidos
+    { name: 'Blog & Actualidad', href: '/blog' },     // 📰 Blog y noticias
+    { name: 'Recursos', href: '/recursos' },          // 📚 Recursos y documentación
+    { name: 'Contacto', href: '/contacto' }           // 📞 Información de contacto
   ]
   const products = [
     { name: 'Impresión & Identificación', href: '/productos/impresion' },

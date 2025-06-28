@@ -1,53 +1,62 @@
 import { useCallback, useEffect, useMemo } from 'react'
 
 /**
- * Security utilities hook for protecting against common web vulnerabilities
+ * 🔒 HOOK DE SEGURIDAD WEB
+ * Proporciona utilidades para proteger contra vulnerabilidades web comunes
+ * Incluye: XSS, CSRF, SQL Injection, Rate Limiting, Navegación Segura
  */
 export const useSecurity = () => {
-  // CSRF Token management
+  
+  // 🛡️ GENERACIÓN DE TOKEN CSRF
+  // Crea tokens únicos para proteger contra ataques Cross-Site Request Forgery
   const generateCSRFToken = useCallback(() => {
-    const array = new Uint8Array(32)
-    crypto.getRandomValues(array)
-    return Array.from(array, byte => byte.toString(16).padStart(2, '0')).join('')
+    const array = new Uint8Array(32)                    // 📦 Array de 32 bytes aleatorios
+    crypto.getRandomValues(array)                       // 🎲 Genera valores criptográficamente seguros
+    return Array.from(array, byte => byte.toString(16).padStart(2, '0')).join('') // 🔢 Convierte a hexadecimal
   }, [])
 
-  // XSS Protection - Sanitize user input
+  // 🧼 SANITIZACIÓN HTML CONTRA XSS
+  // Limpia input del usuario para prevenir Cross-Site Scripting
   const sanitizeHTML = useCallback((input: string): string => {
     if (!input) return ''
     
-    // Basic HTML sanitization
+    // 🏗️ Crea elemento temporal para escapar contenido
     const element = document.createElement('div')
     element.textContent = input
     return element.innerHTML
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#x27;')
-      .replace(/\//g, '&#x2F;')
+      .replace(/&/g, '&amp;')      // 🔄 Escapa ampersands
+      .replace(/</g, '&lt;')       // 🔄 Escapa menor que
+      .replace(/>/g, '&gt;')       // 🔄 Escapa mayor que
+      .replace(/"/g, '&quot;')     // 🔄 Escapa comillas dobles
+      .replace(/'/g, '&#x27;')     // 🔄 Escapa comillas simples
+      .replace(/\//g, '&#x2F;')    // 🔄 Escapa barras inclinadas
   }, [])
 
-  // Validate email format
+  // 📧 VALIDACIÓN DE EMAIL
+  // Verifica formato válido de dirección de correo electrónico
   const validateEmail = useCallback((email: string): boolean => {
+    // 📏 Regex RFC 5322 compliant para validación de email
     const emailRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/
     return emailRegex.test(email)
   }, [])
 
-  // Validate phone number
+  // 📱 VALIDACIÓN DE TELÉFONO
+  // Verifica formato válido de número telefónico internacional
   const validatePhone = useCallback((phone: string): boolean => {
-    const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/
-    const cleanPhone = phone.replace(/[\s\-\(\)\.]/g, '')
-    return phoneRegex.test(cleanPhone) && cleanPhone.length >= 10 && cleanPhone.length <= 15
+    const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/                    // 📏 Regex para formato internacional
+    const cleanPhone = phone.replace(/[\s\-\(\)\.]/g, '')          // 🧹 Limpia espacios y caracteres especiales
+    return phoneRegex.test(cleanPhone) && cleanPhone.length >= 10 && cleanPhone.length <= 15 // ✅ Valida longitud
   }, [])
 
-  // SQL Injection protection for form inputs
+  // 🛡️ PROTECCIÓN CONTRA SQL INJECTION
+  // Sanitiza inputs de formularios para prevenir inyección SQL
   const sanitizeInput = useCallback((input: string): string => {
     if (!input) return ''
     
-    // Remove potentially dangerous characters/patterns
+    // 🧹 Remueve caracteres y patrones potencialmente peligrosos
     return input
-      .replace(/[<>'"%;()&+]/g, '') // Remove dangerous chars
-      .replace(/(\b(SELECT|INSERT|UPDATE|DELETE|DROP|UNION|ALTER|CREATE|EXEC)\b)/gi, '') // Remove SQL keywords
+      .replace(/[<>'"%;()&+]/g, '') // 🚫 Remueve caracteres peligrosos
+      .replace(/(\b(SELECT|INSERT|UPDATE|DELETE|DROP|UNION|ALTER|CREATE|EXEC)\b)/gi, '') // 🚫 Remueve palabras clave SQL
       .replace(/(-{2,}|\/\*|\*\/)/g, '') // Remove SQL comments
       .trim()
       .substring(0, 1000) // Limit length
