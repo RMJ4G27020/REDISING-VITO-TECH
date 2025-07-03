@@ -24,7 +24,7 @@ const App = memo(() => {
     <CartProvider>
       <WishlistProvider>
         <CompareProvider>
-          <div className="App">
+          <div className="App page-container no-horizontal-scroll">
             {/* Header with navigation - always visible except on ecommerce */}
             {!isEcommercePage && <Header onGoToStore={goToEcommerce} />}
             

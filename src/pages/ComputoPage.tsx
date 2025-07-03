@@ -15,7 +15,7 @@ import {
 } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import { Link, useNavigate } from 'react-router-dom'
-import { useCart } from '../contexts/CartContext'
+// import { useCart } from '../contexts/CartContext' // Comentado - no usado
 
 const ComputoPage: React.FC = () => {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
@@ -24,7 +24,7 @@ const ComputoPage: React.FC = () => {
   const [priceRange, setPriceRange] = useState<string>('all')
   const [sortBy, setSortBy] = useState<string>('featured')
   const navigate = useNavigate()
-  const { addItem } = useCart()
+  // const { addItem } = useCart() // Comentado - no usado
 
   // Manejar navegación con hash al cargar la página
   useEffect(() => {
@@ -161,6 +161,7 @@ const ComputoPage: React.FC = () => {
     const product = products.find(p => p.id === productId)
     if (product) {
       // Convert the product to the correct type for cart
+      /*
       const cartProduct = {
         id: product.id,
         name: product.name,
@@ -179,8 +180,11 @@ const ComputoPage: React.FC = () => {
         sku: `COMP-${product.id}`,
         discount: product.originalPrice ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100) : 0
       }
-      addItem(cartProduct, 1)
-      alert(`${product.name} agregado al carrito`)
+      */
+      // Redirigir a WhatsApp para consulta
+      const message = `Hola, me interesa el producto: ${product.name}. ¿Podrían proporcionarme más información?`
+      const whatsappUrl = `https://wa.me/5218123456789?text=${encodeURIComponent(message)}`
+      window.open(whatsappUrl, '_blank')
     }
   }
 
