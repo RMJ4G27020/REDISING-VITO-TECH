@@ -48,11 +48,22 @@ Este es el sitio web corporativo de VITO Technologies, desarrollado con tecnolog
 
 El sitio está preparado para desplegarse en cPanel bajo el dominio sydt.com.mx. Los archivos de producción están en la carpeta `dist/` después de ejecutar `npm run build`.
 
+## 📚 Documentación
+
+Toda la documentación del proyecto ha sido organizada en la carpeta `/docs/`:
+
+- **📊 [Estado del Proyecto](./docs/project-status/)** - Estado actual y verificaciones
+- **🚀 [Despliegue](./docs/deployment/)** - Instrucciones de instalación y configuración
+- **⚡ [Características](./docs/features/)** - Documentación de funcionalidades implementadas
+- **📋 [Instrucciones](./docs/instructions/)** - Procedimientos y backups
+
+Ver [Documentación Completa](./docs/README.md) para más detalles.
+
 ### Archivos Incluidos para Despliegue
 
 - `vito_website_production_v2.zip` - Archivos listos para subir a cPanel
-- `INSTRUCCIONES_CPANEL.md` - Guía paso a paso para el despliegue
-- `CHECKLIST_VERIFICACION.md` - Lista de verificación post-despliegue
+- `docs/deployment/INSTRUCCIONES_CPANEL.md` - Guía paso a paso para el despliegue
+- `docs/project-status/CHECKLIST_VERIFICACION.md` - Lista de verificación post-despliegue
 - `.htaccess` configurado para SEO y seguridad
 
 ## Instalación y Desarrollo
