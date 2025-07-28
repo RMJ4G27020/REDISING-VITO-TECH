@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { BookOpen, Download, Search, Code, Database, Shield, Cloud, Settings, Users, Star, Calendar, Clock, ChevronRight, ExternalLink, Target, Award, TrendingUp, Globe } from 'lucide-react'
+import { BookOpen, Search, Code, Database, Shield, Cloud, Settings, Calendar, Clock, ChevronRight, Target, Award, TrendingUp, Globe } from 'lucide-react'
 import PageHero from '../components/PageHero'
 
 const GuiasTecnicasPage: React.FC = () => {
@@ -93,24 +93,6 @@ const GuiasTecnicasPage: React.FC = () => {
       author: 'Especialistas en Seguridad'
     },
     {
-      id: 4,
-      title: 'Optimización de Bases de Datos SQL Server',
-      subtitle: 'Maximización de Performance y Eficiencia',
-      description: 'Técnicas avanzadas para optimizar el rendimiento de SQL Server en entornos empresariales. Cubre indexación, particionamiento, optimización de consultas, monitoreo de performance y mejores prácticas de administración.',
-      category: 'infraestructura',
-      level: 'intermedio',
-      duration: '40 min',
-      updated: '2025-06-12',
-      downloads: 2156,
-      rating: 4.6,
-      featured: false,
-      type: 'guide',
-      format: 'PDF',
-      chapters: 7,
-      tags: ['SQL Server', 'Performance', 'DBA', 'Indexación', 'Tuning', 'Monitoreo'],
-      author: 'Equipo de Datos'
-    },
-    {
       id: 5,
       title: 'DevOps con Docker y Kubernetes',
       subtitle: 'Containerización y Orquestación Moderna',
@@ -127,96 +109,6 @@ const GuiasTecnicasPage: React.FC = () => {
       chapters: 10,
       tags: ['Docker', 'Kubernetes', 'DevOps', 'Containers', 'CI/CD', 'Microservicios'],
       author: 'Equipo DevOps'
-    },
-    {
-      id: 6,
-      title: 'Redes SD-WAN: Implementación Empresarial',
-      subtitle: 'Conectividad Inteligente y Distribuida',
-      description: 'Implementación completa de redes SD-WAN para conectividad empresarial moderna. Incluye diseño de arquitectura, configuración de dispositivos, políticas de tráfico y optimización de ancho de banda.',
-      category: 'redes',
-      level: 'avanzado',
-      duration: '50 min',
-      updated: '2025-06-08',
-      downloads: 1687,
-      rating: 4.5,
-      featured: false,
-      type: 'whitepaper',
-      format: 'PDF + Diagrams',
-      chapters: 6,
-      tags: ['SD-WAN', 'Redes', 'Conectividad', 'WAN', 'Optimización', 'QoS'],
-      author: 'Arquitectos de Red'
-    },
-    {
-      id: 7,
-      title: 'Automatización IT con PowerShell y Python',
-      subtitle: 'Eficiencia Operativa a través de Scripts',
-      description: 'Introducción práctica a la automatización de procesos IT usando PowerShell y Python. Incluye scripts para administración de sistemas, monitoreo, backup automatizado y gestión de configuraciones.',
-      category: 'infraestructura',
-      level: 'principiante',
-      duration: '30 min',
-      updated: '2025-06-05',
-      downloads: 4127,
-      rating: 4.8,
-      featured: false,
-      type: 'tutorial',
-      format: 'Interactive',
-      chapters: 4,
-      tags: ['PowerShell', 'Python', 'Automatización', 'Scripts', 'Administración'],
-      author: 'Equipo de Automatización'
-    },
-    {
-      id: 8,
-      title: 'API Security: Mejores Prácticas',
-      subtitle: 'Desarrollo Seguro de APIs Empresariales',
-      description: 'Guía completa para implementar seguridad en APIs REST y GraphQL. Cubre autenticación, autorización, validación de datos, rate limiting, logging y respuesta a incidentes de seguridad.',
-      category: 'desarrollo',
-      level: 'intermedio',
-      duration: '35 min',
-      updated: '2025-06-03',
-      downloads: 2891,
-      rating: 4.7,
-      featured: false,
-      type: 'guide',
-      format: 'PDF + Code',
-      chapters: 5,
-      tags: ['API', 'Security', 'REST', 'GraphQL', 'OAuth', 'JWT'],
-      author: 'Equipo de Desarrollo'
-    },
-    {
-      id: 9,
-      title: 'Monitoreo y Observabilidad con Prometheus',
-      subtitle: 'Visibilidad Completa de Infraestructura',
-      description: 'Implementación de soluciones de monitoreo usando Prometheus y Grafana. Incluye configuración de métricas, alertas, dashboards y mejores prácticas para observabilidad empresarial.',
-      category: 'infraestructura',
-      level: 'intermedio',
-      duration: '42 min',
-      updated: '2025-05-28',
-      downloads: 1876,
-      rating: 4.6,
-      featured: false,
-      type: 'course',
-      format: 'Video + Lab',
-      chapters: 6,
-      tags: ['Monitoreo', 'Prometheus', 'Grafana', 'Observabilidad', 'Alertas'],
-      author: 'Equipo de Operaciones'
-    },
-    {
-      id: 10,
-      title: 'Backup y Recuperación Empresarial',
-      subtitle: 'Continuidad del Negocio y Disaster Recovery',
-      description: 'Estrategias completas de backup y recuperación para entornos empresariales. Incluye diseño de políticas, implementación de soluciones, pruebas de recuperación y planes de contingencia.',
-      category: 'infraestructura',
-      level: 'avanzado',
-      duration: '48 min',
-      updated: '2025-05-25',
-      downloads: 2234,
-      rating: 4.8,
-      featured: false,
-      type: 'whitepaper',
-      format: 'PDF',
-      chapters: 8,
-      tags: ['Backup', 'Disaster Recovery', 'Continuidad', 'RPO', 'RTO'],
-      author: 'Especialistas en Backup'
     }
   ]
 
@@ -332,23 +224,76 @@ const GuiasTecnicasPage: React.FC = () => {
         description="Accede a documentación técnica, tutoriales, mejores prácticas y guías especializadas creadas por nuestros expertos para potenciar tus habilidades tecnológicas."
       />
 
-      {/* Development Banner */}
-      <section className="py-6 development-banner bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600 relative overflow-hidden">
+      {/* Interactive Learning Platform */}
+      <section className="py-16 bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600 relative overflow-hidden">
+        <div className="absolute inset-0 bg-grid-white/10"></div>
         <div className="absolute inset-0 bg-gradient-to-r from-black/10 to-black/20"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center">
-            <div className="inline-flex items-center bg-white/20 backdrop-blur-sm px-6 py-3 rounded-full border border-white/30">
-              <BookOpen className="h-5 w-5 text-white mr-3 animate-pulse" />
-              <span className="text-white font-semibold text-lg">GUÍAS TÉCNICAS EN DESARROLLO</span>
-              <div className="ml-3 flex space-x-1">
-                <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
-                <div className="w-2 h-2 bg-white rounded-full animate-pulse" style={{ animationDelay: '0.2s' }}></div>
-                <div className="w-2 h-2 bg-white rounded-full animate-pulse" style={{ animationDelay: '0.4s' }}></div>
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <div className="inline-flex items-center bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full border border-white/30 mb-6">
+                <div className="w-2 h-2 bg-green-400 rounded-full mr-2"></div>
+                <span className="text-white font-medium">Plataforma Activa</span>
+              </div>
+              <h2 className="text-4xl font-bold text-white mb-6">
+                Centro de Aprendizaje
+                <br />
+                <span className="bg-gradient-to-r from-yellow-300 to-orange-300 bg-clip-text text-transparent">
+                  Técnico Interactivo
+                </span>
+              </h2>
+              <p className="text-white/90 text-lg mb-8 leading-relaxed">
+                Accede a más de 500 recursos técnicos especializados, laboratorios virtuales 
+                y certificaciones profesionales diseñadas por nuestros expertos en tecnología empresarial.
+              </p>
+              <div className="grid grid-cols-2 gap-6">
+                <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
+                  <div className="text-2xl font-bold text-white">500+</div>
+                  <div className="text-white/80 text-sm">Guías Técnicas</div>
+                </div>
+                <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
+                  <div className="text-2xl font-bold text-white">15+</div>
+                  <div className="text-white/80 text-sm">Certificaciones</div>
+                </div>
+                <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
+                  <div className="text-2xl font-bold text-white">24/7</div>
+                  <div className="text-white/80 text-sm">Acceso Online</div>
+                </div>
+                <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
+                  <div className="text-2xl font-bold text-white">Labs</div>
+                  <div className="text-white/80 text-sm">Virtuales</div>
+                </div>
               </div>
             </div>
-            <p className="text-white/90 mt-4 text-lg">
-              Plataforma interactiva y certificaciones técnicas próximamente
-            </p>
+            
+            <div className="lg:pl-8">
+              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+                <h3 className="text-xl font-bold text-white mb-6">Próximos Lanzamientos</h3>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between p-4 bg-white/10 rounded-xl">
+                    <div>
+                      <div className="text-white font-medium">Laboratorio Azure DevOps</div>
+                      <div className="text-white/70 text-sm">Entorno de práctica completo</div>
+                    </div>
+                    <div className="text-green-400 text-sm font-medium">Activo</div>
+                  </div>
+                  <div className="flex items-center justify-between p-4 bg-white/10 rounded-xl">
+                    <div>
+                      <div className="text-white font-medium">Certificación Kubernetes</div>
+                      <div className="text-white/70 text-sm">Programa especializado</div>
+                    </div>
+                    <div className="text-yellow-400 text-sm font-medium">Agosto 2025</div>
+                  </div>
+                  <div className="flex items-center justify-between p-4 bg-white/10 rounded-xl">
+                    <div>
+                      <div className="text-white font-medium">Workshop AI/ML</div>
+                      <div className="text-white/70 text-sm">Inteligencia artificial empresarial</div>
+                    </div>
+                    <div className="text-blue-400 text-sm font-medium">Sept 2025</div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -362,11 +307,19 @@ const GuiasTecnicasPage: React.FC = () => {
               <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-slate-400" />
               <input
                 type="text"
-                placeholder="Buscar guías técnicas..."
+                placeholder="Buscar guías técnicas, tecnologías, certificaciones..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="w-full pl-12 pr-4 py-4 rounded-xl border border-slate-200 focus:ring-4 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all duration-300 bg-white shadow-sm"
               />
+              {searchTerm && (
+                <button
+                  onClick={() => setSearchTerm('')}
+                  className="absolute right-4 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                >
+                  ✕
+                </button>
+              )}
             </div>
           </div>
 
@@ -413,6 +366,14 @@ const GuiasTecnicasPage: React.FC = () => {
               </button>
             ))}
           </div>
+
+          {/* Results Summary */}
+          <div className="text-center mt-8">
+            <p className="text-slate-600">
+              Mostrando <span className="font-semibold text-indigo-600">{filteredGuides.length}</span> recursos técnicos
+              {searchTerm && <span> para "<span className="font-semibold">{searchTerm}</span>"</span>}
+            </p>
+          </div>
         </div>
       </section>
 
@@ -430,43 +391,39 @@ const GuiasTecnicasPage: React.FC = () => {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {quickStart.map((item, index) => (
-              <div key={index} className="technical-guide-card group relative animate-content-reveal" style={{ animationDelay: `${index * 0.2}s` }}>
+              <div key={index} className="technical-guide-card group relative">
                 <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-500 border border-gray-100/50 backdrop-blur-sm group-hover:border-indigo-200/50">
                   <div className="w-12 h-12 bg-gradient-to-br from-indigo-100 to-purple-100 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
                     <item.icon className="h-6 w-6 text-indigo-600" />
                   </div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className={`px-2 py-1 rounded-full text-xs font-medium ${
+                  <h4 className="text-lg font-bold text-slate-800 mb-3 group-hover:text-indigo-700 transition-colors">
+                    {item.title}
+                  </h4>
+                  <p className="text-slate-600 text-sm leading-relaxed mb-4">
+                    {item.description}
+                  </p>
+                  <div className="flex items-center justify-between mb-4 text-sm">
+                    <div className="flex items-center text-slate-500">
+                      <Clock className="h-3 w-3 mr-1" />
+                      {item.duration}
+                    </div>
+                    <div className={`px-2 py-1 rounded-full text-xs font-medium ${
                       item.difficulty === 'Fácil' ? 'bg-green-100 text-green-700' :
                       item.difficulty === 'Medio' ? 'bg-yellow-100 text-yellow-700' :
                       'bg-red-100 text-red-700'
                     }`}>
                       {item.difficulty}
-                    </span>
-                    <span className="text-sm text-slate-500 flex items-center">
-                      <Clock className="h-3 w-3 mr-1" />
-                      {item.duration}
-                    </span>
+                    </div>
                   </div>
-                  <h3 className="text-lg font-bold text-slate-800 mb-3 group-hover:text-indigo-700 transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="text-slate-600 text-sm mb-4 leading-relaxed">{item.description}</p>
-                  
-                  {/* Topics */}
-                  <div className="flex flex-wrap gap-1 mb-4">
-                    {item.topics.slice(0, 3).map((topic, topicIndex) => (
-                      <span key={topicIndex} className="bg-indigo-50 text-indigo-600 px-2 py-1 rounded text-xs font-medium">
-                        {topic}
-                      </span>
-                    ))}
-                    {item.topics.length > 3 && (
-                      <span className="bg-gray-100 text-gray-600 px-2 py-1 rounded text-xs">
-                        +{item.topics.length - 3}
-                      </span>
-                    )}
+                  <div className="mb-4">
+                    <div className="flex flex-wrap gap-1">
+                      {item.topics.slice(0, 2).map((topic, topicIndex) => (
+                        <span key={topicIndex} className="bg-gray-100 text-gray-600 px-2 py-1 rounded text-xs">
+                          {topic}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                  
                   <button className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-3 rounded-lg font-medium hover:shadow-lg transition-all duration-300 hover:scale-105 text-sm">
                     <span className="flex items-center justify-center">
                       Comenzar Guía
@@ -480,220 +437,138 @@ const GuiasTecnicasPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Featured Guides Section */}
-      <section className="py-20 bg-gradient-to-br from-white to-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Virtual Labs Section */}
+      <section className="py-24 bg-gradient-to-br from-slate-900 via-indigo-900 to-purple-900 relative overflow-hidden">
+        <div className="absolute inset-0 bg-grid-white/5"></div>
+        <div className="absolute top-10 left-10 w-72 h-72 bg-indigo-500/20 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-10 right-10 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl"></div>
+        
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold bg-gradient-to-r from-slate-800 via-indigo-700 to-purple-700 bg-clip-text text-transparent mb-6">
-              Guías Destacadas
+            <div className="inline-flex items-center bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full border border-white/20 mb-6">
+              <div className="w-2 h-2 bg-green-400 rounded-full mr-2 animate-pulse"></div>
+              <span className="text-white font-medium">Laboratorios Activos</span>
+            </div>
+            <h2 className="text-4xl font-bold text-white mb-6">
+              Plataforma de Laboratorios
+              <br />
+              <span className="bg-gradient-to-r from-cyan-300 to-blue-300 bg-clip-text text-transparent">
+                Virtuales Interactivos
+              </span>
             </h2>
-            <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-              Contenido técnico premium creado por nuestros especialistas
+            <p className="text-xl text-slate-300 max-w-4xl mx-auto">
+              Practica en entornos reales sin riesgos. Accede a infraestructura cloud, 
+              herramientas empresariales y simuladores de red las 24 horas del día.
             </p>
           </div>
 
-          <div className="space-y-12">
-            {filteredGuides.filter(guide => guide.featured).map((guide, index) => (
-              <div key={guide.id} className="technical-guide-card group relative animate-content-reveal" style={{ animationDelay: `${index * 0.3}s` }}>
-                <div className="bg-white rounded-3xl shadow-2xl hover:shadow-3xl transition-all duration-500 overflow-hidden border border-gray-100/50 backdrop-blur-sm">
-                  <div className="grid lg:grid-cols-5 gap-0">
-                    {/* Visual Section */}
-                    <div className="lg:col-span-2 bg-gradient-to-br from-indigo-600 via-purple-600 to-violet-600 p-12 flex flex-col justify-center relative">
-                      <div className="absolute inset-0 bg-gradient-to-br from-black/10 to-black/30"></div>
-                      <div className="absolute top-4 left-4 flex items-center space-x-2">
-                        <span className="bg-yellow-400 text-yellow-900 px-3 py-1 rounded-full text-xs font-bold animate-pulse">
-                          DESTACADO
-                        </span>
-                        <span className="bg-white/20 backdrop-blur-sm text-white px-3 py-1 rounded-full text-xs font-semibold border border-white/20">
-                          {guide.type.toUpperCase()}
-                        </span>
-                      </div>
-                      <div className="relative z-10">
-                        <div className="text-white/80 text-sm font-semibold mb-2 uppercase tracking-wider">
-                          {guide.category.replace('infraestructura', 'Infraestructura IT').replace('ciberseguridad', 'Ciberseguridad').replace('desarrollo', 'Desarrollo').replace('cloud', 'Cloud Computing').replace('redes', 'Redes')}
-                        </div>
-                        <h3 className="text-2xl font-bold text-white mb-2 leading-tight">
-                          {guide.title}
-                        </h3>
-                        {guide.subtitle && (
-                          <p className="text-lg text-white/90 mb-6 font-medium">
-                            {guide.subtitle}
-                          </p>
-                        )}
-                        
-                        <div className="space-y-3 mb-8">
-                          <div className="flex items-center text-white/90">
-                            <Calendar className="h-4 w-4 mr-3" />
-                            <span className="text-sm">Actualizado: {new Date(guide.updated).toLocaleDateString('es-ES')}</span>
-                          </div>
-                          <div className="flex items-center text-white/90">
-                            <Clock className="h-4 w-4 mr-3" />
-                            <span className="text-sm">{guide.duration}{guide.chapters ? ` • ${guide.chapters} capítulos` : ''}</span>
-                          </div>
-                          <div className="flex items-center text-white/90">
-                            <Download className="h-4 w-4 mr-3" />
-                            <span className="text-sm">{guide.downloads.toLocaleString()} descargas</span>
-                          </div>
-                        </div>
-                        
-                        {/* Rating */}
-                        <div className="flex items-center mb-6">
-                          <div className="flex items-center mr-3">
-                            {[...Array(5)].map((_, i) => (
-                              <Star key={i} className={`h-4 w-4 ${i < Math.floor(guide.rating) ? 'text-yellow-400 fill-current' : 'text-white/40'}`} />
-                            ))}
-                          </div>
-                          <span className="text-white/90 text-sm font-medium">{guide.rating}</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Content Section */}
-                    <div className="lg:col-span-3 p-12">
-                      <div className="flex items-center justify-between mb-6">
-                        <div className="flex items-center space-x-3">
-                          <span className={`px-3 py-1 rounded-full text-xs font-medium ${
-                            guide.level === 'principiante' ? 'bg-green-100 text-green-700' :
-                            guide.level === 'intermedio' ? 'bg-yellow-100 text-yellow-700' :
-                            'bg-red-100 text-red-700'
-                          }`}>
-                            {guide.level.charAt(0).toUpperCase() + guide.level.slice(1)}
-                          </span>
-                          <span className="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-xs font-medium">
-                            {guide.format}
-                          </span>
-                        </div>
-                      </div>
-
-                      <p className="text-slate-600 text-lg leading-relaxed mb-8">
-                        {guide.description}
-                      </p>
-
-                      {/* Tags */}
-                      <div className="mb-8">
-                        <h5 className="text-sm font-bold text-slate-700 mb-3">Tecnologías cubiertas:</h5>
-                        <div className="flex flex-wrap gap-2">
-                          {guide.tags.map((tag, tagIndex) => (
-                            <span key={tagIndex} className="bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full text-sm font-medium">
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Author */}
-                      <div className="mb-8 p-4 bg-gray-50 rounded-xl">
-                        <div className="flex items-center">
-                          <div className="w-10 h-10 bg-gradient-to-br from-indigo-100 to-purple-100 rounded-full flex items-center justify-center mr-3">
-                            <Users className="h-5 w-5 text-indigo-600" />
-                          </div>
-                          <div>
-                            <div className="text-sm font-medium text-slate-800">Creado por:</div>
-                            <div className="text-sm text-slate-600">{guide.author}</div>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* CTAs */}
-                      <div className="flex flex-col sm:flex-row gap-4">
-                        <button className="group/btn flex-1 bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-8 py-4 rounded-xl font-bold hover:shadow-lg transition-all duration-300 hover:scale-105">
-                          <span className="flex items-center justify-center">
-                            <Download className="h-5 w-5 mr-2" />
-                            Descargar Guía
-                          </span>
-                        </button>
-                        <button className="group/btn flex-1 border-2 border-indigo-600 text-indigo-600 px-8 py-4 rounded-xl font-bold hover:bg-indigo-50 transition-all duration-300">
-                          <span className="flex items-center justify-center">
-                            <ExternalLink className="h-5 w-5 mr-2" />
-                            Vista Previa
-                          </span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* All Guides Grid */}
-      <section className="py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h3 className="text-3xl font-bold text-slate-800 mb-16 text-center">
-            Todas las Guías Técnicas
-          </h3>
-
           <div className="grid lg:grid-cols-3 gap-8">
-            {filteredGuides.filter(guide => !guide.featured).map((guide, index) => (
-              <div key={guide.id} className="technical-guide-card group relative animate-content-reveal" style={{ animationDelay: `${index * 0.1}s` }}>
-                <div className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-500 overflow-hidden border border-gray-100/50 backdrop-blur-sm">
-                  {/* Header */}
-                  <div className="bg-gradient-to-r from-slate-600 to-slate-700 p-6 relative">
-                    <div className="flex items-center justify-between mb-3">
-                      <span className={`px-2 py-1 rounded text-xs font-medium ${
-                        guide.level === 'principiante' ? 'bg-green-100 text-green-700' :
-                        guide.level === 'intermedio' ? 'bg-yellow-100 text-yellow-700' :
-                        'bg-red-100 text-red-700'
-                      }`}>
-                        {guide.level.charAt(0).toUpperCase() + guide.level.slice(1)}
-                      </span>
-                      <span className="bg-white/20 text-white px-2 py-1 rounded text-xs font-semibold">
-                        {guide.type.toUpperCase()}
-                      </span>
-                    </div>
-                    <h4 className="text-lg font-bold text-white mb-2 line-clamp-2">{guide.title}</h4>
-                    <div className="flex items-center text-white/80 text-sm">
-                      <Clock className="h-3 w-3 mr-1" />
-                      {guide.duration}
-                    </div>
-                  </div>
-
-                  {/* Content */}
-                  <div className="p-6">
-                    <p className="text-slate-600 text-sm leading-relaxed mb-4 line-clamp-3">{guide.description}</p>
-
-                    {/* Stats */}
-                    <div className="flex items-center justify-between mb-4 text-sm text-slate-500">
-                      <div className="flex items-center">
-                        <Download className="h-3 w-3 mr-1" />
-                        {guide.downloads.toLocaleString()}
-                      </div>
-                      <div className="flex items-center">
-                        <Star className="h-3 w-3 mr-1 text-yellow-500" />
-                        {guide.rating}
-                      </div>
-                      <div className="flex items-center">
-                        <Calendar className="h-3 w-3 mr-1" />
-                        {new Date(guide.updated).toLocaleDateString('es-ES', { month: 'short', day: 'numeric' })}
-                      </div>
-                    </div>
-
-                    {/* Tags */}
-                    <div className="flex flex-wrap gap-1 mb-4">
-                      {guide.tags.slice(0, 3).map((tag, tagIndex) => (
-                        <span key={tagIndex} className="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs">
-                          {tag}
-                        </span>
-                      ))}
-                      {guide.tags.length > 3 && (
-                        <span className="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs">
-                          +{guide.tags.length - 3}
-                        </span>
-                      )}
-                    </div>
-
-                    <button className="w-full bg-gradient-to-r from-slate-600 to-slate-700 text-white py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-300 hover:scale-105">
-                      <span className="flex items-center justify-center">
-                        Ver Guía
-                        <ChevronRight className="h-4 w-4 ml-2" />
-                      </span>
-                    </button>
-                  </div>
+            {/* AWS Lab */}
+            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 hover:bg-white/20 transition-all duration-300 group">
+              <div className="w-16 h-16 bg-gradient-to-br from-orange-400 to-red-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <Cloud className="h-8 w-8 text-white" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-4">AWS Cloud Lab</h3>
+              <p className="text-slate-300 mb-6">
+                Entorno completo de AWS con EC2, S3, RDS, Lambda y más. 
+                Practica arquitecturas cloud sin costos adicionales.
+              </p>
+              <div className="space-y-3 mb-6">
+                <div className="flex items-center text-slate-300 text-sm">
+                  <div className="w-2 h-2 bg-green-400 rounded-full mr-2"></div>
+                  15+ servicios AWS disponibles
+                </div>
+                <div className="flex items-center text-slate-300 text-sm">
+                  <div className="w-2 h-2 bg-green-400 rounded-full mr-2"></div>
+                  Acceso 24/7 por 30 días
+                </div>
+                <div className="flex items-center text-slate-300 text-sm">
+                  <div className="w-2 h-2 bg-green-400 rounded-full mr-2"></div>
+                  Guías paso a paso incluidas
                 </div>
               </div>
-            ))}
+              <button className="w-full bg-gradient-to-r from-orange-500 to-red-500 text-white py-3 rounded-xl font-bold hover:shadow-lg transition-all duration-300">
+                Acceder al Lab
+              </button>
+            </div>
+
+            {/* Cybersecurity Lab */}
+            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 hover:bg-white/20 transition-all duration-300 group">
+              <div className="w-16 h-16 bg-gradient-to-br from-red-400 to-pink-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <Shield className="h-8 w-8 text-white" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-4">Cybersecurity Lab</h3>
+              <p className="text-slate-300 mb-6">
+                Simula ataques y defensas en un entorno controlado. 
+                Aprende técnicas de hacking ético y respuesta a incidentes.
+              </p>
+              <div className="space-y-3 mb-6">
+                <div className="flex items-center text-slate-300 text-sm">
+                  <div className="w-2 h-2 bg-red-400 rounded-full mr-2"></div>
+                  Kali Linux preconfigurado
+                </div>
+                <div className="flex items-center text-slate-300 text-sm">
+                  <div className="w-2 h-2 bg-red-400 rounded-full mr-2"></div>
+                  Máquinas vulnerables para práctica
+                </div>
+                <div className="flex items-center text-slate-300 text-sm">
+                  <div className="w-2 h-2 bg-red-400 rounded-full mr-2"></div>
+                  Escenarios de respuesta a incidentes
+                </div>
+              </div>
+              <button className="w-full bg-gradient-to-r from-red-500 to-pink-500 text-white py-3 rounded-xl font-bold hover:shadow-lg transition-all duration-300">
+                Iniciar Lab
+              </button>
+            </div>
+
+            {/* DevOps Lab */}
+            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 hover:bg-white/20 transition-all duration-300 group">
+              <div className="w-16 h-16 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <Code className="h-8 w-8 text-white" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-4">DevOps Lab</h3>
+              <p className="text-slate-300 mb-6">
+                Pipeline completo CI/CD con Docker, Kubernetes, Jenkins y GitOps. 
+                Implementa desde desarrollo hasta producción.
+              </p>
+              <div className="space-y-3 mb-6">
+                <div className="flex items-center text-slate-300 text-sm">
+                  <div className="w-2 h-2 bg-blue-400 rounded-full mr-2"></div>
+                  Cluster Kubernetes incluido
+                </div>
+                <div className="flex items-center text-slate-300 text-sm">
+                  <div className="w-2 h-2 bg-blue-400 rounded-full mr-2"></div>
+                  Jenkins + GitLab preconfigurados
+                </div>
+                <div className="flex items-center text-slate-300 text-sm">
+                  <div className="w-2 h-2 bg-blue-400 rounded-full mr-2"></div>
+                  Monitoreo con Prometheus/Grafana
+                </div>
+              </div>
+              <button className="w-full bg-gradient-to-r from-blue-500 to-indigo-500 text-white py-3 rounded-xl font-bold hover:shadow-lg transition-all duration-300">
+                Configurar Pipeline
+              </button>
+            </div>
+          </div>
+
+          {/* Stats */}
+          <div className="grid md:grid-cols-4 gap-6 mt-16">
+            <div className="text-center">
+              <div className="text-3xl font-bold text-white mb-2">50+</div>
+              <div className="text-slate-300">Labs Disponibles</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-white mb-2">24/7</div>
+              <div className="text-slate-300">Disponibilidad</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-white mb-2">1000+</div>
+              <div className="text-slate-300">Estudiantes Activos</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-white mb-2">Zero</div>
+              <div className="text-slate-300">Costos Adicionales</div>
+            </div>
           </div>
         </div>
       </section>
@@ -717,6 +592,7 @@ const GuiasTecnicasPage: React.FC = () => {
                 <div className="w-20 h-20 bg-gradient-to-br from-indigo-400 to-purple-400 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
                   <Award className="h-10 w-10 text-white" />
                 </div>
+
                 <h3 className="text-xl font-bold text-white mb-3">{cert.name}</h3>
                 <p className="text-slate-300 text-sm mb-4">{cert.description}</p>
                 
