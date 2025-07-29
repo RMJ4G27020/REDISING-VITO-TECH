@@ -162,3 +162,45 @@ El servidor muestra logs detallados:
 **🎊 ¡FELICIDADES! El formulario está completamente funcional y recibiendo consultas reales.**
 
 **Para soporte:** Revisar logs del servidor o contactar al desarrollador.
+
+## 🏗️ BUILD PARA PRODUCCIÓN
+
+### ✅ Frontend Build Actualizado
+```bash
+npm install terser --save-dev  # Requerido para build de producción
+npm run build
+```
+
+**Archivos generados:**
+- `dist/index.html` - Página principal optimizada
+- `dist/assets/` - Scripts y estilos minificados (44 archivos)
+  - `ContactPage-daf09fca.js` - **Formulario de contacto optimizado**
+  - `vendor-8a8e9f1a.js` - Librerías de terceros (175.65 kB)
+  - `index-340defbd.css` - Estilos principales (149.16 kB)
+
+### ✅ Backend Build Completado
+```bash
+cd backend
+npm run build
+```
+
+**Archivos generados:**
+- `backend/dist/server.js` - Servidor Express compilado
+- `backend/dist/` - Código TypeScript compilado a JavaScript
+  - Rutas, middleware, servicios optimizados
+  - Ready para despliegue en producción
+
+### 🚀 Comandos de Producción
+```bash
+# Frontend (servir archivos estáticos)
+npx serve dist -p 80
+
+# Backend (servidor API)
+cd backend && npm start
+# O directamente: node backend/dist/server.js
+```
+
+### 📦 Total de Archivos Optimizados
+- **Frontend:** 44 archivos optimizados en `/dist/assets/`
+- **Backend:** Código compilado en `/backend/dist/`
+- **Formulario de contacto:** Completamente funcional en producción
