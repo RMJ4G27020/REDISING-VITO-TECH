@@ -72,10 +72,89 @@ app.post('/api/contact', async (req, res) => {
 
     // Configuración del email
     const mailOptions = {
-      from: `"Sitio Web Vito Tech" <${process.env.SMTP_USER}>`,
-      to: process.env.COMPANY_EMAIL || 'info@vitotechnologies.com',
-      subject: `Nueva consulta: ${subject || 'Consulta general'} - ${name}`,
+      from: `"VITO Technologies Web" <${process.env.SMTP_USER}>`,
+      to: process.env.COMPANY_EMAIL || 'contactovitotechnologies@gmail.com',
+      subject: `[VITO Web] Nueva consulta: ${subject || 'Consulta general'} - ${name}`,
       text: emailContent,
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; text-align: center;">
+            <h1 style="color: white; margin: 0;">VITO Technologies</h1>
+            <p style="color: #f0f0f0; margin: 5px 0;">Nueva Consulta desde el Sitio Web</p>
+          </div>
+          
+          <div style="padding: 30px; background: #f9f9f9;">
+            <h2 style="color: #333; border-bottom: 2px solid #667eea; padding-bottom: 10px;">
+              Información del Cliente
+            </h2>
+            
+            <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+              <tr style="background: #fff;">
+                <td style="padding: 12px; font-weight: bold; color: #555; border-bottom: 1px solid #ddd; width: 30%;">Nombre:</td>
+                <td style="padding: 12px; border-bottom: 1px solid #ddd;">${name}</td>
+              </tr>
+              <tr style="background: #f8f9fa;">
+                <td style="padding: 12px; font-weight: bold; color: #555; border-bottom: 1px solid #ddd;">Email:</td>
+                <td style="padding: 12px; border-bottom: 1px solid #ddd;">
+                  <a href="mailto:${email}" style="color: #667eea; text-decoration: none;">${email}</a>
+                </td>
+              </tr>
+              <tr style="background: #fff;">
+                <td style="padding: 12px; font-weight: bold; color: #555; border-bottom: 1px solid #ddd;">Teléfono:</td>
+                <td style="padding: 12px; border-bottom: 1px solid #ddd;">
+                  <a href="tel:${phone}" style="color: #667eea; text-decoration: none;">${phone || 'No proporcionado'}</a>
+                </td>
+              </tr>
+              <tr style="background: #f8f9fa;">
+                <td style="padding: 12px; font-weight: bold; color: #555; border-bottom: 1px solid #ddd;">Empresa:</td>
+                <td style="padding: 12px; border-bottom: 1px solid #ddd;">${company || 'No especificada'}</td>
+              </tr>
+              <tr style="background: #fff;">
+                <td style="padding: 12px; font-weight: bold; color: #555; border-bottom: 1px solid #ddd;">Tipo de Consulta:</td>
+                <td style="padding: 12px; border-bottom: 1px solid #ddd;">
+                  <span style="background: #667eea; color: white; padding: 5px 12px; border-radius: 15px; font-size: 12px; text-transform: uppercase;">
+                    ${subject || 'Consulta general'}
+                  </span>
+                </td>
+              </tr>
+            </table>
+
+            <h3 style="color: #333; margin-top: 30px; margin-bottom: 15px;">📝 Mensaje del Cliente:</h3>
+            <div style="background: white; padding: 25px; border-left: 4px solid #667eea; border-radius: 8px; margin: 15px 0; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+              <p style="margin: 0; line-height: 1.6; color: #333; font-size: 15px;">${message}</p>
+            </div>
+
+            <div style="margin-top: 30px; padding: 20px; background: #e3f2fd; border-radius: 8px; border: 1px solid #bbdefb;">
+              <h4 style="margin: 0 0 10px 0; color: #1565c0;">📊 Información del Sistema</h4>
+              <p style="margin: 5px 0; color: #555; font-size: 13px;">
+                <strong>Referencia:</strong> VITO-${Date.now()}<br>
+                <strong>Fecha:</strong> ${new Date().toLocaleString('es-MX', { 
+                  timeZone: 'America/Mexico_City',
+                  year: 'numeric',
+                  month: 'long', 
+                  day: 'numeric',
+                  hour: '2-digit',
+                  minute: '2-digit'
+                })}<br>
+                <strong>Fuente:</strong> Formulario Web - vitotechnologies.com
+              </p>
+            </div>
+
+            <div style="margin-top: 25px; padding: 15px; background: #fff3e0; border-radius: 8px; border-left: 4px solid #ff9800;">
+              <p style="margin: 0; color: #e65100; font-size: 14px;">
+                <strong>⚡ Acción requerida:</strong> Responder al cliente en un máximo de 4 horas hábiles para mantener nuestro estándar de servicio.
+              </p>
+            </div>
+          </div>
+          
+          <div style="background: #263238; padding: 25px; text-align: center; color: white;">
+            <p style="margin: 0; font-size: 14px; opacity: 0.9;">
+              © ${new Date().getFullYear()} VITO Technologies - Soluciones IT Empresariales<br>
+              El Carmen, Nuevo León | +52 (836) 111-7670
+            </p>
+          </div>
+        </div>
+      `,
       replyTo: email
     }
 

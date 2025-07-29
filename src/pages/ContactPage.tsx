@@ -8,6 +8,7 @@ import {
 } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import { useSecurity } from '../hooks/useSecurity'
+import { API_ENDPOINTS, apiRequest } from '../config/api'
 
 // 📞 PÁGINA DE CONTACTO PRINCIPAL
 // Formulario seguro con validaciones completas y protecciones anti-spam
@@ -125,27 +126,46 @@ const ContactPage: React.FC = () => {
     setIsSubmitting(true)
 
     try {
-      // Simular envío seguro de formulario
-      await new Promise(resolve => setTimeout(resolve, 2000))
-      
-      setIsSubmitting(false)
-      setIsSubmitted(true)
-      
-      // Reset form after 3 seconds
-      setTimeout(() => {
-        setIsSubmitted(false)
-        setFormData({
-          name: '',
-          email: '',
-          phone: '',
-          company: '',
-          subject: '',
-          message: ''
+      // 🌐 ENVÍO REAL AL BACKEND usando la configuración centralizada
+      const result = await apiRequest(API_ENDPOINTS.CONTACT, {
+        method: 'POST',
+        body: JSON.stringify({
+          name: sanitizedData.name,
+          email: sanitizedData.email,
+          phone: sanitizedData.phone,
+          company: sanitizedData.company,
+          subject: sanitizedData.subject,
+          message: sanitizedData.message,
+          source: 'contact-form'
         })
-      }, 3000)
+      })
+      
+      if (result.success) {
+        setIsSubmitting(false)
+        setIsSubmitted(true)
+        
+        // Reset form after 5 seconds
+        setTimeout(() => {
+          setIsSubmitted(false)
+          setFormData({
+            name: '',
+            email: '',
+            phone: '',
+            company: '',
+            subject: '',
+            message: ''
+          })
+        }, 5000)
+        
+        // Mostrar mensaje de éxito con referencia
+        console.log('✅ Formulario enviado exitosamente:', result.data?.reference)
+      } else {
+        throw new Error(result.error || 'Error al enviar el formulario')
+      }
     } catch (error) {
       setIsSubmitting(false)
-      alert('Ha ocurrido un error al enviar el formulario. Por favor, intenta de nuevo.')
+      console.error('❌ Error al enviar formulario:', error)
+      alert('Ha ocurrido un error al enviar el formulario. Por favor, intenta de nuevo o contacta directamente por teléfono.')
     }
   }
 
