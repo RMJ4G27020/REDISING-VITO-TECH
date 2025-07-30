@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 /**
  * 🔒 HOOK DE SEGURIDAD WEB
@@ -6,6 +7,7 @@ import { useCallback, useEffect, useMemo } from 'react'
  * Incluye: XSS, CSRF, SQL Injection, Rate Limiting, Navegación Segura
  */
 export const useSecurity = () => {
+  const navigate = useNavigate()
   
   // 🛡️ GENERACIÓN DE TOKEN CSRF
   // Crea tokens únicos para proteger contra ataques Cross-Site Request Forgery
@@ -202,15 +204,16 @@ export const useSecurity = () => {
       return false
     }
     
-    // Use proper navigation method
+    // Use React Router for internal navigation
     if (url.startsWith('/')) {
-      window.location.href = url
+      navigate(url)
     } else {
+      // External URLs open in new tab
       window.open(url, '_blank', 'noopener,noreferrer')
     }
     
     return true
-  }, [validateURL])
+  }, [validateURL, navigate])
 
   return {
     sanitizeHTML,

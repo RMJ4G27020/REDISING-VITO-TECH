@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Menu, X, Search, ShoppingCart, Phone, Mail } from 'lucide-react'
 import { useSecurity } from '../hooks/useSecurity'
 
@@ -9,8 +9,10 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
   const { safeNavigate } = useSecurity()
+  const navigate = useNavigate()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [isSearchOpen, setIsSearchOpen] = useState(false)
+  const [isSearchOpen, setIsSearchOpen] = useState(false)  
+  const [pendingHash, setPendingHash] = useState<string | null>(null)
   const location = useLocation()
   const headerRef = useRef<HTMLElement>(null)
 
@@ -33,7 +35,27 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
   useEffect(() => {
     setIsMenuOpen(false)
     setIsSearchOpen(false)
-  }, [location.pathname])
+    
+    // Manejar scroll a ancla después de navegación
+    if (pendingHash) {
+      const timer = setTimeout(() => {
+        const element = document.getElementById(pendingHash)
+        if (element) {
+          const headerOffset = 80
+          const elementPosition = element.offsetTop
+          const offsetPosition = elementPosition - headerOffset
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+          })
+          setPendingHash(null)
+        }
+      }, 300) // Tiempo para que la página se renderice completamente
+      
+      return () => clearTimeout(timer)
+    }
+  }, [location.pathname, pendingHash])
   
   const menuItems = [
     { name: 'Home', href: '/', route: '/' },    { 
@@ -418,7 +440,7 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
         setTimeout(() => {
           const element = document.getElementById(hash)
           if (element) {
-            const headerOffset = 80 // Altura del header sticky
+            const headerOffset = 80
             const elementPosition = element.offsetTop
             const offsetPosition = elementPosition - headerOffset
 
@@ -429,11 +451,18 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
           }
         }, 100)
       } else {
-        // Si no estamos en la página correcta, navegar y luego hacer scroll
-        safeNavigate(route)
+        // Si no estamos en la página correcta, guardar el hash y navegar
+        setPendingHash(hash)
+        navigate(path)
       }
+    } else {
+      // Si no hay hash, navegación normal
+      navigate(route)
     }
-    // Si no hay hash, React Router manejará la navegación normal
+    
+    // Cerrar menús después de la navegación
+    setIsMenuOpen(false)
+    setIsSearchOpen(false)
   }
   const handleGoToStore = (e: React.MouseEvent) => {
     e.preventDefault()

@@ -13,6 +13,15 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+    overflow-x: hidden;
+    /* Ocultar scrollbars pero mantener funcionalidad */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* Internet Explorer y Edge */
+  }
+
+  /* Ocultar scrollbars en Webkit (Chrome, Safari, Opera) */
+  html::-webkit-scrollbar {
+    display: none;
   }
 
   body {
@@ -25,6 +34,15 @@
     /* Hardware acceleration */
     transform: translateZ(0);
     backface-visibility: hidden;
+    /* Ocultar scrollbars pero mantener funcionalidad */
+    overflow-x: hidden;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* Internet Explorer y Edge */
+  }
+
+  /* Ocultar scrollbars en Webkit para body también */
+  body::-webkit-scrollbar {
+    display: none;
   }
 }
 
