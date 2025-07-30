@@ -1,31 +1,40 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Shield, Award, CheckCircle } from 'lucide-react'
 
 const Certifications: React.FC = () => {
+  const [imageErrors, setImageErrors] = useState<{[key: string]: boolean}>({})
+
+  const handleImageError = (partnerName: string) => {
+    setImageErrors(prev => ({ ...prev, [partnerName]: true }))
+  }
 
 
   const partners = [
     {
       name: 'Zebra Technologies',
-      logo: 'https://via.placeholder.com/200x80/ffffff/003366?text=ZEBRA',
+      logo: '/images/partner/Zebra Technologies logo.png',
+      fallbackLogo: 'https://via.placeholder.com/200x80/ffffff/003366?text=ZEBRA',
       status: 'Partner Certificado',
       description: 'Partner autorizado para impresión industrial y soluciones móviles'
     },
     {
       name: 'Honeywell',
-      logo: 'https://via.placeholder.com/200x80/ffffff/E60012?text=HONEYWELL',
+      logo: '/images/partner/Honeywell logo.png',
+      fallbackLogo: 'https://via.placeholder.com/200x80/ffffff/E60012?text=HONEYWELL',
       status: 'Distribuidor Autorizado',
       description: 'Distribuidor oficial de lectores de códigos de barras y escáneres'
     },
     {
       name: 'Microsoft',
-      logo: 'https://via.placeholder.com/200x80/ffffff/00BCF2?text=MICROSOFT',
+      logo: '/images/partner/Microsoft logo.png',
+      fallbackLogo: 'https://via.placeholder.com/200x80/ffffff/00BCF2?text=MICROSOFT',
       status: 'Silver Partner',
       description: 'Partner certificado en soluciones empresariales y cloud'
     },
     {
       name: 'Seagull Scientific',
-      logo: 'https://via.placeholder.com/200x80/ffffff/1E5AA8?text=SEAGULL',
+      logo: '/images/partner/Seagull Scientific logo.jpg',
+      fallbackLogo: 'https://via.placeholder.com/200x80/ffffff/1E5AA8?text=SEAGULL',
       status: 'Reseller Autorizado',
       description: 'Distribuidor oficial de software BarTender'
     }
@@ -102,10 +111,11 @@ const Certifications: React.FC = () => {
                 <div className="text-center">
                   <div className="h-20 flex items-center justify-center mb-4">
                     <img
-                      src={partner.logo}
+                      src={imageErrors[partner.name] ? partner.fallbackLogo : partner.logo}
                       alt={`${partner.name} logo`}
-                      className="max-h-16 w-auto object-contain"
+                      className="max-h-16 w-auto object-contain filter hover:brightness-110 transition-all duration-300"
                       loading="lazy"
+                      onError={() => handleImageError(partner.name)}
                     />
                   </div>
                   <div className="mb-3">

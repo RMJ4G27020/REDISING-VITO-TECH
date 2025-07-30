@@ -663,11 +663,11 @@ const NosotrosPage: React.FC = () => {
             {/* Información de contacto */}            <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
               <div className="flex items-center justify-center space-x-3">
                 <Phone className="w-6 h-6 text-blue-300" />
-                <span className="text-blue-100">+52 (836) 111-7670</span>
+                <span className="text-blue-100">+52 (811) 741-3496</span>
               </div>
               <div className="flex items-center justify-center space-x-3">
                 <Mail className="w-6 h-6 text-blue-300" />
-                <span className="text-blue-100">info@vitotechnologies.com</span>
+                <span className="text-blue-100">contacto@vitotechnologies.com</span>
               </div>
               <div className="flex items-center justify-center space-x-3">
                 <MapPin className="w-6 h-6 text-blue-300" />

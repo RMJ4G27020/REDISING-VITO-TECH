@@ -2,29 +2,32 @@
 // Centraliza todas las URLs y configuraciones de la API
 
 // 🌐 URLs BASE DE LA API
-const API_BASE_URL = 'http://localhost:3001'
+const isDevelopment = process.env.NODE_ENV === 'development' || window.location.hostname === 'localhost'
+const API_BASE_URL = isDevelopment 
+  ? 'http://localhost:3001' 
+  : '/api' // Para cPanel, la API estará en /api
 
 // 📡 ENDPOINTS DE LA API
 export const API_ENDPOINTS = {
   // 📞 Contacto y comunicación
-  CONTACT: `${API_BASE_URL}/api/contact`,
-  CONTACT_DEMO: `${API_BASE_URL}/api/contact/demo`,
+  CONTACT: `${API_BASE_URL}/contact`,
+  CONTACT_DEMO: `${API_BASE_URL}/contact/demo`,
   
   // 📰 Newsletter y suscripciones
-  NEWSLETTER: `${API_BASE_URL}/api/newsletter`,
+  NEWSLETTER: `${API_BASE_URL}/newsletter`,
   
   // 💰 Cotizaciones y presupuestos
-  QUOTES: `${API_BASE_URL}/api/quotes`,
+  QUOTES: `${API_BASE_URL}/quotes`,
   
   // 🛍️ Productos y servicios
-  PRODUCTS: `${API_BASE_URL}/api/products`,
-  SERVICES: `${API_BASE_URL}/api/services`,
+  PRODUCTS: `${API_BASE_URL}/products`,
+  SERVICES: `${API_BASE_URL}/services`,
   
   // 📝 Blog y contenido
-  BLOG: `${API_BASE_URL}/api/blog`,
+  BLOG: `${API_BASE_URL}/blog`,
   
   // 📊 Analytics y métricas
-  ANALYTICS: `${API_BASE_URL}/api/analytics`,
+  ANALYTICS: `${API_BASE_URL}/analytics`,
   
   // 🏥 Salud del servidor
   HEALTH: `${API_BASE_URL}/health`

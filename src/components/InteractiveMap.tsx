@@ -79,8 +79,8 @@ const InteractiveMap: React.FC = () => {
                   <Phone className="w-5 h-5 text-vito-blue mr-3 flex-shrink-0" />
                   <div>
                     <p className="font-semibold text-gray-900">Teléfono</p>
-                    <a href="tel:+5218361117670" className="text-vito-blue hover:underline">
-                      +52 (836) 111-7670
+                    <a href="tel:+5218117413496" className="text-vito-blue hover:underline">
+                      +52 (811) 741-3496
                     </a>
                   </div>
                 </div>
@@ -88,8 +88,8 @@ const InteractiveMap: React.FC = () => {
                   <Mail className="w-5 h-5 text-vito-blue mr-3 flex-shrink-0" />
                   <div>
                     <p className="font-semibold text-gray-900">Email</p>
-                    <a href="mailto:info@vitotechnologies.com" className="text-vito-blue hover:underline">
-                      info@vitotechnologies.com
+                    <a href="mailto:contacto@vitotechnologies.com" className="text-vito-blue hover:underline">
+                      contacto@vitotechnologies.com
                     </a>
                   </div>
                 </div>
@@ -208,14 +208,14 @@ const InteractiveMap: React.FC = () => {
                   </div>
                   <div>
                     <strong className="text-gray-900">Tel:</strong> 
-                    <a href="tel:+5218361117670" className="text-vito-blue hover:underline ml-1">
-                      +52 (836) 111-7670
+                    <a href="tel:+5218117413496" className="text-vito-blue hover:underline ml-1">
+                      +52 (811) 741-3496
                     </a>
                   </div>
                   <div>
                     <strong className="text-gray-900">Email:</strong> 
-                    <a href="mailto:info@vitotechnologies.com" className="text-vito-blue hover:underline ml-1">
-                      info@vitotechnologies.com
+                    <a href="mailto:contacto@vitotechnologies.com" className="text-vito-blue hover:underline ml-1">
+                      contacto@vitotechnologies.com
                     </a>
                   </div>
                 </div>

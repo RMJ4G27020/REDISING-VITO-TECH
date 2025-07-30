@@ -481,13 +481,13 @@ const Header: React.FC<HeaderProps> = ({ onGoToStore }) => {
       <div className="bg-vito-dark-blue text-white py-2 hidden md:block">
         <div className="container-custom max-w-7xl mx-auto px-4 flex justify-between items-center text-sm">
           <div className="flex items-center space-x-6">
-            <a href="tel:+5218361117670" className="flex items-center hover:text-blue-200 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-offset-2 focus:ring-offset-vito-dark-blue rounded-sm px-1">
+            <a href="tel:+5218117413496" className="flex items-center hover:text-blue-200 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-offset-2 focus:ring-offset-vito-dark-blue rounded-sm px-1">
               <Phone className="w-4 h-4 mr-2" />
-              +52 (836) 111-7670
+              +52 (811) 741-3496
             </a>
-            <a href="mailto:info@vitotechnologies.com" className="flex items-center hover:text-blue-200 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-offset-2 focus:ring-offset-vito-dark-blue rounded-sm px-1">
+            <a href="mailto:contacto@vitotechnologies.com" className="flex items-center hover:text-blue-200 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-offset-2 focus:ring-offset-vito-dark-blue rounded-sm px-1">
               <Mail className="w-4 h-4 mr-2" />
-              info@vitotechnologies.com
+              contacto@vitotechnologies.com
             </a>
           </div>
           <div className="text-sm">

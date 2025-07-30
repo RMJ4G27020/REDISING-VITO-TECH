@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 
 const About: React.FC = () => {
-
+  const navigate = useNavigate()
   
   const [currentSlide, setCurrentSlide] = useState(0)
   const [isTransitioning, setIsTransitioning] = useState(false)
@@ -150,8 +151,14 @@ const About: React.FC = () => {
         
         {/* Section Header with glass effect */}
         <div className="text-center mb-8 md:mb-16">
-          <div className="inline-block backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl px-8 py-4 mb-6">
-            <span className="text-cyan-300 font-semibold text-sm tracking-wider uppercase">Conoce a VITO</span>
+          <div className="inline-block backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl px-8 py-4 mb-6 hover:scale-105 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/25 group">
+            <button 
+              onClick={() => navigate('/nosotros')}
+              className="text-cyan-300 font-semibold text-sm tracking-wider uppercase hover:text-cyan-200 transition-all duration-300 cursor-pointer relative overflow-hidden"
+            >
+              <span className="relative z-10 group-hover:animate-pulse">Conoce a VITO</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-cyan-400/20 to-blue-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded blur-sm"></div>
+            </button>
           </div>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-4 md:mb-6 leading-tight">
             ¿Quiénes 

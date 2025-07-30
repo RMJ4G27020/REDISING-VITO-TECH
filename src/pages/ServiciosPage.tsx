@@ -282,7 +282,7 @@ const ServiciosPage: React.FC = () => {
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-2xl mx-auto">
             <div className="flex items-center justify-center space-x-3 text-gray-700">
               <Phone className="w-5 h-5 text-vito-blue" />
-              <span className="font-medium">+52 (81) 1234-5678</span>
+              <span className="font-medium">+52 (811) 741-3496</span>
             </div>
             <div className="flex items-center justify-center space-x-3 text-gray-700">
               <Mail className="w-5 h-5 text-vito-blue" />

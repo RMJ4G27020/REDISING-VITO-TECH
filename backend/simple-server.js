@@ -73,7 +73,7 @@ app.post('/api/contact', async (req, res) => {
     // Configuración del email
     const mailOptions = {
       from: `"VITO Technologies Web" <${process.env.SMTP_USER}>`,
-      to: process.env.COMPANY_EMAIL || 'contactovitotechnologies@gmail.com',
+      to: process.env.COMPANY_EMAIL || 'contacto@vitotechnologies.com',
       subject: `[VITO Web] Nueva consulta: ${subject || 'Consulta general'} - ${name}`,
       text: emailContent,
       html: `
@@ -150,13 +150,21 @@ app.post('/api/contact', async (req, res) => {
           <div style="background: #263238; padding: 25px; text-align: center; color: white;">
             <p style="margin: 0; font-size: 14px; opacity: 0.9;">
               © ${new Date().getFullYear()} VITO Technologies - Soluciones IT Empresariales<br>
-              El Carmen, Nuevo León | +52 (836) 111-7670
+              El Carmen, Nuevo León | +52 (811) 741-3496
             </p>
           </div>
         </div>
       `,
       replyTo: email
     }
+
+    // Debug: Log de configuración
+    console.log('📧 Configuración de email:')
+    console.log('- SMTP_HOST:', process.env.SMTP_HOST)
+    console.log('- SMTP_PORT:', process.env.SMTP_PORT)
+    console.log('- SMTP_USER:', process.env.SMTP_USER)
+    console.log('- COMPANY_EMAIL:', process.env.COMPANY_EMAIL)
+    console.log('- SMTP_MOCK:', process.env.SMTP_MOCK)
 
     // Verificar si está en modo mock
     if (process.env.SMTP_MOCK === 'true') {
@@ -176,18 +184,28 @@ app.post('/api/contact', async (req, res) => {
       })
     } else {
       // Enviar email real
-      await transporter.sendMail(mailOptions)
-      
-      console.log('✅ Email enviado exitosamente a:', mailOptions.to)
-      
-      res.json({
-        success: true,
-        message: 'Tu mensaje ha sido enviado exitosamente. Te contactaremos pronto.',
-        data: {
-          reference: `VITO-${Date.now()}`,
-          estimatedResponse: '2-4 horas hábiles'
-        }
-      })
+      try {
+        await transporter.sendMail(mailOptions)
+        
+        console.log('✅ Email enviado exitosamente a:', mailOptions.to)
+        
+        res.json({
+          success: true,
+          message: 'Tu mensaje ha sido enviado exitosamente. Te contactaremos pronto.',
+          data: {
+            reference: `VITO-${Date.now()}`,
+            estimatedResponse: '2-4 horas hábiles'
+          }
+        })
+      } catch (emailError) {
+        console.error('❌ Error al enviar email:', emailError)
+        
+        res.status(500).json({
+          success: false,
+          error: 'Error al enviar el email. Configuración SMTP incorrecta.',
+          details: process.env.NODE_ENV === 'development' ? emailError.message : undefined
+        })
+      }
     }
 
   } catch (error) {

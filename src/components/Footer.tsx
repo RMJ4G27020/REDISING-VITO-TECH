@@ -176,14 +176,14 @@ const Footer: React.FC = () => {
               <div className="space-y-3 mb-6">
                 <div className="flex items-center text-gray-300">
                   <Phone className="w-5 h-5 mr-3 text-vito-blue" />
-                  <a href="tel:+5218361117670" className="hover:text-white transition-colors">
-                    +52 (836) 111-7670
+                  <a href="tel:+5218117413496" className="hover:text-white transition-colors">
+                    +52 (811) 741-3496
                   </a>
                 </div>
                 <div className="flex items-center text-gray-300">
                   <Mail className="w-5 h-5 mr-3 text-vito-blue" />
-                  <a href="mailto:info@vitotechnologies.com" className="hover:text-white transition-colors">
-                    info@vitotechnologies.com
+                  <a href="mailto:contacto@vitotechnologies.com" className="hover:text-white transition-colors">
+                    contacto@vitotechnologies.com
                   </a>
                 </div>                <div className="flex items-start text-gray-300">
                   <MapPin className="w-5 h-5 mr-3 text-vito-blue mt-1" />

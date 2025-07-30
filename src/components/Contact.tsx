@@ -10,6 +10,7 @@ import {
   CheckCircle
 } from 'lucide-react'
 import { useSecurity } from '../hooks/useSecurity'
+import { API_ENDPOINTS } from '../config/api'
 
 const Contact: React.FC = () => {
   const { 
@@ -35,15 +36,15 @@ const Contact: React.FC = () => {
     {
       icon: Phone,
       title: 'Teléfono',
-      detail: '+52 (836) 111-7670',
-      action: 'tel:+5218361117670',
+      detail: '+52 (811) 741-3496',
+      action: 'tel:+5218117413496',
       description: 'Llámanos de Lun-Vie 9:00-18:00'
     },
     {
       icon: Mail,
       title: 'Correo Electrónico',
-      detail: 'info@vitotechnologies.com',
-      action: 'mailto:info@vitotechnologies.com',
+      detail: 'contacto@vitotechnologies.com',
+      action: 'mailto:contacto@vitotechnologies.com',
       description: 'Respuesta en menos de 2 horas'
     },
     {
@@ -93,13 +94,19 @@ const Contact: React.FC = () => {
       message: sanitizeInput(formData.message)
     }
     
+    // Validaciones básicas
+    if (!sanitizedData.name.trim() || !sanitizedData.email.trim() || !sanitizedData.message.trim()) {
+      alert('Por favor, completa todos los campos obligatorios (Nombre, Email y Mensaje).')
+      return
+    }
+    
     // Validaciones de seguridad
     if (!validateEmail(sanitizedData.email)) {
       alert('Por favor, ingresa un correo electrónico válido.')
       return
     }
     
-    if (!validatePhone(sanitizedData.phone)) {
+    if (sanitizedData.phone && !validatePhone(sanitizedData.phone)) {
       alert('Por favor, ingresa un número de teléfono válido.')
       return
     }
@@ -114,27 +121,58 @@ const Contact: React.FC = () => {
     setIsSubmitting(true)
     
     try {
-      // Simulate secure form submission
-      await new Promise(resolve => setTimeout(resolve, 2000))
-      
-      setIsSubmitting(false)
-      setIsSubmitted(true)
-      
-      // Reset form after 3 seconds
-      setTimeout(() => {
-        setIsSubmitted(false)
-        setFormData({
-          name: '',
-          email: '',
-          phone: '',
-          company: '',
-          subject: '',
-          message: ''
+      // Enviar datos al backend
+      const response = await fetch(API_ENDPOINTS.CONTACT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          ...sanitizedData,
+          source: 'contact-form'
         })
-      }, 3000)
+      })
+
+      const result = await response.json()
+
+      if (result.success) {
+        setIsSubmitting(false)
+        setIsSubmitted(true)
+        
+        // Mostrar mensaje de éxito personalizado
+        setTimeout(() => {
+          alert(`✅ ${result.message}\n\nReferencia: ${result.data?.reference || 'N/A'}\nTiempo estimado de respuesta: ${result.data?.estimatedResponse || '2-4 horas'}`)
+        }, 500)
+        
+        // Reset form after 5 seconds
+        setTimeout(() => {
+          setIsSubmitted(false)
+          setFormData({
+            name: '',
+            email: '',
+            phone: '',
+            company: '',
+            subject: '',
+            message: ''
+          })
+        }, 5000)
+      } else {
+        throw new Error(result.error || 'Error desconocido')
+      }
     } catch (error) {
       setIsSubmitting(false)
-      alert('Ha ocurrido un error al enviar el formulario. Por favor, intenta de nuevo.')
+      console.error('Error al enviar formulario:', error)
+      
+      // Mostrar error más específico
+      if (error instanceof Error) {
+        if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
+          alert('❌ Error de conexión: No se pudo conectar con el servidor. Verifica que el backend esté funcionando.')
+        } else {
+          alert(`❌ Error al enviar el formulario: ${error.message}`)
+        }
+      } else {
+        alert('❌ Ha ocurrido un error inesperado al enviar el formulario. Por favor, intenta de nuevo.')
+      }
     }
   }
 
@@ -561,14 +599,14 @@ const Contact: React.FC = () => {
                 </div>
                 <div className="text-sm text-gray-600">
                   <strong className="text-gray-900">Tel:</strong> 
-                  <a href="tel:+5218361117670" className="text-vito-blue hover:underline ml-1">
-                    +52 (836) 111-7670
+                  <a href="tel:+5218117413496" className="text-vito-blue hover:underline ml-1">
+                    +52 (811) 741-3496
                   </a>
                 </div>
                 <div className="text-sm text-gray-600">
                   <strong className="text-gray-900">Email:</strong> 
-                  <a href="mailto:info@vitotechnologies.com" className="text-vito-blue hover:underline ml-1">
-                    info@vitotechnologies.com
+                  <a href="mailto:contacto@vitotechnologies.com" className="text-vito-blue hover:underline ml-1">
+                    contacto@vitotechnologies.com
                   </a>
                 </div>
               </div>

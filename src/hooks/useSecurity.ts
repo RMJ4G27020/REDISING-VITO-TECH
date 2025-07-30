@@ -67,6 +67,13 @@ export const useSecurity = () => {
   // Validate URL to prevent open redirects
   const validateURL = useCallback((url: string): boolean => {
     try {
+      // Allow internal routes (starts with /)
+      if (url.startsWith('/')) {
+        // Basic validation for internal routes
+        return /^\/[a-zA-Z0-9\/\-_]*$/.test(url)
+      }
+      
+      // For external URLs, validate fully
       const urlObj = new URL(url)
       const allowedProtocols = ['http:', 'https:', 'mailto:', 'tel:']
       const allowedDomains = [

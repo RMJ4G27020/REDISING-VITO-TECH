@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react'
-import { ArrowRight, CheckCircle, Play, Zap, Award } from 'lucide-react'
+import { CheckCircle, Zap, Award } from 'lucide-react'
 import { useSecurity } from '../hooks/useSecurity'
 
 // 📋 CONFIGURACIÓN GLOBAL DEL COMPONENTE HERO
@@ -141,35 +141,6 @@ const Hero: React.FC<HeroProps> = ({ onGoToStore }) => {
   const handleVideoCanPlay = useCallback(() => {
     setVideoLoaded(true)     // ✅ Confirma que el video está listo
   }, [])
-
-  // 📜 INDICADOR DE SCROLL - Ayuda al usuario a navegar hacia abajo
-  const handleScrollIndicatorClick = useCallback(() => {
-    // 🔍 Busca la sección "nosotros" o "about" en la página
-    const aboutSection = document.getElementById('nosotros') || document.getElementById('about')
-    if (aboutSection) {
-      // ✅ Si encuentra la sección, hace scroll hacia ella
-      scrollToSection('nosotros')
-    } else {
-      // 🔍 Si no encuentra, busca la primera sección disponible
-      const firstSection = document.querySelector('section:nth-of-type(2)')
-      if (firstSection && firstSection.id) {
-        // ✅ Hace scroll a la primera sección encontrada
-        scrollToSection(firstSection.id)
-      } else {
-        // 🚀 Como último recurso, navega a la página "nosotros"
-        safeNavigate('/nosotros')
-      }
-    }
-  }, [scrollToSection, safeNavigate])
-  
-  // ⌨️ Maneja navegación por teclado para accesibilidad
-  const handleScrollIndicatorKeyDown = useCallback((e: React.KeyboardEvent) => {
-    // 🎯 Activa con Enter o Espacio (estándares de accesibilidad)
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault()        // 🚫 Previene comportamiento por defecto
-      handleScrollIndicatorClick() // 🎯 Ejecuta la acción de scroll
-    }
-  }, [handleScrollIndicatorClick])
   return (
     <section 
       id="home" 
@@ -362,7 +333,7 @@ const Hero: React.FC<HeroProps> = ({ onGoToStore }) => {
             style={{ transitionDelay: prefersReducedMotion ? '0ms' : '700ms' }}
           >
             
-            {/* Primary CTA - Most prominent */}
+            {/* Button 1 - Ver Soluciones */}
             <button
               onClick={handleLearnMore}
               className="group relative backdrop-blur-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-8 py-4 rounded-xl font-bold text-lg flex items-center hover:shadow-2xl hover:shadow-cyan-500/25 transition-all duration-300 hover:scale-105 border border-cyan-400/30 focus:outline-none focus:ring-4 focus:ring-cyan-500/50"
@@ -370,51 +341,38 @@ const Hero: React.FC<HeroProps> = ({ onGoToStore }) => {
               type="button"
             >
               <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-xl blur opacity-75 group-hover:opacity-100 transition-opacity duration-300" aria-hidden="true" />
-              <div className="relative flex items-center">
-                <Play className="mr-3 w-6 h-6" aria-hidden="true" />
+              <div className="relative">
                 Ver Soluciones
-                <ArrowRight className="ml-3 w-6 h-6 group-hover:translate-x-2 transition-transform duration-300" aria-hidden="true" />
               </div>
             </button>
 
-            {/* Secondary CTAs - Smaller and less prominent */}
-            <div className="flex gap-3">
-              <button
-                onClick={handleContactUs}
-                className="backdrop-blur-xl bg-white/10 border border-white/40 text-white px-5 py-3 rounded-lg font-semibold text-sm hover:bg-white/20 hover:border-white/60 transition-all duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-white/50"
-                aria-label="Contactar con nuestro equipo"
-                type="button"
-              >
+            {/* Button 2 - Contacto */}
+            <button
+              onClick={handleContactUs}
+              className="group relative backdrop-blur-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-8 py-4 rounded-xl font-bold text-lg flex items-center hover:shadow-2xl hover:shadow-cyan-500/25 transition-all duration-300 hover:scale-105 border border-cyan-400/30 focus:outline-none focus:ring-4 focus:ring-cyan-500/50"
+              aria-label="Contactar con nuestro equipo"
+              type="button"
+            >
+              <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-xl blur opacity-75 group-hover:opacity-100 transition-opacity duration-300" aria-hidden="true" />
+              <div className="relative">
                 Contacto
-              </button>
+              </div>
+            </button>
 
-              <button
-                onClick={handleVisitStore}
-                className="backdrop-blur-xl bg-emerald-600/80 border border-emerald-400/30 text-white px-5 py-3 rounded-lg font-semibold text-sm hover:bg-emerald-600 transition-all duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
-                aria-label="Visitar tienda online de productos"
-                type="button"
-              >
+            {/* Button 3 - Tienda */}
+            <button
+              onClick={handleVisitStore}
+              className="group relative backdrop-blur-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-8 py-4 rounded-xl font-bold text-lg flex items-center hover:shadow-2xl hover:shadow-cyan-500/25 transition-all duration-300 hover:scale-105 border border-cyan-400/30 focus:outline-none focus:ring-4 focus:ring-cyan-500/50"
+              aria-label="Visitar tienda online de productos"
+              type="button"
+            >
+              <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-xl blur opacity-75 group-hover:opacity-100 transition-opacity duration-300" aria-hidden="true" />
+              <div className="relative">
                 🛒 Tienda
-              </button>
-            </div>
+              </div>
+            </button>
           </div>        </div>
       </div>
-
-      {/* Enhanced Scroll Indicator with accessibility */}
-      {!prefersReducedMotion && (
-        <div 
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce"
-          role="button"
-          aria-label="Desplázate hacia abajo para ver más contenido"
-          tabIndex={0}
-          onClick={handleScrollIndicatorClick}
-          onKeyDown={handleScrollIndicatorKeyDown}
-        >
-          <div className="w-8 h-12 border-2 border-white/60 rounded-full flex justify-center backdrop-blur-sm bg-white/10 cursor-pointer hover:border-white/80 transition-colors">
-            <div className="w-1.5 h-4 bg-gradient-to-b from-cyan-400 to-blue-500 rounded-full mt-2 animate-pulse" aria-hidden="true" />
-          </div>
-          <p className="text-white/60 text-xs mt-2 font-medium">Scroll</p>
-        </div>      )}
 
       {/* Floating elements for visual interest - respects motion preferences */}
       {!prefersReducedMotion && (

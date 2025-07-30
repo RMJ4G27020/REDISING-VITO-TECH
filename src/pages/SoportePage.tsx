@@ -167,7 +167,7 @@ const SoportePage: React.FC = () => {
             <div className="bg-white/10 rounded-lg p-6">
               <Phone className="w-8 h-8 mx-auto mb-3" />
               <h3 className="font-bold mb-2">Llamada Inmediata</h3>
-              <p className="text-blue-100 mb-3">+52 (81) 1234-5678</p>
+              <p className="text-blue-100 mb-3">+52 (811) 741-3496</p>
               <p className="text-sm text-blue-200">Disponible 24/7</p>
             </div>
             <div className="bg-white/10 rounded-lg p-6">

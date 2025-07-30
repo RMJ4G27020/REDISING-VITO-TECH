@@ -3,7 +3,10 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
+  base: './', // Importante para cPanel - rutas relativas
   build: {
+    outDir: 'dist',
+    assetsDir: 'assets',
     // Optimize chunk splitting for better caching
     rollupOptions: {
       output: {
@@ -14,7 +17,11 @@ export default defineConfig({
           ui: ['lucide-react', 'framer-motion'],
           // React Query chunk
           query: ['@tanstack/react-query']
-        }
+        },
+        // Nombres más simples para cPanel
+        assetFileNames: 'assets/[name]-[hash][extname]',
+        chunkFileNames: 'assets/[name]-[hash].js',
+        entryFileNames: 'assets/[name]-[hash].js'
       }
     },
     // Optimize build performance
@@ -23,19 +30,22 @@ export default defineConfig({
     terserOptions: {
       compress: {
         drop_console: true, // Remove console.logs in production
-        drop_debugger: true
+        drop_debugger: true,
+        pure_funcs: ['console.log', 'console.info', 'console.debug']
+      },
+      format: {
+        comments: false
       },
       mangle: {
-        // Mangle function names for security obscurity
         keep_fnames: false
       }
     },
-    // Optimize asset handling
+    // Configuración específica para cPanel
+    sourcemap: false, // No generar sourcemaps para producción
+    reportCompressedSize: false,
+    chunkSizeWarningLimit: 1000,
     assetsInlineLimit: 4096, // Inline assets smaller than 4KB
-    cssCodeSplit: true, // Split CSS for better caching
-    // Security enhancements
-    sourcemap: false, // Disable source maps in production for security
-    reportCompressedSize: false // Disable bundle size reporting
+    cssCodeSplit: true // Split CSS for better caching
   },
   // Optimize dev server
   server: {
@@ -54,24 +64,19 @@ export default defineConfig({
   define: {
     // Remove development flags in production
     __DEV__: JSON.stringify(process.env.NODE_ENV === 'development'),
-    // Secure environment variables
-    'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV)
+    __PROD__: JSON.stringify(process.env.NODE_ENV === 'production')
   },
-  // Enable optimizations
+  // Optimize dependencies
   optimizeDeps: {
     include: ['react', 'react-dom', 'react-router-dom', 'lucide-react'],
-    // Security: exclude potentially problematic packages
     exclude: ['@vite/client', '@vite/env']
   },
-  // Prevent directory traversal
+  // Configure public directory
   publicDir: 'public',
-  // Security: Disable server.fs.allow in production
-  ...(process.env.NODE_ENV === 'production' && {
-    server: {
-      fs: {
-        strict: true,
-        allow: ['.']
-      }
+  // Add CSS preprocessing options if needed
+  css: {
+    modules: {
+      localsConvention: 'camelCase'
     }
-  })
+  }
 })

@@ -47,14 +47,14 @@ const ContactPage: React.FC = () => {
     {
       icon: Phone,                                    // 📱 Icono de teléfono
       title: 'Teléfono',                            // 🏷️ Título descriptivo
-      detail: '+52 (836) 111-7670',                 // 📞 Número principal
-      action: 'tel:+5218361117670'                  // 🔗 Link para llamar directamente
+      detail: '+52 (811) 741-3496',                 // 📞 Número principal
+      action: 'tel:+5218117413496'                  // 🔗 Link para llamar directamente
     },
     {
       icon: Mail,                                    // 📧 Icono de email
       title: 'Email',                               // 🏷️ Título descriptivo
-      detail: 'info@vitotechnologies.com',          // 📧 Email principal
-      action: 'mailto:info@vitotechnologies.com'    // 🔗 Link para abrir cliente de email
+      detail: 'contacto@vitotechnologies.com',          // 📧 Email principal
+      action: 'mailto:contacto@vitotechnologies.com'    // 🔗 Link para abrir cliente de email
     },
     {
       icon: MapPin,                                  // 📍 Icono de ubicación
